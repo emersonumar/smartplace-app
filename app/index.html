@@ -179,6 +179,15 @@ input:focus{outline:2px solid #1F6B4A55}
 /* Dentro do cabecalho o subtitulo nao leva regua propria: no desktop as duas
    coincidem, mas no celular elas empilham e viram duas linhas. */
 .cabRel .sub-h1{border-bottom:0;padding-bottom:0}
+.filtrosDash{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:14px}
+.filtrosDash>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.filtrosDash .chips{margin:0}
+.filtrosDash .lbl{font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--t3)}
+.filtrosDash .chip.atv{background:var(--acc);border-color:var(--acc);color:#FBFAF7}
+#fDatas{display:flex;align-items:center;gap:8px;color:var(--t3);font-size:.8rem}
+#fDatas[hidden]{display:none}
+#fDatas input{min-width:0}
+#fAviso{flex-basis:100%;margin:0;font-size:.82rem;color:#A33A2A}
 @media(max-width:900px){ .numeros{grid-template-columns:1fr 1fr} .conta{grid-template-columns:1fr 1fr 1fr} }
 @media(max-width:560px){ .conta{grid-template-columns:1fr 1fr} .numeros>div{padding:13px 15px} .numeros .val{font-size:1.35rem} }
 @media(max-width:460px){ .grid{grid-template-columns:1fr} .grid4{grid-template-columns:1fr 1fr}
@@ -493,8 +502,31 @@ function grafBarras(dias){
     ${dias.map((d,i)=> i%5===0?`<text x="${(i*bw+2).toFixed(1)}" y="${H+18}" fill="#6A87A3" font-size="11" font-family="JetBrains Mono,monospace">${d.dia.slice(8,10)}/${d.dia.slice(5,7)}</text>`:"").join("")}
   </svg>`;
 }
-const hoje = off => new Date(Date.now()+off*86400000).toISOString().slice(0,10);
-let FDASH = { de: hoje(-29), ate: hoje(0), canal: "todos" };
+// Dia no fuso que o servidor usa para fechar o período (UTC-4). Em UTC puro, a
+// partir das 20h a tela já abria no dia (e no mês) seguinte.
+const FUSO_MS = 4*3600000;
+const hoje = off => new Date(Date.now()-FUSO_MS+off*86400000).toISOString().slice(0,10);
+// 1º e último dia do mês, contando a partir do atual (0 = este, -1 = anterior)
+function limitesDoMes(off){
+  const [a, m] = hoje(0).split("-").map(Number);
+  const dia = (mes, d) => new Date(Date.UTC(a, mes, d)).toISOString().slice(0,10);
+  return [dia(m-1+off, 1), dia(m+off, 0)];
+}
+const PERIODOS = [
+  ["hoje", "Hoje", ()=>[hoje(0), hoje(0)]],
+  ["7d", "7 dias", ()=>[hoje(-6), hoje(0)]],
+  ["30d", "30 dias", ()=>[hoje(-29), hoje(0)]],
+  ["mes", "Mês atual", ()=>[limitesDoMes(0)[0], hoje(0)]],
+  ["mes_anterior", "Mês anterior", ()=>limitesDoMes(-1)],
+  ["personalizado", "Personalizado", null],
+];
+let PERIODO = "mes";
+let FDASH = { de: "", ate: "", canal: "todos" };
+function aplicaPeriodo(id){
+  PERIODO = id;
+  const calcula = PERIODOS.find(p=>p[0]===id)[2];
+  if(calcula) [FDASH.de, FDASH.ate] = calcula();
+}
 function grafCanais(porCanal){
   const ents = Object.keys(NOMES).map(k=>[k, porCanal[k]?porCanal[k].total:0]);
   const max = Math.max(...ents.map(e=>e[1]), 1);
@@ -560,13 +592,13 @@ function viewDashboard(c){
         <h1 style="margin:0">Resultado do período</h1>
         <div class="sub-h1" style="margin:2px 0 0" id="periodoTxt"></div>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-        <input type="date" class="busca" id="fDe" value="${FDASH.de}" style="min-width:0">
-        <span style="color:var(--t3);font-size:.8rem">até</span>
-        <input type="date" class="busca" id="fAte" value="${FDASH.ate}" style="min-width:0">
-        <span class="chips" id="fCanais" style="margin:0"></span>
-        <button class="mini" id="csv">Exportar CSV</button>
-      </div>
+      <button class="mini" id="csv">Exportar CSV</button>
+    </div>
+    <div class="filtrosDash">
+      <div role="group" aria-label="Período"><span class="lbl">Período</span><span class="chips" id="fPeriodos"></span>
+        <span id="fDatas"><input type="date" class="busca" id="fDe" aria-label="Data inicial"><span>até</span><input type="date" class="busca" id="fAte" aria-label="Data final"></span></div>
+      <div role="group" aria-label="Canal"><span class="lbl">Canal</span><span class="chips" id="fCanais"></span></div>
+      <p id="fAviso" role="status" hidden></p>
     </div>
     <div class="numeros" id="kpis" style="margin-top:16px"><div><div class="vazio">carregando…</div></div></div>
     <div id="metaLinha"></div>
@@ -593,8 +625,27 @@ function viewDashboard(c){
     document.querySelectorAll("#fCanais .chip").forEach(b=>b.onclick=()=>{ FDASH.canal=b.dataset.c; chipsCanal(); carregarDash(); });
   };
   chipsCanal();
-  document.getElementById("fDe").onchange = e=>{ FDASH.de=e.target.value; carregarDash(); };
-  document.getElementById("fAte").onchange = e=>{ FDASH.ate=e.target.value; carregarDash(); };
+  const fDe = document.getElementById("fDe"), fAte = document.getElementById("fAte"), fAviso = document.getElementById("fAviso");
+  const mostraPeriodo = ()=>{
+    document.getElementById("fPeriodos").innerHTML = PERIODOS
+      .map(([id,n])=>`<button class="chip ${PERIODO===id?"atv":""}" aria-pressed="${PERIODO===id}" data-p="${id}">${n}</button>`).join("");
+    document.querySelectorAll("#fPeriodos .chip").forEach(b=>b.onclick=()=>{
+      aplicaPeriodo(b.dataset.p); mostraPeriodo();
+      // Personalizado só abre as datas: o resultado muda quando a pessoa escolher
+      if(PERIODO==="personalizado") fDe.focus(); else carregarDash();
+    });
+    document.getElementById("fDatas").hidden = PERIODO!=="personalizado";
+    fDe.value = FDASH.de; fAte.value = FDASH.ate; fAviso.hidden = true;
+  };
+  const datasMudaram = ()=>{
+    const erro = !fDe.value || !fAte.value ? "Escolha a data inicial e a final."
+      : fDe.value > fAte.value ? "A data inicial está depois da final." : "";
+    fAviso.textContent = erro; fAviso.hidden = !erro;
+    if(erro) return;
+    FDASH.de = fDe.value; FDASH.ate = fAte.value; carregarDash();
+  };
+  fDe.onchange = datasMudaram; fAte.onchange = datasMudaram;
+  aplicaPeriodo(PERIODO); mostraPeriodo();
   carregarDash();
 }
 // Lucro pedido a pedido: o que o marketplace cobrou de verdade (conciliado) ou
@@ -605,8 +656,9 @@ async function carregarLucroVendas(){
   const el = document.getElementById("lucroVendas"); if(!el) return;
   LUCRO_LINHAS = 10;
   el.innerHTML = `<p class="vazio">conferindo os valores com os marketplaces…</p>`;
-  const res = await acaoApi("lucro_por_venda", FDASH);
-  if(!document.getElementById("lucroVendas")) return;
+  const vez = DASH_VEZ;
+  const res = await acaoApi("lucro_por_venda", {...FDASH});
+  if(vez !== DASH_VEZ || !document.getElementById("lucroVendas")) return;
   if(!res.success) return el.innerHTML = `<p class="vazio">${esc(humano(res.error))}</p>`;
   const R = res.resultado, t = R.totais;
   desenhaConta(R);
@@ -705,11 +757,17 @@ function desenhaConta(R){
   };
 }
 
+// Trocou o filtro antes de a resposta chegar: a atrasada é descartada, senão o
+// número de um período aparecia com o nome de outro.
+let DASH_VEZ = 0;
 async function carregarDash(){
+  const vez = ++DASH_VEZ;
+  const pedido = {...FDASH};
   const fsCarr = document.getElementById("finstrip");
   if(fsCarr) fsCarr.innerHTML = "";
   carregarLucroVendas();
-  const res = await acaoApi("dados_pedidos", FDASH);
+  const res = await acaoApi("dados_pedidos", pedido);
+  if(vez !== DASH_VEZ) return;
   const r = res.success ? res.resultado : { erro: res.error };
   {
     const k = document.getElementById("kpis"); if(!k) return;
@@ -732,6 +790,8 @@ async function carregarDash(){
     const meta = f.meta_mes ? Number(f.meta_mes) : null;
     const mc = document.getElementById("metacard");
     if(mc){
+      // a meta é do mês atual com todos os canais: em outro recorte a conta não vale
+      mc.hidden = !!meta && !(PERIODO==="mes" && FDASH.canal==="todos");
       const agora = new Date(), diaMes = agora.getDate(), diasMes = new Date(agora.getFullYear(),agora.getMonth()+1,0).getDate();
       if(meta){
         const pctV = Math.min(100, Math.round(r.dias30.total/meta*100));
@@ -2895,7 +2955,7 @@ function viewCanais(c){
 let AJUDA_ALVO = "";
 const AJUDA = {
   dashboard: { t:"Dashboard", p:"Quanto você vendeu e quanto sobrou no período.", passos:[
-    "Escolha as datas e o canal no topo. Todos os números da tela seguem esse filtro.",
+    "A tela abre no <b>Mês atual</b>. Troque para Hoje, 7 dias, 30 dias ou <b>Mês anterior</b>, ou use <b>Personalizado</b> para escolher as datas. Todos os números seguem esse período e o canal.",
     "A faixa da conta vai do faturamento até a sobra: tira a comissão do canal, o frete que você pagou, o custo, o imposto e o Ads.",
     "Em <b>Configurar custo e imposto</b> você informa o % de cada um. Enquanto faltar um deles, a sobra aparece como parcial.",
     "<b>Lucro venda a venda</b> mostra cada venda. <b>Conciliado</b> é o valor que o marketplace já fechou; <b>estimado</b> usa a tabela do canal até ele fechar.",
