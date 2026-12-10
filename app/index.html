@@ -440,6 +440,20 @@ h1{font-weight:600;font-size:1.7rem;letter-spacing:-.03em;line-height:1.2}
 @media(max-width:720px){#porcanal .tabela.ficha td{padding:4px 0}#porcanal .tabela.ficha td.nomeF{padding-bottom:8px}.canais .tot td{border-top:0}}
 @media(min-width:721px) and (max-width:1250px){#porcanal .tabela td,#porcanal .tabela th{padding:11px 7px;font-size:.8rem}}
 @media(min-width:721px) and (max-width:1400px){#lucroVendas .tabela td,#lucroVendas .tabela th{padding-left:6px;padding-right:6px;font-size:.8rem}#lucroVendas .tabela td:first-child{min-width:170px}#lucroVendas .pill{padding:3px 7px;font-size:.7rem}}
+/* Pedidos: fila do Vendas Online */
+.pill.azul{color:#1D4F7A;background:#E5EFF8}
+.pedCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}.pedCards button{text-align:left;cursor:pointer;padding:14px 18px;font-family:var(--sans);color:var(--t)}.pedCards button:hover{border-color:#B9C4BC}.pedCards button.atv{border-color:var(--n);box-shadow:0 0 0 1px var(--n)}.pedCards b{display:block;font-size:1.5rem;font-weight:600;letter-spacing:-.025em}.pedCards span{font-size:.82rem;color:var(--t2)}
+.pedAbas{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;flex-wrap:wrap}.abas{flex:1 1 auto;border-bottom:1px solid var(--l2);display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;max-width:100%}.abas button{background:none;border:0;padding:12px;font:500 .88rem var(--sans);color:var(--t2);cursor:pointer;white-space:nowrap;box-shadow:inset 0 -3px 0 transparent}.abas button[aria-selected=true]{color:var(--t);font-weight:600;box-shadow:inset 0 -3px 0 var(--n)}.abas span{color:var(--t3);font-weight:400}
+.pedDatas{display:flex;gap:8px;align-items:center;margin-left:auto;font-size:.82rem;color:var(--t2)}.pedDatas .busca{min-width:0;padding:7px 10px}.pedDatas label{white-space:nowrap}
+.pedLinha{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}.pedLinha #buscaPed{flex:1 1 240px}.pedLinha .chips{margin:0}.pedLinha.acoes{justify-content:flex-end}#selInfo{min-height:30px;margin:10px 0;gap:12px;font-size:.84rem}.selTodos{display:flex;gap:8px;align-items:center;color:var(--t2);cursor:pointer}
+.mini.perigo:not(:disabled){color:var(--no)}.impBox{position:relative}#impMenu{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:260px;padding:6px}#impMenu[hidden]{display:none}.impop:disabled{color:var(--t3);cursor:not-allowed}
+.peds tr[data-ped]{cursor:pointer}.peds small,.dlg .tabela small{display:block;font-size:.76rem;color:var(--t2);margin-top:2px}.peds td small.atraso{color:var(--no);font-weight:500;white-space:nowrap}.peds td:nth-child(3) small{white-space:nowrap}.peds td:nth-child(5) small{white-space:normal}.linhaBts,.peds td:nth-child(8){white-space:nowrap}.linhaBts{text-align:right}
+.icone{width:32px;height:32px;display:inline-grid;place-items:center;background:none;border:0;border-radius:8px;color:var(--t2);cursor:pointer}.icone:hover{background:var(--p2);color:var(--t)}.icone.perigo:hover{background:var(--nof);color:var(--no)}.icone svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.pedPag{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:12px;font-size:.84rem;color:var(--t2)}.pedPag span{margin-right:auto}
+.dlg.larga{max-width:600px;max-height:88vh;overflow:auto;border-radius:14px!important}.dlg h3{font-size:1.15rem;font-weight:600;letter-spacing:-.02em;margin-bottom:14px}.dlg h3 .pill{vertical-align:3px;margin-left:6px;letter-spacing:0}.dlg .fatR{margin-bottom:16px;display:block}.dlg .fatR>div{display:flex;justify-content:space-between;gap:18px;padding:8px 0;border-top:1px solid var(--fina);font-size:.88rem}.fatR dt{color:var(--t2);white-space:nowrap}.fatR dd{font-weight:500;text-align:right;overflow-wrap:anywhere}
+.fatF{max-height:220px;overflow:auto;margin:0 0 18px;padding-left:18px;font-size:.86rem;line-height:1.5}.fatT{margin:14px 0 18px!important;text-align:right}.avisoR{background:var(--nof);color:var(--no);padding:11px 14px;border-radius:8px}
+@media(max-width:720px){.pedDatas{display:grid;grid-template-columns:1fr auto;width:100%;margin:0}.pedDatas label{display:flex;gap:8px;align-items:center;min-width:0}.pedDatas label .busca{flex:1;width:100%}.pedDatas #mesSel{grid-column:1/-1}.pedLinha #buscaPed{flex:1 1 100%}.pedLinha #listaPed{flex:1}
+  .tabela.ficha.peds td.linhaBts{border-top:1px solid var(--fina);margin-top:6px;padding-top:6px}.pedCards{gap:8px}.pedCards button{padding:11px 12px}.pedCards b{font-size:1.2rem}.pedDatas{flex-wrap:wrap}.pedLinha.acoes{justify-content:flex-start}.pedLinha.acoes .mini{flex:1 1 auto}.abas button{min-height:44px}.pedLinha .chips{max-width:100%}#impMenu{left:auto}.peds td:not(.nomeF) small{display:inline;margin-left:6px}.peds td.nomeF small{font-weight:400}.peds .icone{width:42px;height:42px}}
 </style></head><body>
 <div class="topo" id="topo" style="display:none"><div class="topo-in">
   <div class="logo">Smart<em>Place</em> AI</div><button id="recolhe" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 7l-5 5 5 5"/></svg></button>
@@ -488,7 +502,7 @@ function fichaDasTabelas(){
     t.dataset.ok = "1"; t.classList.add("ficha");
     const linhas = [...t.rows], cab = linhas.find(l=>l.cells[0]?.tagName==="TH"); if(!cab) return;
     cab.classList.add("cab");
-    const nomes = [...cab.cells].map(x=>x.textContent.trim()), iNome = Math.max(0, nomes.findIndex(n=>/^(variação|produto|venda|anúncio|loja|modalidade|campanha|se vender)/i.test(n)));
+    const nomes = [...cab.cells].map(x=>x.textContent.trim()), iNome = Math.max(0, nomes.findIndex(n=>/^(variação|produto|venda|anúncio|loja|modalidade|campanha|se vender|cliente)/i.test(n)));
     linhas.filter(l=>l!==cab).forEach(l=>{ let i = 0;
       [...l.cells].forEach(td=>{
         td.dataset.r = nomes[i] || "";
@@ -1260,14 +1274,16 @@ async function carregarDash(){
 }
 
 
-// ── Pedidos (fila estilo Vendas Online: etapas, mês, seleção, etiquetas, faturar) ──
-// Mesmo processo do Vendas Online: abre em Pendentes, o mês filtra só o histórico
-// e pendente de mês passado nunca some da fila.
+// ── Pedidos: mesmo fluxo do Vendas Online do ERP, sem a ordem de produção ──
+// Abre em Pendentes; o mês filtra o histórico, e pendente de mês passado nunca
+// some da fila. Cada ação só liga quando TODOS os marcados a aceitam.
 const mesAtual = () => hoje(0).slice(0,7);
-let FILTRO = { etapa:"importado", canal:"todos", busca:"", mes:mesAtual() };
-let SEL = new Set(); // pedido_id dos marcados
+const PED_POR_PAGINA = 50;
+let FILTRO = { sit:"pendentes", etapa:"", canal:"todos", busca:"", mes:mesAtual(), dia:"", pag:0 };
+let SEL = new Set(); // id dos marcados
 const MESES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
-const ETAPAS = { importado:["Pendente","ok"], nao_pago:["Não pago","ok2"], faturado:["Faturado","ok"], concluido:["Concluído","ok2"], cancelado:["Cancelado","ruim"] };
+const ETAPAS = { importado:["Importado","azul"], nao_pago:["Não pago","est"], faturado:["Faturado","ok"], expedido:["Expedido","ok"], cancelado:["Cancelado","ruim"] };
+const SITUACOES = [["pendentes","Pendentes"],["a_imprimir","Falta impressão"],["concluidos","Concluídos"],["rejeitadas","Rejeitadas"],["canceladas","Canceladas"],["todas","Todas"]];
 // O que o marketplace já despachou não tem mais nada a tratar aqui.
 const STATUS_CONCLUIDO = ["SHIPPED","TO_CONFIRM_RECEIVE","COMPLETED","TO_RETURN","IN_TRANSIT","DELIVERED","ATENDIDO"];
 const STATUS_NAO_PAGO = ["UNPAID","ON_HOLD"];
@@ -1275,215 +1291,262 @@ const STATUS_ABERTO = ["READY_TO_SHIP","PROCESSED","RETRY_SHIP","AWAITING_SHIPME
 const etapaDe = p => {
   const st = String(p.status||"").toUpperCase();
   if(st.includes("CANCEL") || p.etapa==="cancelado") return "cancelado";
-  if(p.concluido_em || p.etapa==="concluido" || STATUS_CONCLUIDO.includes(st)) return "concluido";
+  if(p.concluido_em || p.etapa==="concluido" || STATUS_CONCLUIDO.includes(st)) return "expedido";
   if(p.nota_chave || p.etapa==="faturado" || st==="FATURADO") return "faturado";
   return STATUS_NAO_PAGO.includes(st) ? "nao_pago" : "importado";
 };
-const diaPedido = p => p.criado_canal_em ? new Date(new Date(p.criado_canal_em).getTime()-FUSO_MS).toISOString().slice(0,10) : "";
+const situacaoDe = p => {
+  const e = etapaDe(p);
+  if(e==="cancelado") return "canceladas";
+  if(e==="expedido") return "concluidos";
+  if(e==="faturado") return p.nota_impressa_em ? "concluidos" : "a_imprimir";
+  if(p.nota_status==="rejeitada") return "rejeitadas";
+  return e==="nao_pago" ? "nao_pago" : "pendentes";
+};
+// O que dá para fazer com os marcados, e por que não dá
+function permissoesDe(sel){
+  if(!sel.length) return { motivo:"Marque ao menos um pedido" };
+  const sit = sel.map(situacaoDe), todos = (...s) => sit.every(x=>s.includes(x));
+  const motivo = sit.includes("canceladas") ? "Tem pedido cancelado na seleção" : sel.some(p=>p.nota_chave) ? "Tem pedido que já tem nota" : sit.includes("concluidos") ? "Tem pedido já concluído" : sit.includes("nao_pago") ? "Tem pedido que ainda não foi pago" : "";
+  return { faturar:todos("pendentes","rejeitadas"), concluir:todos("pendentes","rejeitadas","nao_pago","a_imprimir"), comNota:todos("a_imprimir"), etiqueta:todos("pendentes"),
+    excluir:sel.every(p=>!p.nota_chave) && !sit.includes("concluidos"), reabrir:sel.every(p=>p.concluido_em && etapaDe({...p,concluido_em:null})!=="expedido"),
+    imprimir:!sit.includes("canceladas") && !sit.includes("nao_pago"), danfe:sel.every(p=>p.nota_id), motivo };
+}
+const diaLocalDe = q => q ? new Date(new Date(q).getTime()-FUSO_MS).toISOString().slice(0,10) : "";
+const diaPedido = p => diaLocalDe(p.criado_canal_em);
+const dataBRde = d => d ? d.split("-").reverse().join("/") : "—";
 const inicioDoMes = m => `${m}-01T00:00:00-04:00`;
 const mesSeguinte = m => { const [a,n]=m.split("-").map(Number); return new Date(Date.UTC(a,n,1)).toISOString().slice(0,7); };
 const lojaAberta = () => LOJA_ATUAL || CACHE.painel?.loja?.id || "";
 
 // A fila lê a tabela direto (o banco só entrega as lojas do login): o mês
-// escolhido inteiro + o que ficou em aberto nos meses anteriores.
+// escolhido inteiro, o que ficou em aberto antes e o faturado no dia filtrado.
 const PAGINA_BANCO = 1000;
-async function buscaPedidos(mes){
-  const campos = "id,canal,pedido_id,status,etapa,total,taxa,comprador,criado_canal_em,itens,envio_id,nota_chave,concluido_em";
+async function buscaPedidos(mes, dia){
+  const campos = "id,numero,canal,pedido_id,status,etapa,total,taxa,comprador,criado_canal_em,despachar_ate,itens,envio_id,nota_id,nota_numero,nota_chave,nota_status,nota_mensagem,nota_externa,nota_impressa_em,faturado_em,concluido_em";
   const tudo = async filtra => {
     const out = [];
     for(let i=0;;i+=PAGINA_BANCO){
-      const { data, error } = await filtra(sb.schema("smartplace").from("pedidos").select(campos).eq("loja_id", lojaAberta()))
+      const { data, error } = await filtra(sb.schema("smartplace").from("pedidos").select(campos).eq("loja_id", lojaAberta()).is("excluido_em", null))
         .order("criado_canal_em",{ ascending:false }).order("id").range(i, i+PAGINA_BANCO-1);
       if(error) throw new Error(error.message);
       out.push(...data);
       if(data.length < PAGINA_BANCO) return out;
     }
   };
-  const [doMes, abertos, primeiro] = await Promise.all([
+  const [doMes, abertos, doDia, primeiro] = await Promise.all([
     tudo(q=>q.gte("criado_canal_em", inicioDoMes(mes)).lt("criado_canal_em", inicioDoMes(mesSeguinte(mes)))),
     tudo(q=>q.is("concluido_em", null).is("nota_chave", null).in("status", STATUS_ABERTO)),
+    dia ? tudo(q=>q.gte("faturado_em", dia+"T00:00:00-04:00").lte("faturado_em", dia+"T23:59:59-04:00")) : [],
     sb.schema("smartplace").from("pedidos").select("criado_canal_em").eq("loja_id", lojaAberta()).order("criado_canal_em").limit(1),
   ]);
-  const porId = new Map(doMes.map(p=>[p.id,p]));
-  abertos.forEach(p=>{ if(etapaDe(p)==="importado") porId.set(p.id,p); });
+  const porId = new Map([...doMes,...doDia].map(p=>[p.id,p]));
+  abertos.forEach(p=>{ if(["pendentes","rejeitadas"].includes(situacaoDe(p))) porId.set(p.id,p); });
   const lista = [...porId.values()].sort((a,b)=>String(b.criado_canal_em).localeCompare(String(a.criado_canal_em)));
   return { lista, desde: primeiro.data?.[0] ? diaPedido(primeiro.data[0]).slice(0,7) : mesAtual() };
 }
 function combinaBusca(p){
-  const q = FILTRO.busca.trim().toLowerCase();
-  return (p.pedido_id+" "+(p.comprador||"")+" "+(p.itens||[]).map(i=>(i.titulo||"")+" "+(i.sku||"")).join(" ")).toLowerCase().includes(q);
+  const q = FILTRO.busca.trim().toLowerCase().replace(/^#/,"");
+  return (p.numero+" "+p.pedido_id+" "+(p.nota_numero||"")+" "+(p.comprador||"")+" "+(p.itens||[]).map(i=>(i.titulo||"")+" "+(i.sku||"")).join(" ")).toLowerCase().includes(q);
 }
+const aberto = p => ["pendentes","rejeitadas"].includes(situacaoDe(p));
+const doMesOuAberto = p => aberto(p) || diaPedido(p).slice(0,7)===FILTRO.mes;
 function pedidosFiltrados(r){
   return r.lista.filter(p=>{
-    // quem digita quer ACHAR o pedido: a busca vale em todas as etapas e canais
+    if(FILTRO.dia && diaLocalDe(p.faturado_em)!==FILTRO.dia) return false;
+    // quem digita quer ACHAR o pedido: a busca vale em todas as abas e canais
     if(FILTRO.busca.trim()) return combinaBusca(p);
-    return (FILTRO.etapa==="todas" || etapaDe(p)===FILTRO.etapa) && (FILTRO.canal==="todos" || p.canal===FILTRO.canal);
+    if(FILTRO.canal!=="todos" && p.canal!==FILTRO.canal) return false;
+    if(FILTRO.dia) return true; // o dia vale no lugar do mês e da aba
+    if(!doMesOuAberto(p)) return false;
+    if(FILTRO.etapa) return etapaDe(p)===FILTRO.etapa;
+    return FILTRO.sit==="todas" || situacaoDe(p)===FILTRO.sit;
   });
 }
+const seloNota = p => p.nota_chave ? `<span class="pill ok" title="Chave ${esc(p.nota_chave)}">${esc(p.nota_numero||"emitida")}</span> ${p.nota_externa?`<small>outro sistema</small>`:`<span class="pill ${p.nota_impressa_em?"azul":"est"}">${p.nota_impressa_em?"Impressa":"Não impressa"}</span>`}`
+  : p.nota_status==="rejeitada" ? `<span class="pill ruim" title="${esc(p.nota_mensagem||"")}">Rejeitada</span>` : `<span style="color:var(--t3)">—</span>`;
 
 function viewPedidos(c){
   c.innerHTML = `
-    <div class="cabRel">
-      <div style="flex:1 1 300px">
-        <h1 style="margin:0">Pedidos</h1>
-        <div class="sub-h1" id="pedResumo">Fila unificada dos seus canais</div>
-      </div>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;position:relative">
-        <select id="mesSel" aria-label="Mês" class="busca" style="min-width:0"></select>
-        <button class="mini" id="listaPed" title="Cole os números dos pedidos e marque todos de uma vez">Selecionar lista</button>
-        <button class="mini" id="syncPed">Sincronizar</button>
-        <button class="mini" id="btnImp">Imprimir</button>
-        <div id="impMenu" class="card" style="display:none;position:absolute;right:0;top:115%;z-index:30;min-width:260px;padding:8px">
+    <div class="cabRel"><div>
+      <h1 style="margin:0">Pedidos</h1>
+      <div class="sub-h1" id="pedResumo">Os pedidos dos seus canais caem aqui sozinhos</div>
+    </div></div>
+    <div class="pedCards" id="pedCards"></div>
+    <div class="pedAbas"><div role="tablist" class="abas" id="etapaTabs"></div>
+      <div class="pedDatas"><label>Faturado em <input type="date" class="busca" id="pedDia"></label><button class="mini" id="pedHoje">Hoje</button><select id="mesSel" aria-label="Mês" class="busca"></select></div></div>
+    <div class="pedLinha">
+      <input class="busca" id="buscaPed" placeholder="Buscar pedido, cliente, produto, SKU…" aria-label="Buscar pedido" value="${esc(FILTRO.busca)}">
+      <button class="mini" id="listaPed" title="Cole os números dos pedidos e marque todos de uma vez">Selecionar lista</button>
+      <span class="chips" id="canalChips"></span>
+    </div>
+    <div class="pedLinha acoes" id="pedAcoes"></div>
+    <div class="pedLinha" id="selInfo"></div>
+    <div class="card" style="padding:6px 16px 12px;overflow-x:auto" id="pedcard"><p class="vazio carregando">Carregando a fila…</p></div>
+    <div id="pedPag"></div>`;
+  let R = null, ocupado = ""; // última leitura do banco; ação em andamento
+  const el = id => document.getElementById(id), marcados = () => (R?.lista||[]).filter(p=>SEL.has(p.id));
+  const plural1 = (n,um,muitos) => `${n} ${n===1?um:muitos}`;
+
+  const acoes = ()=>{
+    const sel = marcados(), q = permissoesDe(sel), n = sel.length, k = n?` (${n})`:"";
+    const bt = (id,txt,ok,dica,cls="")=>`<button class="mini ${cls}" id="${id}" ${ok&&!ocupado?"":"disabled"} title="${esc(ok?dica:(q.motivo||dica))}">${ocupado===id?"Aguarde…":txt}</button>`;
+    el("pedAcoes").innerHTML = bt("syncPed","Sincronizar",true,"Busca agora os pedidos novos nos canais")
+      + bt("btnNfe","Faturar"+k,!!q.faturar,"Emite a nota dos marcados","prim")
+      + bt("btnConc",(q.comNota?"Concluir":"Concluir s/ nota")+k,!!q.concluir,q.comNota?"Fecha os marcados sem imprimir por aqui":"Fecha os marcados sem emitir nota por aqui")
+      + bt("btnEtq","Gerar etiqueta",!!q.etiqueta,"Gera a etiqueta de envio dos marcados")
+      + (n&&q.reabrir ? bt("btnReabrir","Voltar para a fila"+k,true,"Desfaz a conclusão feita à mão") : "")
+      + bt("btnExc","Excluir"+k,!!q.excluir,"Tira os marcados da fila. Eles não voltam ao sincronizar","perigo")
+      + `<span class="impBox">${bt("btnImp","Imprimir ▾",!!q.imprimir,"Etiquetas e notas dos marcados")}<div id="impMenu" class="card" hidden>
           <button class="impop" data-imp="etq">Etiquetas de transporte</button>
-          <button class="impop" data-imp="danfe">DANFE Simplificada</button>
-          <button class="impop" data-imp="danfe_etq">DANFE Simplificada + Etiqueta de transporte</button>
-          <button class="impop" data-imp="danfe_pdf">DANFE completa (PDF)</button>
-        </div>
-      </div>
-    </div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 10px">
-      <span class="chips" id="etapaTabs" style="margin:0"></span>
-      <span class="chips" id="canalChips" style="margin:0 0 0 auto"></span>
-    </div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
-      <input class="busca" id="buscaPed" placeholder="Buscar pedido, cliente, produto, SKU…" value="${esc(FILTRO.busca)}" style="flex:1">
-      <label style="display:flex;align-items:center;gap:7px;color:var(--t2);font-size:.78rem;white-space:nowrap"><input type="checkbox" id="selTodos"> Selecionar todos</label>
-    </div>
-    <div id="selBar"></div>
-    <div class="card" style="padding:16px 20px;overflow-x:auto" id="pedcard"><p class="vazio">carregando…</p></div>
-    <div id="etqArea"></div>`;
-  let R = null; // última leitura do banco
-  const marcados = ()=> (R?.lista||[]).filter(p=>SEL.has(p.pedido_id));
-  const somaSel = lista => lista.filter(p=>SEL.has(p.pedido_id)).reduce((s,p)=>s+Number(p.total||0),0);
-  const atualizaSel = lista=>{
-    const n=SEL.size, sel=marcados();
-    const pode = { concluir: sel.every(p=>["importado","nao_pago"].includes(etapaDe(p))), reabrir: sel.length>0 && sel.every(p=>p.concluido_em) };
-    document.getElementById("selBar").innerHTML = n?`
-      <div style="border:1px solid var(--acc);background:var(--p);padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px">
-        <b style="font-size:.86rem">${n} pedido${n>1?"s":""} marcado${n>1?"s":""}</b>
-        <span style="color:var(--t3)">·</span>
-        <span style="font-size:.84rem;color:var(--t2)">${brl(somaSel(R.lista))}</span>
-        <button class="mini" id="btnNfe" ${pode.concluir?"":"disabled"} style="background:var(--n);border-color:var(--n);color:#FFF">Emitir nota${n>1?" dos "+n:""}</button>
-        <button class="mini" id="btnConc" ${pode.concluir?"":"disabled"} title="${pode.concluir?"Fecha os marcados que já foram enviados ou tiveram a nota emitida em outro sistema":"Só para pedido pendente. Tem outro tipo na seleção"}">Concluir s/ nota (${n})</button>
-        ${pode.reabrir?`<button class="mini" id="btnReabrir">Voltar para Pendentes (${n})</button>`:""}
-        <button class="mini" id="btnEtq">Gerar etiqueta</button>
-        <button class="mini" id="limparSel" style="margin-left:auto;border-color:transparent;color:var(--t3)">Limpar</button>
-      </div>`:"";
-    const ls=document.getElementById("limparSel");
-    if(ls) ls.onclick=()=>{ SEL.clear(); document.querySelectorAll(".selPed").forEach(cb=>cb.checked=false); const st=document.getElementById("selTodos"); if(st) st.checked=false; atualizaSel(lista); };
-    ligaLote();
+          ${[["zpl","DANFE simplificada"],["zpl_etiqueta","DANFE simplificada + etiqueta"],["pdf","DANFE completa (PDF)"]].map(([v,t])=>`<button class="impop" data-imp="${v}" ${q.danfe?"":"disabled"} title="${q.danfe?"":"Só para nota emitida por aqui"}">${t}</button>`).join("")}</div></span>`;
+    el("selInfo").innerHTML = `<label class="selTodos"><input type="checkbox" id="selTodos"> Selecionar todos da página</label>${n?`<span class="pill ok">${plural1(n,"selecionado","selecionados")} · ${brl(sel.reduce((s,p)=>s+Number(p.total||0),0))}</span><button class="link" id="limparSel">Limpar seleção</button>`:""}`;
+    const caixas = [...document.querySelectorAll(".selPed")], st = el("selTodos");
+    st.checked = caixas.length>0 && caixas.every(x=>x.checked);
+    st.onchange = ()=>{ caixas.forEach(x=>{ x.checked = st.checked; st.checked?SEL.add(+x.dataset.id):SEL.delete(+x.dataset.id); }); acoes(); };
+    if(n) el("limparSel").onclick = ()=>{ SEL.clear(); caixas.forEach(x=>x.checked=false); acoes(); };
+    el("syncPed").onclick = ()=>comEspera("syncPed",async()=>{ const r = await acaoApi("sincronizar_pedidos"); if(!r.success) return toast(humano(r.error)); CACHE.dados=null; await recarrega(); toast("Fila em dia.","ok"); });
+    el("btnNfe").onclick = ()=>faturarLote(marcados(), terminou);
+    el("btnConc").onclick = ()=>marcaConcluido(true);
+    if(el("btnReabrir")) el("btnReabrir").onclick = ()=>marcaConcluido(false);
+    el("btnEtq").onclick = ()=>imprime("etq","btnEtq");
+    el("btnExc").onclick = ()=>excluir(marcados());
+    const menu = el("impMenu"); el("btnImp").onclick = e=>{ e.stopPropagation(); menu.hidden = !menu.hidden; if(!menu.hidden) document.addEventListener("click",()=>{ menu.hidden = true; },{ once:true }); };
+    menu.querySelectorAll(".impop").forEach(b=>b.onclick=()=>imprime(b.dataset.imp,"btnImp"));
   };
+  const comEspera = async(id,f)=>{ ocupado = id; acoes(); try{ await f(); } finally { ocupado = ""; if(el("pedAcoes")) acoes(); } };
+  const terminou = async()=>{ SEL.clear(); CACHE.dados=null; await recarrega(); };
+
   const fill = r=>{
-    if(!document.getElementById("pedcard")) return;
-    R = r;
-    const doCanal = r.lista.filter(p=>FILTRO.canal==="todos" || p.canal===FILTRO.canal);
-    const conta = e => doCanal.filter(p=>etapaDe(p)===e).length;
-    const atrasados = doCanal.filter(p=>etapaDe(p)==="importado" && diaPedido(p).slice(0,7)<FILTRO.mes).length;
-    const pr = document.getElementById("pedResumo"), nPend = conta("importado");
-    if(pr) pr.innerHTML = `${nPend ? `<b>${nPend} pendente${nPend>1?"s":""}</b>` : "Nenhum pedido pendente"}${atrasados?` · <span style="color:var(--no)">${atrasados} de mês anterior</span>`:""}`;
-    document.getElementById("etapaTabs").innerHTML = [["importado","Pendentes"],["faturado","Faturados"],["concluido","Concluídos"],["cancelado","Cancelados"],["todas","Todas"]]
-      .map(([v,nm])=>`<button class="chip ${FILTRO.etapa===v?"atv":""}" aria-pressed="${FILTRO.etapa===v}" data-st="${v}">${nm} (${v==="todas"?doCanal.length:conta(v)})</button>`).join("");
-    const meses = [];
-    for(let m=r.desde; m<=mesAtual() && meses.length<60; m=mesSeguinte(m)) meses.unshift(m);
+    if(!el("pedcard")) return;
+    R = r; const base = r.lista.filter(doMesOuAberto), doCanal = base.filter(p=>FILTRO.canal==="todos" || p.canal===FILTRO.canal);
+    const conta = (l,f,v) => l.filter(p=>f(p)===v).length, atras = base.filter(p=>aberto(p) && diaPedido(p).slice(0,7)<FILTRO.mes).length;
+    el("pedResumo").innerHTML = atras ? `<b style="color:var(--no)">${plural1(atras,"pedido","pedidos")} de mês anterior ainda sem tratar</b>` : "Os pedidos dos seus canais caem aqui sozinhos";
+    el("pedCards").innerHTML = [["importado","Importado"],["faturado","Faturado"],["expedido","Expedido"]].map(([v,t])=>`<button class="card ${FILTRO.etapa===v?"atv":""}" aria-pressed="${FILTRO.etapa===v}" data-et="${v}"><b>${conta(base,etapaDe,v).toLocaleString("pt-BR")}</b><span>${t}</span></button>`).join("");
+    el("etapaTabs").innerHTML = SITUACOES.map(([v,t])=>`<button role="tab" aria-selected="${!FILTRO.etapa&&!FILTRO.dia&&FILTRO.sit===v}" data-st="${v}">${t} <span>(${v==="todas"?doCanal.length:conta(doCanal,situacaoDe,v)})</span></button>`).join("");
+    const meses = []; for(let m=r.desde; m<=mesAtual() && meses.length<60; m=mesSeguinte(m)) meses.unshift(m);
     if(!meses.includes(FILTRO.mes)) meses.unshift(FILTRO.mes);
-    document.getElementById("mesSel").innerHTML = meses.map(m=>`<option value="${m}" ${FILTRO.mes===m?"selected":""}>${MESES[+m.slice(5,7)-1]}/${m.slice(0,4)}</option>`).join("");
-    const daEtapa = r.lista.filter(p=>FILTRO.etapa==="todas" || etapaDe(p)===FILTRO.etapa);
-    document.getElementById("canalChips").innerHTML = [["todos","Todos"],...Object.keys(NOMES).map(k=>[k,NOMES[k][0]])]
-      .map(([v,n])=>`<button class="chip ${FILTRO.canal===v?"atv":""}" aria-pressed="${FILTRO.canal===v}" data-cn="${v}">${n} (${v==="todos"?daEtapa.length:daEtapa.filter(p=>p.canal===v).length})</button>`).join("");
-    const lista = pedidosFiltrados(r);
-    document.getElementById("pedcard").innerHTML = lista.length ? `<table class="tabela">
-      <tr><th></th><th>Nº</th><th>Data</th><th>Canal</th><th>Cliente</th><th>Produto</th><th style="text-align:right">Total</th><th>Etapa</th><th>NF-e</th><th>Etiqueta</th></tr>
-      ${lista.map(p=>{ const [nome,cor,sigla]=NOMES[p.canal]||[p.canal,"#888",p.canal];
-        const [rot,cls]=ETAPAS[etapaDe(p)]||["—","ok"];
-        const item=(p.itens&&p.itens[0]&&p.itens[0].titulo)||"—";
-        return `<tr>
-          <td><input type="checkbox" class="selPed" data-id="${esc(p.pedido_id)}" ${SEL.has(p.pedido_id)?"checked":""}></td>
-          <td style="font-size:.72rem;color:var(--t2);font-variant-numeric:tabular-nums">#${esc(String(p.pedido_id).slice(-6))}</td>
-          <td style="font-family:var(--mono);font-size:.75rem;color:var(--t3);white-space:nowrap">${diaPedido(p).split("-").reverse().join("/")}</td>
-          <td style="white-space:nowrap">${ico(p.canal,17)} ${nome}</td>
-          <td style="color:var(--t2)">${esc(p.comprador||"—")}</td>
-          <td style="line-height:1.35">${esc(item.length>64?item.slice(0,62).trim()+"…":item)}${(p.itens||[]).length>1?` <small style="color:var(--t3)">+${p.itens.length-1}</small>`:""}</td>
-          <td style="text-align:right;font-family:var(--mono);white-space:nowrap"><b>${brl(p.total)}</b>${p.taxa?`<br><small style="color:var(--t3)">taxa ${brl(p.taxa)}</small>`:""}</td>
+    el("mesSel").innerHTML = meses.map(m=>`<option value="${m}" ${FILTRO.mes===m?"selected":""}>${MESES[+m.slice(5,7)-1]}/${m.slice(0,4)}</option>`).join("");
+    el("pedDia").value = FILTRO.dia; el("pedHoje").textContent = FILTRO.dia ? "Limpar dia" : "Hoje";
+    el("canalChips").innerHTML = [["todos","Todos"],...Object.keys(NOMES).map(k=>[k,NOMES[k][0]])].map(([v,n])=>`<button class="chip ${FILTRO.canal===v?"atv":""}" aria-pressed="${FILTRO.canal===v}" data-cn="${v}">${n} (${v==="todos"?base.length:base.filter(p=>p.canal===v).length})</button>`).join("");
+    const lista = pedidosFiltrados(r), pags = Math.max(1,Math.ceil(lista.length/PED_POR_PAGINA)); FILTRO.pag = Math.min(FILTRO.pag,pags-1);
+    const pagina = lista.slice(FILTRO.pag*PED_POR_PAGINA,(FILTRO.pag+1)*PED_POR_PAGINA), agora = Date.now();
+    el("pedcard").innerHTML = pagina.length ? `<table class="tabela peds">
+      <tr><th></th><th>Nº</th><th>Data</th><th>Canal</th><th>Cliente</th><th style="text-align:right">Total</th><th>Etapa</th><th>NF-e</th><th></th></tr>
+      ${pagina.map(p=>{ const e = etapaDe(p), [rot,cls] = ETAPAS[e], it = p.itens||[], vence = p.despachar_ate && aberto(p) && new Date(p.despachar_ate).getTime()<agora;
+        return `<tr data-ped="${p.id}">
+          <td><input type="checkbox" class="selPed" data-id="${p.id}" aria-label="Marcar pedido ${p.numero}" ${SEL.has(p.id)?"checked":""}></td>
+          <td><b>#${p.numero}</b></td>
+          <td>${dataBRde(diaPedido(p))}${p.despachar_ate?`<small class="${vence?"atraso":""}">${vence?"despacho venceu em":"despacho até"} ${dataBRde(diaLocalDe(p.despachar_ate))}</small>`:""}</td>
+          <td style="white-space:nowrap">${ico(p.canal,17)} ${(NOMES[p.canal]||[p.canal])[0]}</td>
+          <td>${esc(p.comprador||"—")}<small>${esc(String(it[0]?.titulo||"").slice(0,60))}${it.length>1?` +${it.length-1}`:""}</small></td>
+          <td style="text-align:right;white-space:nowrap"><b>${brl(p.total)}</b>${p.taxa?`<small>taxa ${brl(p.taxa)}</small>`:""}</td>
           <td><span class="pill ${cls}">${rot}</span></td>
-          <td style="font-size:.76rem">${p.nota_chave?`<span style="color:var(--t2)">emitida</span>`:etapaDe(p)==="cancelado"?`<span style="color:var(--t3)">não emitir</span>`:etapaDe(p)!=="importado"?`<span style="color:var(--t3)">—</span>`:`<span style="color:var(--no);white-space:nowrap">falta emitir</span>`}</td>
-          <td style="font-size:.76rem">${p.envio_id?`<span style="color:var(--t2)">disponível</span>`:p.canal==="mercado_livre"?`<span style="color:var(--t3)">—</span>`:`<span style="color:var(--t3)" title="Imprima a etiqueta no Seller Center">no canal</span>`}</td></tr>`; }).join("")}
-    </table>` : `<p class='vazio'>${FILTRO.etapa==="importado" && !FILTRO.busca.trim() ? "Tudo em dia: nenhum pedido pendente." : "Nenhum pedido nesse filtro."}</p>`;
-    document.querySelectorAll("#etapaTabs .chip").forEach(b=>b.onclick=()=>{ FILTRO.etapa=b.dataset.st; SEL.clear(); fill(r); });
-    document.querySelectorAll("#canalChips .chip").forEach(b=>b.onclick=()=>{ FILTRO.canal=b.dataset.cn; SEL.clear(); fill(r); });
-    document.getElementById("mesSel").onchange = e=>{ FILTRO.mes=e.target.value; SEL.clear(); recarrega(); };
-    document.querySelectorAll(".selPed").forEach(cb=>cb.onchange=()=>{ cb.checked?SEL.add(cb.dataset.id):SEL.delete(cb.dataset.id); atualizaSel(lista); });
-    const st=document.getElementById("selTodos");
-    if(st) st.checked = lista.length>0 && lista.every(p=>SEL.has(p.pedido_id));
-    if(st) st.onchange=()=>{ document.querySelectorAll(".selPed").forEach(cb=>{ cb.checked=st.checked; st.checked?SEL.add(cb.dataset.id):SEL.delete(cb.dataset.id); }); atualizaSel(lista); };
-    atualizaSel(lista);
+          <td>${seloNota(p)}</td>
+          <td class="linhaBts"><button class="icone" data-abre="${p.id}" title="Abrir pedido" aria-label="Abrir pedido ${p.numero}"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.500 6.500l4 4"/></svg></button><button class="icone perigo" data-exc="${p.id}" title="Excluir da fila" aria-label="Excluir pedido ${p.numero} da fila"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10.500 11v5M13.500 11v5"/></svg></button></td></tr>`; }).join("")}
+    </table>` : `<p class='vazio' style="padding:26px 0;text-align:center">${FILTRO.sit==="pendentes" && !FILTRO.busca.trim() && !FILTRO.etapa && !FILTRO.dia ? "Tudo em dia: nenhum pedido pendente." : "Nenhum pedido nesse filtro."}</p>`;
+    el("pedPag").innerHTML = pags>1 ? `<div class="pedPag"><span>${FILTRO.pag*PED_POR_PAGINA+1} a ${FILTRO.pag*PED_POR_PAGINA+pagina.length} de ${lista.length} pedidos</span><button class="mini" data-pg="-1" ${FILTRO.pag?"":"disabled"}>Anterior</button><button class="mini" data-pg="1" ${FILTRO.pag<pags-1?"":"disabled"}>Próxima</button></div>` : "";
+    const muda = o=>{ Object.assign(FILTRO,{ pag:0 },o); SEL.clear(); fill(R); };
+    document.querySelectorAll("#pedCards [data-et]").forEach(b=>b.onclick=()=>muda({ etapa:FILTRO.etapa===b.dataset.et?"":b.dataset.et, dia:"" }));
+    document.querySelectorAll("#etapaTabs [data-st]").forEach(b=>b.onclick=()=>muda({ sit:b.dataset.st, etapa:"", dia:"" }));
+    document.querySelectorAll("#canalChips .chip").forEach(b=>b.onclick=()=>muda({ canal:b.dataset.cn }));
+    document.querySelectorAll("[data-pg]").forEach(b=>b.onclick=()=>{ FILTRO.pag += +b.dataset.pg; fill(R); el("pedAcoes").scrollIntoView({ block:"nearest" }); });
+    document.querySelectorAll(".selPed").forEach(x=>x.onchange=()=>{ x.checked?SEL.add(+x.dataset.id):SEL.delete(+x.dataset.id); acoes(); });
+    const acha = id => R.lista.find(p=>p.id===+id);
+    document.querySelectorAll("[data-ped]").forEach(tr=>tr.onclick=e=>{ if(!e.target.closest("input,button")) abrirPedido(acha(tr.dataset.ped), terminou); });
+    document.querySelectorAll("[data-abre]").forEach(b=>b.onclick=()=>abrirPedido(acha(b.dataset.abre), terminou));
+    document.querySelectorAll("[data-exc]").forEach(b=>b.onclick=()=>{ const p = acha(b.dataset.exc), q = permissoesDe([p]); q.excluir ? excluir([p]) : toast("Não dá para excluir: "+(q.motivo||"pedido com nota ou já concluído").toLowerCase()+"."); });
+    acoes();
   };
   let vez = 0; // resposta de um mês já trocado é descartada
   const recarrega = async()=>{
     const minha = ++vez;
-    try{
-      const r = await buscaPedidos(FILTRO.mes);
-      if(minha===vez) fill(r);
-    }catch(e){
-      const card = document.getElementById("pedcard");
-      if(minha===vez && card) card.innerHTML = `<p class='vazio'>Não consegui carregar os pedidos: ${esc(humano(e.message))}</p>`;
-    }
+    try{ const r = await buscaPedidos(FILTRO.mes, FILTRO.dia); if(minha===vez) fill(r); }
+    catch(e){ if(minha===vez && el("pedcard")) el("pedcard").innerHTML = `<p class='vazio'>Não consegui carregar os pedidos: ${esc(humano(e.message))}</p>`; }
   };
-  SEL.clear(); recarrega();
-  // concluir e reabrir gravam no banco; a sincronização não desfaz
+  el("mesSel").onchange = e=>{ Object.assign(FILTRO,{ mes:e.target.value, dia:"", pag:0 }); SEL.clear(); recarrega(); };
+  el("pedDia").onchange = e=>{ Object.assign(FILTRO,{ dia:e.target.value, pag:0 }); SEL.clear(); recarrega(); };
+  el("pedHoje").onclick = ()=>{ Object.assign(FILTRO,{ dia:FILTRO.dia?"":hoje(0), pag:0 }); SEL.clear(); recarrega(); };
+  el("buscaPed").oninput = e=>{ FILTRO.busca = e.target.value; FILTRO.pag = 0; if(R) fill(R); };
+
+  const emLotes = async(rpc,alvos,extra)=>{ const LOTE = 500;
+    for(let i=0;i<alvos.length;i+=LOTE){ const { error } = await sb.schema("smartplace").rpc(rpc,{ p_loja:lojaAberta(), p_ids:alvos.slice(i,i+LOTE).map(p=>p.id), ...extra }); if(error){ toast("Não consegui salvar: "+error.message); return false; } }
+    return true; };
+  // concluir, reabrir e excluir gravam no banco; a sincronização não desfaz
   const marcaConcluido = async concluir=>{
-    const alvos = marcados(), n = alvos.length, LOTE = 500;
-    if(!n) return;
-    if(!await pedeConfirmacao(concluir
-      ? `Concluir ${n} pedido${n>1?"s":""} sem emitir nota por aqui?\n\nEles saem de Pendentes e vão para Concluídos.`
-      : `Voltar ${n} pedido${n>1?"s":""} para Pendentes?\n\nO que o marketplace já enviou continua em Concluídos.`)) return;
-    document.querySelectorAll("#selBar button").forEach(b=>b.disabled=true);
-    for(let i=0;i<n;i+=LOTE){
-      const { error } = await sb.schema("smartplace").rpc("pedidos_concluir",{ p_loja:lojaAberta(), p_ids:alvos.slice(i,i+LOTE).map(p=>p.id), p_concluir:concluir });
-      if(error){ toast("Não consegui salvar: "+error.message); break; }
-    }
-    SEL.clear(); CACHE.dados=null; await recarrega();
+    const alvos = marcados(), n = alvos.length, nota = alvos.every(p=>p.nota_chave); if(!n) return;
+    if(!await pedeConfirmacao(concluir ? `Concluir ${plural1(n,"pedido","pedidos")}${nota?" sem imprimir por aqui":" sem emitir nota por aqui"}?\n\n${n>1?"Eles vão":"Ele vai"} para Concluídos.`
+      : `Voltar ${plural1(n,"pedido","pedidos")} para a fila?`, concluir?"Concluir":"Voltar para a fila")) return;
+    await comEspera(concluir?"btnConc":"btnReabrir", async()=>{ if(await emLotes("pedidos_concluir",alvos,{ p_concluir:concluir })) toast(`${plural1(n,"pedido","pedidos")} ${concluir?(n>1?"concluídos":"concluído"):"de volta na fila"}.`,"ok"); await terminou(); });
   };
-  document.getElementById("listaPed").onclick = ()=> formulario("Selecionar pedidos por lista", [
-    { id:"codigos", rot:"Números dos pedidos", req:true, largo:true, dica:"Cole do relatório do marketplace, separados por espaço, vírgula ou linha. Procura no mês escolhido e nos pendentes." },
+  const excluir = async alvos=>{ const n = alvos.length; if(!n) return;
+    if(!await pedeConfirmacao(`Excluir ${n>1?n+" pedidos":"o pedido #"+alvos[0].numero} da fila?\n\n${n>1?"Eles não voltam":"Ele não volta"} ao sincronizar. A venda continua contando no Dashboard.`,"Excluir")) return;
+    await comEspera("btnExc", async()=>{ if(await emLotes("pedidos_excluir",alvos,{})) toast(`${plural1(n,"pedido excluído","pedidos excluídos")} da fila.`,"ok"); await terminou(); });
+  };
+  const imprime = (tipo,botao)=>comEspera(botao, async()=>{
+    const ids = marcados().map(p=>p.id), r = await acaoApi(tipo==="etq"?"gerar_etiquetas":"imprimir_notas",{ ids, tipo });
+    if(!r.success) return toast(humano(r.error));
+    if(r.resultado.pdf){ baixaPdf(r.resultado.pdf,`danfe-${ids.length}-notas.pdf`); await terminou(); return toast(`${plural1(ids.length,"nota","notas")} no PDF.`,"ok"); }
+    SEL.clear(); ZPL_ATUAL = r.resultado.zpl; irPara("etiquetas");
+  });
+  el("listaPed").onclick = ()=> formulario("Selecionar pedidos por lista", [
+    { id:"codigos", rot:"Números dos pedidos", req:true, largo:true, dica:"Cole os números do marketplace ou os da fila (#5014), separados por espaço, vírgula ou linha. Procura no mês escolhido e nos pendentes." },
   ], null, async d=>{
     const codigos = [...new Set(d.codigos.split(/[\s,;]+/).map(x=>x.replace(/^#/,"").toUpperCase()).filter(Boolean))];
-    const achados = (R?.lista||[]).filter(p=>codigos.includes(String(p.pedido_id).toUpperCase()));
+    const acha = x => (R?.lista||[]).find(p=>String(p.pedido_id).toUpperCase()===x) || (R?.lista||[]).find(p=>String(p.numero)===x);
+    const achados = codigos.map(acha).filter(Boolean), faltam = codigos.filter(x=>!acha(x));
     if(!achados.length) return { erro:"Não achei nenhum desses pedidos. Confira o mês escolhido." };
-    achados.forEach(p=>SEL.add(p.pedido_id));
-    FILTRO.etapa="todas"; FILTRO.canal="todos"; FILTRO.busca=""; document.getElementById("buscaPed").value=""; fill(R);
-    if(achados.length<codigos.length) toast(`${achados.length} marcados. ${codigos.length-achados.length} não encontrados neste mês.`);
+    achados.forEach(p=>SEL.add(p.id));
+    Object.assign(FILTRO,{ sit:"todas", etapa:"", canal:"todos", busca:"", dia:"", pag:0 }); el("buscaPed").value = ""; fill(R);
+    toast(`${plural1(achados.length,"pedido marcado","pedidos marcados")}.${faltam.length?` Não encontrei: ${faltam.slice(0,8).join(", ")}${faltam.length>8?"…":""}`:""}`, faltam.length?"":"ok");
   });
-  document.getElementById("buscaPed").oninput = e=>{ FILTRO.busca=e.target.value; if(R) fill(R); };
-  document.getElementById("syncPed").onclick = async()=>{
-    const b=document.getElementById("syncPed"); b.disabled=true; b.textContent="sincronizando…";
-    const r=await acaoApi("sincronizar_pedidos");
-    b.disabled=false; b.textContent="Sincronizar";
-    if(!r.success) return toast(r.error);
-    CACHE.dados=null; recarrega();
-  };
-  // Os botões do lote vivem na barra de seleção e são recriados a cada marcação.
-  function ligaLote(){
-    const be=document.getElementById("btnEtq"); if(be) be.onclick = gerarEtiquetas;
-    const bc=document.getElementById("btnConc"); if(bc) bc.onclick = ()=>marcaConcluido(true);
-    const br=document.getElementById("btnReabrir"); if(br) br.onclick = ()=>marcaConcluido(false);
-    const bn=document.getElementById("btnNfe"); if(bn) bn.onclick = ()=>toast("O faturamento automático de NF-e direto da fila está em integração — é a próxima entrega. Por enquanto, a nota sai pelo seu emissor de sempre.");
-  }
-  const menu=document.getElementById("impMenu");
-  document.getElementById("btnImp").onclick = ()=>{ menu.style.display = menu.style.display==="none"?"block":"none"; };
-  document.querySelectorAll(".impop").forEach(b=>b.onclick=()=>{
-    menu.style.display="none";
-    if(b.dataset.imp==="etq") return gerarEtiquetas();
-    toast("As DANFEs chegam junto com o faturamento automático (em integração) — a nota fiscal vai nascer aqui e a impressão sai em lote.");
-  });
+  SEL.clear(); recarrega();
 }
-async function gerarEtiquetas(){
-  if(!SEL.size) return toast("Marque primeiro os pedidos que você quer imprimir.");
-  const area = document.getElementById("etqArea");
-  if(area) area.innerHTML = `<div class="card" style="margin-top:14px"><p class="vazio">⚙ Buscando etiquetas oficiais no Mercado Livre…</p></div>`;
-  const r = await acaoApi("gerar_etiquetas", { pedido_ids:[...SEL] });
-  if(!r.success){ if(area) area.innerHTML = `<div class="card" style="margin-top:14px"><p class="vazio">Não deu certo: ${esc(r.error)}</p></div>`; else toast(r.error); return; }
-  ZPL_ATUAL = r.resultado.zpl;
-  VIEW="etiquetas"; location.hash="etiquetas"; shell();
+function baixaPdf(b64,nome){ const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([Uint8Array.from(atob(b64),x=>x.charCodeAt(0))],{ type:"application/pdf" })); a.download = nome; a.click(); }
+
+// Confere todos antes; só emite depois do sim, uma nota por vez.
+async function faturarLote(sel, aoFim){
+  const d = document.createElement("dialog"); d.className = "dlg larga"; document.body.appendChild(d);
+  let parar = false, emitindo = false; d.oncancel = e=>{ if(emitindo) e.preventDefault(); }; d.onclose = ()=>{ parar = true; d.remove(); };
+  d.innerHTML = `<h3>Faturar ${sel.length===1?"1 pedido":sel.length+" pedidos"}</h3><p class="carregando" id="fatSt">Conferindo os pedidos…</p>`; d.showModal();
+  const prontos = [], falta = []; let geral = null;
+  for(const p of sel){ // o primeiro problema da loja vale para todos: não insiste
+    if(parar) return;
+    const r = await acaoApi("faturar_pedido",{ pedido_id:p.id, confirmar:false }), x = r.resultado||{};
+    if(!r.success) falta.push([p,humano(r.error)]); else if(x.pronto) prontos.push([p,x]); else if(x.ja_faturado) falta.push([p,"já tem nota"]); else { if(x.geral){ geral = x; break; } falta.push([p,x.como_resolver]); }
+    const st = document.getElementById("fatSt"); if(st) st.textContent = `Conferindo ${prontos.length+falta.length} de ${sel.length}…`;
+  }
+  if(parar) return;
+  const prod = prontos[0]?.[1].ambiente==="produção", linhas = falta.map(([p,m])=>`<li><b>#${p.numero}</b> ${esc(m)}</li>`).join("");
+  d.innerHTML = geral ? `<h3>Ainda não dá para emitir</h3><p>Falta ${esc(geral.falta[0])}.\n\n${esc(geral.como_resolver)}</p><div><button class="btn sec" data-x>Fechar</button><button class="btn" data-fiscal>Abrir Fiscal</button></div>`
+    : `<h3>Faturar pedidos</h3><dl class="fatR"><div><dt>Prontos para emitir</dt><dd>${prontos.length} de ${sel.length}</dd></div><div><dt>Total das notas</dt><dd>${brl(prontos.reduce((s,[,x])=>s+Number(x.total||0),0))}</dd></div><div><dt>Validade</dt><dd>${prontos.length?(prod?"Vale de verdade":"Teste, sem valor fiscal"):"—"}</dd></div></dl>
+      ${linhas?`<p style="margin-bottom:6px"><b>Ficam de fora:</b></p><ul class="fatF">${linhas}</ul>`:""}${prontos.length&&prod?`<p>A nota só pode ser cancelada dentro do prazo da SEFAZ.</p>`:""}
+      <div><button class="btn sec" data-x>Cancelar</button>${prontos.length?`<button class="btn" data-ok>Emitir ${prontos.length===1?"1 nota":prontos.length+" notas"}</button>`:""}</div>`;
+  d.querySelector("[data-x]").onclick = ()=>d.close();
+  const fis = d.querySelector("[data-fiscal]"); if(fis) fis.onclick = ()=>{ d.close(); irPara("fiscal"); };
+  const ok = d.querySelector("[data-ok]"); if(!ok) return;
+  ok.onclick = async()=>{ emitindo = true; let feitas = 0; const ruins = [];
+    for(const [p] of prontos){ d.innerHTML = `<h3>Emitindo as notas</h3><p class="carregando">${feitas+ruins.length+1} de ${prontos.length}. Não feche esta janela.</p>`;
+      const r = await acaoApi("faturar_pedido",{ pedido_id:p.id, confirmar:true }), x = r.resultado||{};
+      if(r.success && (x.faturado||x.ja_faturado)) feitas++; else ruins.push([p, !r.success?humano(r.error):x.motivo||x.como_resolver||"não foi emitida"]); }
+    emitindo = false;
+    d.innerHTML = `<h3>${feitas} de ${prontos.length} notas emitidas</h3>${feitas?`<p>Elas estão em Falta impressão.</p>`:""}${ruins.length?`<ul class="fatF">${ruins.map(([p,m])=>`<li><b>#${p.numero}</b> ${esc(m)}</li>`).join("")}</ul>`:""}<div><button class="btn" data-x>Fechar</button></div>`;
+    d.querySelector("[data-x]").onclick = ()=>d.close(); aoFim(); };
+}
+function abrirPedido(p, aoFim){
+  if(!p) return; const d = document.createElement("dialog"), q = permissoesDe([p]), [rot,cls] = ETAPAS[etapaDe(p)], it = p.itens||[]; d.className = "dlg larga"; document.body.appendChild(d); d.onclose = ()=>d.remove();
+  const par = (t,v)=>v?`<div><dt>${t}</dt><dd>${v}</dd></div>`:"", quando = x=>x?new Date(x).toLocaleString("pt-BR",{ day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit" }):"";
+  d.innerHTML = `<h3>Pedido #${p.numero} <span class="pill ${cls}">${rot}</span></h3>
+    ${p.nota_status==="rejeitada"?`<p class="avisoR"><b>Nota rejeitada.</b> ${esc(p.nota_mensagem||"")}</p>`:p.nota_mensagem?`<p class="avisoR">${esc(p.nota_mensagem)}</p>`:""}
+    <dl class="fatR">${par("Canal",`${ico(p.canal,15)} ${(NOMES[p.canal]||[p.canal])[0]}`)}${par("Número no canal",esc(p.pedido_id))}${par("Cliente",esc(p.comprador||""))}${par("Vendido em",quando(p.criado_canal_em))}${par("Despachar até",quando(p.despachar_ate))}
+      ${par("Nota",p.nota_chave?`${esc(p.nota_numero||"")}${p.nota_externa?" (outro sistema)":""}, ${quando(p.faturado_em)}`:"")}${par("Chave",p.nota_chave?`<small>${esc(p.nota_chave)}</small>`:"")}${par("Concluído à mão em",quando(p.concluido_em))}</dl>
+    <table class="tabela"><tr><th>Produto</th><th style="text-align:right">Qtd</th><th style="text-align:right">Preço</th></tr>${it.map(i=>`<tr><td>${esc(i.titulo||"—")}<small>${esc(i.sku||"sem SKU")}</small></td><td style="text-align:right">${Number(i.qtd||1)}</td><td style="text-align:right;white-space:nowrap">${brl(i.preco)}</td></tr>`).join("")}</table>
+    <p class="fatT">Total <b>${brl(p.total)}</b>${p.taxa?` · taxa do canal ${brl(p.taxa)}`:""}</p>
+    <div>${p.nota_id?`<button class="btn sec" data-xml>Baixar XML</button>`:""}<button class="btn sec" data-x>Fechar</button>${q.faturar?`<button class="btn" data-fat>${p.nota_status==="rejeitada"?"Faturar de novo":"Faturar"}</button>`:""}</div>`;
+  d.showModal(); d.querySelector("[data-x]").onclick = ()=>d.close();
+  const f = d.querySelector("[data-fat]"); if(f) f.onclick = ()=>{ d.close(); faturarLote([p],aoFim); };
+  const x = d.querySelector("[data-xml]"); if(x) x.onclick = async()=>{ x.disabled = true; const r = await acaoApi("imprimir_notas",{ ids:[p.id], tipo:"xml" }); x.disabled = false; if(!r.success) return toast(humano(r.error));
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([r.resultado.xml],{ type:"application/xml" })); a.download = r.resultado.nome; a.click(); };
 }
 
 // ── Gestão IA (ações rápidas + chat + automações + histórico) ──
@@ -3808,13 +3871,14 @@ const AJUDA = {
     "<b>Lucro venda a venda</b> mostra cada venda. <b>Conciliado</b> é o valor que o marketplace já fechou; <b>estimado</b> usa a tabela do canal até ele fechar.",
     "Em <b>Definir meta</b> você coloca quanto quer vender no mês. <b>Baixar planilha</b> traz o resultado de cada canal.",
   ]},
-  pedidos: { t:"Pedidos", p:"Os pedidos de todos os canais num lugar só, com nota e etiqueta.", passos:[
-    "Os pedidos chegam sozinhos várias vezes por dia. Pra puxar agora, clique em <b>Sincronizar</b>.",
-    "A tela abre em <b>Pendentes</b>: o que ainda precisa de você, de qualquer mês. O que o marketplace já enviou vai sozinho para <b>Concluídos</b>.",
-    "Já tratou o pedido ou emitiu a nota em outro sistema? Marque e clique em <b>Concluir s/ nota</b>. Se errar, abra Concluídos e use <b>Voltar para Pendentes</b>.",
-    "Para marcar muitos de uma vez, use <b>Selecionar todos</b> ou cole os números em <b>Selecionar lista</b>. A busca procura em todas as etapas.",
-    "Marque os pedidos e use <b>Gerar etiqueta</b>: sai a etiqueta de envio com os produtos do pedido na mesma etiqueta.",
-    "<b>Emitir nota</b> direto da fila está em integração. Por enquanto a nota sai pelo seu emissor de sempre; as DANFEs chegam junto com essa entrega.",
+  pedidos: { t:"Pedidos", p:"Os pedidos de todos os canais numa fila só, da venda à impressão.", passos:[
+    "Os pedidos chegam sozinhos várias vezes por dia. Para puxar agora, clique em <b>Sincronizar</b>.",
+    "<b>Pendentes</b> é o que falta tratar, de qualquer mês. <b>Falta impressão</b> já tem nota. <b>Concluídos</b> foi impresso ou enviado. <b>Rejeitadas</b> mostra a nota que a SEFAZ recusou: abra o pedido para ler o motivo.",
+    "Marque os pedidos e os botões que valem para eles acendem. Botão apagado? Passe o mouse para ver o porquê.",
+    "<b>Faturar</b> confere tudo antes e só emite depois do seu sim. Nota emitida em outro sistema e informada à Shopee aparece sozinha aqui.",
+    "Não vai emitir por aqui? Use <b>Concluir s/ nota</b>. Se errar, abra Concluídos e use <b>Voltar para a fila</b>.",
+    "<b>Imprimir</b> traz a etiqueta, a DANFE ou as duas juntas. Se faltar a de um pedido, não sai nada pela metade.",
+    "<b>Excluir</b> só tira da fila: a venda continua contando no Dashboard.",
   ]},
   etiquetas: { t:"Etiquetas", p:"Ver e imprimir etiquetas na impressora térmica.", passos:[
     "O jeito mais rápido: marque os pedidos em <b>Pedidos</b> e gere as etiquetas de uma vez.",
