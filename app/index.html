@@ -868,22 +868,66 @@ async function carregarDash(){
 
 
 // ── Pedidos (fila estilo Vendas Online: etapas, mês, seleção, etiquetas, faturar) ──
-let FILTRO = { etapa:"todas", canal:"todos", busca:"", mes:"todos" };
-let SEL = new Set();
-const ETAPAS = { importado:["Importado","ok"], concluido:["Concluído","ok2"], faturado:["Faturado","ok"], cancelado:["Cancelado","ruim"] };
-const etapaDe = p => p.etapa || (String(p.status).toLowerCase().includes("cancel") ? "cancelado" : "importado");
+// Mesmo processo do Vendas Online: abre em Pendentes, o mês filtra só o histórico
+// e pendente de mês passado nunca some da fila.
+const mesAtual = () => hoje(0).slice(0,7);
+let FILTRO = { etapa:"importado", canal:"todos", busca:"", mes:mesAtual() };
+let SEL = new Set(); // pedido_id dos marcados
+const MESES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const ETAPAS = { importado:["Pendente","ok"], nao_pago:["Não pago","ok2"], faturado:["Faturado","ok"], concluido:["Concluído","ok2"], cancelado:["Cancelado","ruim"] };
+// O que o marketplace já despachou não tem mais nada a tratar aqui.
+const STATUS_CONCLUIDO = ["SHIPPED","TO_CONFIRM_RECEIVE","COMPLETED","TO_RETURN","IN_TRANSIT","DELIVERED","ATENDIDO"];
+const STATUS_NAO_PAGO = ["UNPAID","ON_HOLD"];
+const STATUS_ABERTO = ["READY_TO_SHIP","PROCESSED","RETRY_SHIP","AWAITING_SHIPMENT","AWAITING_COLLECTION","PARTIALLY_SHIPPING","paid","partially_refunded","aprovado"];
+const etapaDe = p => {
+  const st = String(p.status||"").toUpperCase();
+  if(st.includes("CANCEL") || p.etapa==="cancelado") return "cancelado";
+  if(p.concluido_em || p.etapa==="concluido" || STATUS_CONCLUIDO.includes(st)) return "concluido";
+  if(p.nota_chave || p.etapa==="faturado" || st==="FATURADO") return "faturado";
+  return STATUS_NAO_PAGO.includes(st) ? "nao_pago" : "importado";
+};
+const diaPedido = p => p.criado_canal_em ? new Date(new Date(p.criado_canal_em).getTime()-FUSO_MS).toISOString().slice(0,10) : "";
+const inicioDoMes = m => `${m}-01T00:00:00-04:00`;
+const mesSeguinte = m => { const [a,n]=m.split("-").map(Number); return new Date(Date.UTC(a,n,1)).toISOString().slice(0,7); };
+const lojaAberta = () => LOJA_ATUAL || CACHE.painel?.loja?.id || "";
+
+// A fila lê a tabela direto (o banco só entrega as lojas do login): o mês
+// escolhido inteiro + o que ficou em aberto nos meses anteriores.
+const PAGINA_BANCO = 1000;
+async function buscaPedidos(mes){
+  const campos = "id,canal,pedido_id,status,etapa,total,taxa,comprador,criado_canal_em,itens,envio_id,nota_chave,concluido_em";
+  const tudo = async filtra => {
+    const out = [];
+    for(let i=0;;i+=PAGINA_BANCO){
+      const { data, error } = await filtra(sb.schema("smartplace").from("pedidos").select(campos).eq("loja_id", lojaAberta()))
+        .order("criado_canal_em",{ ascending:false }).order("id").range(i, i+PAGINA_BANCO-1);
+      if(error) throw new Error(error.message);
+      out.push(...data);
+      if(data.length < PAGINA_BANCO) return out;
+    }
+  };
+  const [doMes, abertos, primeiro] = await Promise.all([
+    tudo(q=>q.gte("criado_canal_em", inicioDoMes(mes)).lt("criado_canal_em", inicioDoMes(mesSeguinte(mes)))),
+    tudo(q=>q.is("concluido_em", null).is("nota_chave", null).in("status", STATUS_ABERTO)),
+    sb.schema("smartplace").from("pedidos").select("criado_canal_em").eq("loja_id", lojaAberta()).order("criado_canal_em").limit(1),
+  ]);
+  const porId = new Map(doMes.map(p=>[p.id,p]));
+  abertos.forEach(p=>{ if(etapaDe(p)==="importado") porId.set(p.id,p); });
+  const lista = [...porId.values()].sort((a,b)=>String(b.criado_canal_em).localeCompare(String(a.criado_canal_em)));
+  return { lista, desde: primeiro.data?.[0] ? diaPedido(primeiro.data[0]).slice(0,7) : mesAtual() };
+}
+function combinaBusca(p){
+  const q = FILTRO.busca.trim().toLowerCase();
+  return (p.pedido_id+" "+(p.comprador||"")+" "+(p.itens||[]).map(i=>(i.titulo||"")+" "+(i.sku||"")).join(" ")).toLowerCase().includes(q);
+}
 function pedidosFiltrados(r){
-  return (r.ultimos||[]).filter(p=>{
-    if(FILTRO.etapa!=="todas" && etapaDe(p)!==FILTRO.etapa) return false;
-    if(FILTRO.canal!=="todos" && p.canal!==FILTRO.canal) return false;
-    if(FILTRO.mes!=="todos" && (p.criado_canal_em||"").slice(0,7)!==FILTRO.mes) return false;
-    if(FILTRO.busca){ const q=FILTRO.busca.toLowerCase();
-      const alvo=(p.pedido_id+" "+(p.comprador||"")+" "+(p.itens||[]).map(i=>(i.titulo||"")+" "+(i.sku||"")).join(" ")).toLowerCase();
-      if(!alvo.includes(q)) return false; }
-    return true;
+  return r.lista.filter(p=>{
+    // quem digita quer ACHAR o pedido: a busca vale em todas as etapas e canais
+    if(FILTRO.busca.trim()) return combinaBusca(p);
+    return (FILTRO.etapa==="todas" || etapaDe(p)===FILTRO.etapa) && (FILTRO.canal==="todos" || p.canal===FILTRO.canal);
   });
 }
-const MESES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+
 function viewPedidos(c){
   c.innerHTML = `
     <div class="cabRel">
@@ -891,8 +935,9 @@ function viewPedidos(c){
         <h1 style="margin:0">Pedidos</h1>
         <div class="sub-h1" id="pedResumo">Fila unificada dos seus canais</div>
       </div>
-      <div style="display:flex;gap:8px;align-items:center;position:relative">
-        <select id="mesSel" class="busca" style="min-width:0"></select>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;position:relative">
+        <select id="mesSel" aria-label="Mês" class="busca" style="min-width:0"></select>
+        <button class="mini" id="listaPed" title="Cole os números dos pedidos e marque todos de uma vez">Selecionar lista</button>
         <button class="mini" id="syncPed">Sincronizar</button>
         <button class="mini" id="btnImp">Imprimir</button>
         <div id="impMenu" class="card" style="display:none;position:absolute;right:0;top:115%;z-index:30;min-width:260px;padding:8px">
@@ -914,15 +959,20 @@ function viewPedidos(c){
     <div id="selBar"></div>
     <div class="card" style="padding:16px 20px;overflow-x:auto" id="pedcard"><p class="vazio">carregando…</p></div>
     <div id="etqArea"></div>`;
+  let R = null; // última leitura do banco
+  const marcados = ()=> (R?.lista||[]).filter(p=>SEL.has(p.pedido_id));
   const somaSel = lista => lista.filter(p=>SEL.has(p.pedido_id)).reduce((s,p)=>s+Number(p.total||0),0);
   const atualizaSel = lista=>{
-    const n=SEL.size;
+    const n=SEL.size, sel=marcados();
+    const pode = { concluir: sel.every(p=>["importado","nao_pago"].includes(etapaDe(p))), reabrir: sel.length>0 && sel.every(p=>p.concluido_em) };
     document.getElementById("selBar").innerHTML = n?`
       <div style="border:1px solid var(--acc);background:var(--p);padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px">
         <b style="font-size:.86rem">${n} pedido${n>1?"s":""} marcado${n>1?"s":""}</b>
         <span style="color:var(--t3)">·</span>
-        <span style="font-size:.84rem;color:var(--t2)">${brl(somaSel(lista))}</span>
-        <button class="mini" id="btnNfe" style="background:var(--n);border-color:var(--n);color:#FFF">Emitir nota${n>1?" dos "+n:""}</button>
+        <span style="font-size:.84rem;color:var(--t2)">${brl(somaSel(R.lista))}</span>
+        <button class="mini" id="btnNfe" ${pode.concluir?"":"disabled"} style="background:var(--n);border-color:var(--n);color:#FFF">Emitir nota${n>1?" dos "+n:""}</button>
+        <button class="mini" id="btnConc" ${pode.concluir?"":"disabled"} title="${pode.concluir?"Fecha os marcados que já foram enviados ou tiveram a nota emitida em outro sistema":"Só para pedido pendente. Tem outro tipo na seleção"}">Concluir s/ nota (${n})</button>
+        ${pode.reabrir?`<button class="mini" id="btnReabrir">Voltar para Pendentes (${n})</button>`:""}
         <button class="mini" id="btnEtq">Gerar etiqueta</button>
         <button class="mini" id="limparSel" style="margin-left:auto;border-color:transparent;color:var(--t3)">Limpar</button>
       </div>`:"";
@@ -932,21 +982,21 @@ function viewPedidos(c){
   };
   const fill = r=>{
     if(!document.getElementById("pedcard")) return;
-    if(r.erro){ document.getElementById("pedcard").innerHTML = `<p class='vazio'>${esc(humano(r.erro))}</p>`; return; }
-    const todos = r.ultimos||[];
-    const conta = e => todos.filter(p=>etapaDe(p)===e).length;
-    const nImp=conta("importado"), nConc=conta("concluido"), nCanc=conta("cancelado"), nFat=conta("faturado");
-    const semNota = todos.filter(p=>etapaDe(p)!=="cancelado" && !p.nota_chave).length;
-    const pr = document.getElementById("pedResumo");
-    if(pr) pr.innerHTML = `${todos.length} pedidos no período${semNota?` · <span style="color:var(--no)">${semNota} ainda sem nota fiscal</span>`:""}`;
-    document.getElementById("etapaTabs").innerHTML = [["importado","Pendentes",nImp],["faturado","Faturados",nFat],["concluido","Concluídos",nConc],["cancelado","Cancelados",nCanc],["todas","Todas",todos.length]]
-      .map(([v,nm,q])=>`<button class="chip ${FILTRO.etapa===v?"atv":""}" data-st="${v}">${nm} (${q})</button>`).join("");
-    const meses=[...new Set(todos.map(p=>(p.criado_canal_em||"").slice(0,7)))].filter(Boolean).sort().reverse();
-    document.getElementById("mesSel").innerHTML = `<option value="todos">Todos os meses</option>`+meses.map(m=>`<option value="${m}" ${FILTRO.mes===m?"selected":""}>${MESES[+m.slice(5,7)-1]}/${m.slice(0,4)}</option>`).join("");
-    const porCanalQ = {todos:todos.length};
-    todos.forEach(p=>porCanalQ[p.canal]=(porCanalQ[p.canal]||0)+1);
+    R = r;
+    const doCanal = r.lista.filter(p=>FILTRO.canal==="todos" || p.canal===FILTRO.canal);
+    const conta = e => doCanal.filter(p=>etapaDe(p)===e).length;
+    const atrasados = doCanal.filter(p=>etapaDe(p)==="importado" && diaPedido(p).slice(0,7)<FILTRO.mes).length;
+    const pr = document.getElementById("pedResumo"), nPend = conta("importado");
+    if(pr) pr.innerHTML = `${nPend ? `<b>${nPend} pendente${nPend>1?"s":""}</b>` : "Nenhum pedido pendente"}${atrasados?` · <span style="color:var(--no)">${atrasados} de mês anterior</span>`:""}`;
+    document.getElementById("etapaTabs").innerHTML = [["importado","Pendentes"],["faturado","Faturados"],["concluido","Concluídos"],["cancelado","Cancelados"],["todas","Todas"]]
+      .map(([v,nm])=>`<button class="chip ${FILTRO.etapa===v?"atv":""}" aria-pressed="${FILTRO.etapa===v}" data-st="${v}">${nm} (${v==="todas"?doCanal.length:conta(v)})</button>`).join("");
+    const meses = [];
+    for(let m=r.desde; m<=mesAtual() && meses.length<60; m=mesSeguinte(m)) meses.unshift(m);
+    if(!meses.includes(FILTRO.mes)) meses.unshift(FILTRO.mes);
+    document.getElementById("mesSel").innerHTML = meses.map(m=>`<option value="${m}" ${FILTRO.mes===m?"selected":""}>${MESES[+m.slice(5,7)-1]}/${m.slice(0,4)}</option>`).join("");
+    const daEtapa = r.lista.filter(p=>FILTRO.etapa==="todas" || etapaDe(p)===FILTRO.etapa);
     document.getElementById("canalChips").innerHTML = [["todos","Todos"],...Object.keys(NOMES).map(k=>[k,NOMES[k][0]])]
-      .map(([v,n])=>`<button class="chip ${FILTRO.canal===v?"atv":""}" data-cn="${v}">${n} (${porCanalQ[v]||0})</button>`).join("");
+      .map(([v,n])=>`<button class="chip ${FILTRO.canal===v?"atv":""}" aria-pressed="${FILTRO.canal===v}" data-cn="${v}">${n} (${v==="todos"?daEtapa.length:daEtapa.filter(p=>p.canal===v).length})</button>`).join("");
     const lista = pedidosFiltrados(r);
     document.getElementById("pedcard").innerHTML = lista.length ? `<table class="tabela">
       <tr><th></th><th>Nº</th><th>Data</th><th>Canal</th><th>Cliente</th><th>Produto</th><th style="text-align:right">Total</th><th>Etapa</th><th>NF-e</th><th>Etiqueta</th></tr>
@@ -956,35 +1006,73 @@ function viewPedidos(c){
         return `<tr>
           <td><input type="checkbox" class="selPed" data-id="${esc(p.pedido_id)}" ${SEL.has(p.pedido_id)?"checked":""}></td>
           <td style="font-size:.72rem;color:var(--t2);font-variant-numeric:tabular-nums">#${esc(String(p.pedido_id).slice(-6))}</td>
-          <td style="font-family:var(--mono);font-size:.75rem;color:var(--t3);white-space:nowrap">${(p.criado_canal_em||"").slice(8,10)}/${(p.criado_canal_em||"").slice(5,7)}/${(p.criado_canal_em||"").slice(0,4)}</td>
+          <td style="font-family:var(--mono);font-size:.75rem;color:var(--t3);white-space:nowrap">${diaPedido(p).split("-").reverse().join("/")}</td>
           <td style="white-space:nowrap">${ico(p.canal,17)} ${nome}</td>
           <td style="color:var(--t2)">${esc(p.comprador||"—")}</td>
           <td>${esc(item).slice(0,42)}${(p.itens||[]).length>1?` <small style="color:var(--t3)">+${p.itens.length-1}</small>`:""}</td>
           <td style="text-align:right;font-family:var(--mono);white-space:nowrap"><b>${brl(p.total)}</b>${p.taxa?`<br><small style="color:var(--t3)">taxa ${brl(p.taxa)}</small>`:""}</td>
           <td><span class="pill ${cls}">${rot}</span></td>
-          <td style="font-size:.76rem">${p.nota_chave?`<span style="color:var(--t2)">emitida</span>`:etapaDe(p)==="cancelado"?`<span style="color:var(--t3)">não emitir</span>`:`<span style="color:var(--no)">falta emitir</span>`}</td>
+          <td style="font-size:.76rem">${p.nota_chave?`<span style="color:var(--t2)">emitida</span>`:etapaDe(p)==="cancelado"?`<span style="color:var(--t3)">não emitir</span>`:etapaDe(p)!=="importado"?`<span style="color:var(--t3)">—</span>`:`<span style="color:var(--no)">falta emitir</span>`}</td>
           <td style="font-size:.76rem">${p.envio_id?`<span style="color:var(--t2)">disponível</span>`:p.canal==="mercado_livre"?`<span style="color:var(--t3)">—</span>`:`<span style="color:var(--t3)">no Seller Center</span>`}</td></tr>`; }).join("")}
-    </table>` : "<p class='vazio'>Nenhum pedido nesse filtro.</p>";
-    document.querySelectorAll("#etapaTabs .chip").forEach(b=>b.onclick=()=>{ FILTRO.etapa=b.dataset.st; fill(r); });
-    document.querySelectorAll("#canalChips .chip").forEach(b=>b.onclick=()=>{ FILTRO.canal=b.dataset.cn; fill(r); });
-    document.getElementById("mesSel").onchange = e=>{ FILTRO.mes=e.target.value; fill(r); };
+    </table>` : `<p class='vazio'>${FILTRO.etapa==="importado" && !FILTRO.busca.trim() ? "Tudo em dia: nenhum pedido pendente." : "Nenhum pedido nesse filtro."}</p>`;
+    document.querySelectorAll("#etapaTabs .chip").forEach(b=>b.onclick=()=>{ FILTRO.etapa=b.dataset.st; SEL.clear(); fill(r); });
+    document.querySelectorAll("#canalChips .chip").forEach(b=>b.onclick=()=>{ FILTRO.canal=b.dataset.cn; SEL.clear(); fill(r); });
+    document.getElementById("mesSel").onchange = e=>{ FILTRO.mes=e.target.value; SEL.clear(); recarrega(); };
     document.querySelectorAll(".selPed").forEach(cb=>cb.onchange=()=>{ cb.checked?SEL.add(cb.dataset.id):SEL.delete(cb.dataset.id); atualizaSel(lista); });
     const st=document.getElementById("selTodos");
+    if(st) st.checked = lista.length>0 && lista.every(p=>SEL.has(p.pedido_id));
     if(st) st.onchange=()=>{ document.querySelectorAll(".selPed").forEach(cb=>{ cb.checked=st.checked; st.checked?SEL.add(cb.dataset.id):SEL.delete(cb.dataset.id); }); atualizaSel(lista); };
     atualizaSel(lista);
   };
-  dados().then(fill);
-  document.getElementById("buscaPed").oninput = async e=>{ FILTRO.busca=e.target.value; fill(await dados()); };
+  let vez = 0; // resposta de um mês já trocado é descartada
+  const recarrega = async()=>{
+    const minha = ++vez;
+    try{
+      const r = await buscaPedidos(FILTRO.mes);
+      if(minha===vez) fill(r);
+    }catch(e){
+      const card = document.getElementById("pedcard");
+      if(minha===vez && card) card.innerHTML = `<p class='vazio'>Não consegui carregar os pedidos: ${esc(humano(e.message))}</p>`;
+    }
+  };
+  SEL.clear(); recarrega();
+  // concluir e reabrir gravam no banco; a sincronização não desfaz
+  const marcaConcluido = async concluir=>{
+    const alvos = marcados(), n = alvos.length, LOTE = 500;
+    if(!n) return;
+    if(!confirm(concluir
+      ? `Concluir ${n} pedido${n>1?"s":""} sem emitir nota por aqui?\n\nEles saem de Pendentes e vão para Concluídos.`
+      : `Voltar ${n} pedido${n>1?"s":""} para Pendentes?\n\nO que o marketplace já enviou continua em Concluídos.`)) return;
+    document.querySelectorAll("#selBar button").forEach(b=>b.disabled=true);
+    for(let i=0;i<n;i+=LOTE){
+      const { error } = await sb.schema("smartplace").rpc("pedidos_concluir",{ p_loja:lojaAberta(), p_ids:alvos.slice(i,i+LOTE).map(p=>p.id), p_concluir:concluir });
+      if(error){ alert("Não consegui salvar: "+error.message); break; }
+    }
+    SEL.clear(); CACHE.dados=null; await recarrega();
+  };
+  document.getElementById("listaPed").onclick = ()=> formulario("Selecionar pedidos por lista", [
+    { id:"codigos", rot:"Números dos pedidos", req:true, largo:true, dica:"Cole do relatório do marketplace, separados por espaço, vírgula ou linha. Procura no mês escolhido e nos pendentes." },
+  ], null, async d=>{
+    const codigos = [...new Set(d.codigos.split(/[\s,;]+/).map(x=>x.replace(/^#/,"").toUpperCase()).filter(Boolean))];
+    const achados = (R?.lista||[]).filter(p=>codigos.includes(String(p.pedido_id).toUpperCase()));
+    if(!achados.length) return { erro:"Não achei nenhum desses pedidos. Confira o mês escolhido." };
+    achados.forEach(p=>SEL.add(p.pedido_id));
+    FILTRO.etapa="todas"; FILTRO.canal="todos"; FILTRO.busca=""; document.getElementById("buscaPed").value=""; fill(R);
+    if(achados.length<codigos.length) alert(`${achados.length} marcados. ${codigos.length-achados.length} não encontrados neste mês.`);
+  });
+  document.getElementById("buscaPed").oninput = e=>{ FILTRO.busca=e.target.value; if(R) fill(R); };
   document.getElementById("syncPed").onclick = async()=>{
     const b=document.getElementById("syncPed"); b.disabled=true; b.textContent="sincronizando…";
     const r=await acaoApi("sincronizar_pedidos");
     b.disabled=false; b.textContent="Sincronizar";
     if(!r.success) return alert("Ops: "+r.error);
-    fill(await dados(true));
+    CACHE.dados=null; recarrega();
   };
   // Os botões do lote vivem na barra de seleção e são recriados a cada marcação.
   function ligaLote(){
     const be=document.getElementById("btnEtq"); if(be) be.onclick = gerarEtiquetas;
+    const bc=document.getElementById("btnConc"); if(bc) bc.onclick = ()=>marcaConcluido(true);
+    const br=document.getElementById("btnReabrir"); if(br) br.onclick = ()=>marcaConcluido(false);
     const bn=document.getElementById("btnNfe"); if(bn) bn.onclick = ()=>alert("O faturamento automático de NF-e direto da fila está em integração — é a próxima entrega. Por enquanto, a nota sai pelo seu emissor de sempre.");
   }
   const menu=document.getElementById("impMenu");
@@ -2984,7 +3072,9 @@ const AJUDA = {
   ]},
   pedidos: { t:"Pedidos", p:"Os pedidos de todos os canais num lugar só, com nota e etiqueta.", passos:[
     "Os pedidos chegam sozinhos várias vezes por dia. Pra puxar agora, clique em <b>Sincronizar</b>.",
-    "Filtre pela etapa e pelo canal, ou busque por número do pedido, cliente, produto ou SKU.",
+    "A tela abre em <b>Pendentes</b>: o que ainda precisa de você, de qualquer mês. O que o marketplace já enviou vai sozinho para <b>Concluídos</b>.",
+    "Já tratou o pedido ou emitiu a nota em outro sistema? Marque e clique em <b>Concluir s/ nota</b>. Se errar, abra Concluídos e use <b>Voltar para Pendentes</b>.",
+    "Para marcar muitos de uma vez, use <b>Selecionar todos</b> ou cole os números em <b>Selecionar lista</b>. A busca procura em todas as etapas.",
     "Marque os pedidos e use <b>Gerar etiqueta</b>: sai a etiqueta de envio com os produtos do pedido na mesma etiqueta.",
     "<b>Emitir nota</b> direto da fila está em integração. Por enquanto a nota sai pelo seu emissor de sempre; as DANFEs chegam junto com essa entrega.",
   ]},
