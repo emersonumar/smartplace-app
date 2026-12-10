@@ -952,7 +952,7 @@ async function gerarEtiquetas(){
 // Formulário de verdade: o cliente vê tudo de uma vez, corrige o que quiser e
 // salva. Perguntar campo por campo em caixinha é o tipo de coisa que faz o
 // cliente desistir no terceiro produto.
-function formulario(titulo, campos, valores, aoSalvar){
+function formulario(titulo, campos, valores, aoSalvar, aoMontar){
   const v = valores || {};
   const campo = c => {
     const val = v[c.id] == null ? (c.padrao || "") : v[c.id];
@@ -989,6 +989,7 @@ function formulario(titulo, campos, valores, aoSalvar){
   fundo.querySelector(".cancelar").onclick = fechar;
   fundo.onclick = e=>{ if(e.target===fundo) fechar(); };
   form.querySelector("input,select")?.focus();
+  if(aoMontar) aoMontar(form);
   form.onsubmit = async e=>{
     e.preventDefault();
     const dados = {};
@@ -1396,6 +1397,121 @@ async function viewCadastroSku(c){
 
 // Fiscal: três passos que travam em sequência. O cliente nunca vê o emissor —
 // ele preenche aqui e o SmartPlace resolve por baixo.
+// ── Dados da empresa pelo CNPJ e pelo CEP (bases públicas, direto do navegador) ──
+const soNumeros = t => String(t||"").replace(/\D/g,"");
+function cnpjValido(n){
+  if(!/^\d{14}$/.test(n) || /^(\d)\1+$/.test(n)) return false;
+  const digito = tam => {
+    let soma = 0, peso = tam - 7;
+    for(let i=0;i<tam;i++){ soma += Number(n[i]) * peso--; if(peso<2) peso = 9; }
+    return soma % 11 < 2 ? 0 : 11 - soma % 11;
+  };
+  return digito(12) === Number(n[12]) && digito(13) === Number(n[13]);
+}
+async function consultaPublica(url){
+  const r = await fetch(url, { signal: AbortSignal.timeout(8000) });
+  if(!r.ok) throw new Error(`consulta respondeu ${r.status}`);
+  return r.json();
+}
+// Tenta a primeira base; se ela falhar, usa a reserva. Nenhuma respondeu = null.
+async function primeiraQueResponder(consultas){
+  for(const consulta of consultas){
+    try{ const d = await consulta(); if(d) return d; }
+    catch(e){ console.warn("Consulta pública falhou:", e.message); }
+  }
+  return null;
+}
+const ruaCompleta = (tipo, rua) => {
+  const t = String(tipo||"").trim(), r = String(rua||"").trim();
+  return !t || r.toUpperCase().startsWith(t.toUpperCase()+" ") ? r : `${t} ${r}`;
+};
+// regime null = a base não informou: o lojista escolhe
+const regimeDe = simples => simples == null ? null : (simples ? "1" : "3");
+const empresaPeloCnpj = cnpj => primeiraQueResponder([
+  async()=>{
+    const d = await consultaPublica(`https://publica.cnpj.ws/cnpj/${cnpj}`);
+    const e = d.estabelecimento, uf = e.estado?.sigla;
+    const ie = (e.inscricoes_estaduais||[]).find(i=>i.ativo && i.estado?.sigla===uf);
+    return { situacao:e.situacao_cadastral, campos:{
+      razao_social:d.razao_social, nome_fantasia:e.nome_fantasia, ie:ie?.inscricao_estadual,
+      crt:regimeDe(d.simples ? d.simples.simples==="Sim" : null) },
+      endereco:{ cep:e.cep, logradouro:ruaCompleta(e.tipo_logradouro, e.logradouro), numero:e.numero,
+        bairro:e.bairro, municipio:e.cidade?.nome, uf, codigo_municipio:e.cidade?.ibge_id } };
+  },
+  async()=>{
+    const d = await consultaPublica(`https://brasilapi.com.br/api/cnpj/v1/${cnpj}`);
+    return { situacao:d.descricao_situacao_cadastral, campos:{
+      razao_social:d.razao_social, nome_fantasia:d.nome_fantasia, ie:null, crt:regimeDe(d.opcao_pelo_simples) },
+      endereco:{ cep:d.cep, logradouro:ruaCompleta(d.descricao_tipo_de_logradouro, d.logradouro), numero:d.numero,
+        bairro:d.bairro, municipio:d.municipio, uf:d.uf, codigo_municipio:d.codigo_municipio_ibge } };
+  },
+]);
+const enderecoPeloCep = cep => primeiraQueResponder([
+  async()=>{
+    const d = await consultaPublica(`https://viacep.com.br/ws/${cep}/json/`);
+    return d.erro ? null : { logradouro:d.logradouro, bairro:d.bairro, municipio:d.localidade, uf:d.uf, codigo_municipio:d.ibge };
+  },
+  async()=>{
+    const d = await consultaPublica(`https://brasilapi.com.br/api/cep/v2/${cep}`);
+    return { logradouro:d.street, bairro:d.neighborhood, municipio:d.city, uf:d.state, codigo_municipio:d.ibge?.city };
+  },
+]);
+
+function preencheEmpresaSozinho(form){
+  const campo = id => form.elements[id];
+  const aviso = document.createElement("p");
+  aviso.setAttribute("role", "status");
+  aviso.style.cssText = "grid-column:1/-1;margin:0;font-size:.85rem;color:var(--t2);display:none";
+  campo("cep").closest("label").after(aviso);
+  const avisa = (texto, alerta) => {
+    aviso.textContent = texto; aviso.style.display = "block"; aviso.style.color = alerta ? "#A33A2A" : "var(--t2)";
+  };
+  // O que a tela preencheu sozinha. Trocou o CNPJ ou o CEP e a base não trouxe o
+  // campo: o valor antigo sai (é de outra empresa); o que a pessoa digitou fica.
+  const automatico = {};
+  const preenche = dados => Object.entries(dados).forEach(([id, valor])=>{
+    const el = campo(id);
+    if(valor != null && valor !== ""){ el.value = String(valor); automatico[id] = el.value; }
+    else if(el.tagName !== "SELECT" && automatico[id] && el.value === automatico[id]){ el.value = ""; delete automatico[id]; }
+  });
+  let cnpjVisto = "", cepVisto = "";
+
+  campo("cnpj").addEventListener("input", async()=>{
+    const cnpj = soNumeros(campo("cnpj").value);
+    if(cnpj === cnpjVisto) return;
+    cnpjVisto = cnpj;
+    if(cnpj.length !== 14){ aviso.style.display = "none"; return; }
+    if(!cnpjValido(cnpj)){ avisa("Esse CNPJ não existe. Confira os números.", true); return; }
+    avisa("Buscando os dados da empresa…");
+    const cepAntes = cepVisto;
+    const d = await empresaPeloCnpj(cnpj);
+    if(cnpjVisto !== cnpj || !form.isConnected) return;
+    if(!d){ avisa("Não consegui buscar esse CNPJ agora. Preencha à mão ou tente de novo daqui a pouco.", true); return; }
+    preenche(d.campos);
+    // CEP digitado durante a busca vale mais que o endereço do cadastro
+    if(cepVisto === cepAntes){ preenche(d.endereco); cepVisto = soNumeros(d.endereco.cep); }
+    const ativa = /^ativa$/i.test(d.situacao||"");
+    const faltas = [];
+    if(!campo("ie").value) faltas.push("a inscrição estadual não veio: preencha à mão");
+    if(d.campos.crt == null) faltas.push("confira o regime tributário");
+    avisa((ativa ? "Dados preenchidos. Confira antes de salvar" : `Atenção: este CNPJ está com situação "${d.situacao||"não informada"}" na Receita`)
+      + (faltas.length ? " — " + faltas.join("; ") : "") + ".", !ativa);
+  });
+
+  campo("cep").addEventListener("input", async()=>{
+    const cep = soNumeros(campo("cep").value);
+    if(cep === cepVisto) return;
+    cepVisto = cep;
+    if(cep.length !== 8) return;
+    avisa("Buscando o endereço…");
+    const d = await enderecoPeloCep(cep);
+    if(cepVisto !== cep || !form.isConnected) return;
+    if(!d){ avisa("Não achei esse CEP. Confira os números ou preencha o endereço à mão.", true); return; }
+    preenche(d);
+    avisa(d.logradouro ? "Endereço preenchido. Confira o número." : "Esse CEP vale para a cidade toda: preencha a rua, o número e o bairro.");
+  });
+}
+
 async function viewFiscal(c){
   c.innerHTML = `<h1>Fiscal</h1><div class="sub-h1">Configure uma vez para emitir nota pelos pedidos</div><p class="vazio">Carregando…</p>`;
   const r = await acaoApi("fiscal_config", {});
@@ -1476,7 +1592,8 @@ async function viewFiscal(c){
 
   const be = document.getElementById("btnEmpresa");
   if(be) be.onclick = ()=> formulario("Dados da empresa que emite a nota", [
-    { id:"cnpj", rot:"CNPJ", req:true, exemplo:"25465284000112", dica:"Só números" },
+    { id:"cnpj", rot:"CNPJ", req:true, exemplo:"25465284000112", dica:"Digite e o resto se preenche sozinho" },
+    { id:"cep", rot:"CEP", req:true, exemplo:"79093034", dica:"Mude só se o endereço for outro" },
     { id:"razao_social", rot:"Razão social", req:true, largo:true, exemplo:"MINHA EMPRESA LTDA" },
     { id:"nome_fantasia", rot:"Nome fantasia", exemplo:"Minha Loja" },
     { id:"ie", rot:"Inscrição estadual", exemplo:"123456789" },
@@ -1487,9 +1604,8 @@ async function viewFiscal(c){
     { id:"numero", rot:"Número", req:true, exemplo:"1864" },
     { id:"bairro", rot:"Bairro", req:true, exemplo:"Centro" },
     { id:"municipio", rot:"Município", req:true, exemplo:"Campo Grande" },
-    { id:"cep", rot:"CEP", req:true, exemplo:"79093034", dica:"Só números" },
-    { id:"codigo_municipio", rot:"Código IBGE do município", req:true, largo:true, exemplo:"5002704",
-      dica:"7 dígitos. Pelo nome não dá: existe cidade homônima em outro estado, e isso grava município errado na nota" },
+    { id:"codigo_municipio", rot:"Código IBGE", req:true, exemplo:"5002704",
+      dica:"7 dígitos. Vem sozinho com o CNPJ ou o CEP" },
   ], null, async d=>{
     const rr = await acaoApi("fiscal_empresa", {
       cnpj:d.cnpj, razao_social:d.razao_social, nome_fantasia:d.nome_fantasia||d.razao_social,
@@ -1499,7 +1615,7 @@ async function viewFiscal(c){
     if(!rr.success) return { erro: rr.error };
     alert("Empresa cadastrada \u2705\n\n" + (rr.resultado.proximo||""));
     viewFiscal(c);
-  });
+  }, preencheEmpresaSozinho);
 
   const bc = document.getElementById("btnCert");
   if(bc) bc.onclick = ()=>{
@@ -2834,6 +2950,7 @@ const AJUDA = {
   ]},
   fiscal: { t:"Fiscal", p:"Deixar a empresa pronta pra emitir nota pelos pedidos, sem contratar emissor à parte.", passos:[
     "São 3 passos, feitos uma vez só: dados da empresa, certificado digital (o arquivo .pfx e a senha) e regras fiscais.",
+    "Nos dados da empresa, digite o CNPJ e o resto se preenche sozinho. Se o endereço for outro, troque o CEP. Confira tudo antes de salvar.",
     "O certificado vai direto pro emissor, que guarda criptografado. O SmartPlace não grava o arquivo nem a senha.",
     "A emissão direto da fila de <b>Pedidos</b> está em integração. Quando sair, é só marcar os pedidos e emitir; as notas aparecem aqui.",
   ]},
