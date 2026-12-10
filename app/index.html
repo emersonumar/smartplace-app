@@ -365,9 +365,59 @@ button:disabled{cursor:not-allowed}
   .pzRec,.pzSimGrade{grid-template-columns:minmax(0,1fr);padding:14px}.pzSimGrade{padding:0}
   .pzCustos label,.pzCustos .lido{flex:1 1 130px}.pzFiltros .busca{flex:1 1 100%}
 }
+
+/* ═══ Visual 2: menu lateral, cantos suaves, menos régua ═══ */
+:root{--g:#F5F6F3;--p:#FFFFFF;--p2:#F0F2EE;--l:#E3E6E0;--l2:#D8DCD4;--fina:#EDEFEA;--t:#16201B;--t2:#53605A;--t3:#75817B;--acc:#14352A;--n:#17704B;--nd:#E6F2EB;--r:12px;--r2:8px;--som:0 1px 2px #16201b0a,0 6px 20px -12px #16201b1f}
+.nav svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+h1{border-bottom:0!important;font-size:2.1rem}.sub-h1{border-bottom:0!important;font-size:.92rem;padding-bottom:4px}
+.cabRel{border-bottom:0!important}
+h2{font-size:1rem;letter-spacing:0;text-transform:none;color:var(--t);margin:30px 0 12px}
+.card,.pzLista,.conta,.numeros,.grid4{border:1px solid var(--l);border-radius:var(--r);box-shadow:var(--som)}
+.card{padding:20px 22px}.conta,.numeros,.grid4,.pzLista{overflow:hidden}.pzLista{overflow:clip}
+.kpi .lbl,.numeros .lbl,.conta .lbl,.tabela th,.conta .l{letter-spacing:0!important;text-transform:none!important;font-size:.8rem!important;font-weight:500!important;color:var(--t2)!important}
+.mini,.btn,.chip,.acao,.busca,input:not([type=checkbox]),select,textarea,.inpt,.edt,.alerta,.iaAviso,.iaRes,.pzRec,.dlg,.toast,.impop,.etq{border-radius:var(--r2)!important}
+.inpt input{border-radius:0!important}
+.mini,.chip{padding:8px 14px;font-size:.82rem;border-color:var(--l2);transition:background .15s,border-color .15s}.mini:not(.prim):hover{background:var(--p2);border-color:var(--l2)}.mini.prim:hover,.btn:hover{background:#0E281F}
+.bub{border-radius:14px}.bub.u{border-bottom-right-radius:4px}.bub.ai{border-bottom-left-radius:4px;background:var(--p2);border-color:transparent}
+/* escolhas viram um controle só, em vez de botões soltos */
+.chips{display:inline-flex;gap:2px;background:#E8EBE5;border-radius:10px;padding:3px}.chips .chip{border-color:transparent;background:none;padding:7px 13px}.chips .chip.atv,.chip.atv{background:#FFF;color:var(--t);border-color:transparent;box-shadow:0 1px 3px #16201b26}
+.tabela tr:hover td{background:#F8F9F6}.tabela th{border-bottom-color:var(--l)}.pill{padding:4px 11px;font-size:.74rem}
+.barra,.barra i{border-radius:99px}
+.conta .r,.filtrosDash span{letter-spacing:0!important;text-transform:none!important;font-size:.8rem!important;font-weight:500!important}.conta>div{padding:16px 14px}.conta .v{white-space:nowrap;letter-spacing:-.02em}.conta .fim{border-left:1px solid var(--l);background:var(--nd)}
+.pill{white-space:nowrap}.tabela td .pill,.tabela td small{white-space:nowrap}.chip:not(.chips .chip).atv{background:var(--acc);color:#FFF}
+.iaChat .sugs .chip{background:var(--p2);border-color:transparent}
+:focus-visible{outline:2px solid var(--n)!important;outline-offset:2px}
+@media(min-width:721px){
+  .topo{position:fixed;inset:0 auto 0 0;width:228px;display:flex;flex-direction:column;background:#102A21;color:#E9F0EB;border:0;overflow-y:auto;scrollbar-width:none}
+  .topo-in{display:contents}.logo{order:0;padding:24px 22px 18px;font-size:1.65rem;color:#FFF}
+  .nav-wrap{order:1;border:0;flex:1}.nav{flex-direction:column;padding:0 12px;gap:2px}
+  .nav h6{font:500 .74rem var(--sans);color:#8FA89B;margin:16px 10px 4px}
+  .nav button{display:flex;align-items:center;gap:11px;width:100%;padding:9px 10px;font-size:.9rem;color:#C3D2C9;border-radius:8px;box-shadow:none!important;text-align:left}
+  .nav button:hover{background:#FFFFFF0D;color:#FFF}.nav button.atv{background:#FFFFFF1A;color:#FFF}.nav button.atv svg{color:#7FD6A8}
+  .nav .qtd{margin-left:auto;background:#E5B04C;color:#2B1F05}
+  .dir{order:2;margin:14px 12px 14px;padding:13px 10px 0;border-top:1px solid #FFFFFF1F;display:grid;grid-template-columns:1fr auto;gap:5px 10px}
+  #lojaNome{color:#FFF!important;font-weight:600;font-size:.88rem!important;order:1}.sair{order:2;color:#A9BDB2}.live{order:3;grid-column:1/-1;color:#A9BDB2}.dot{background:#7FD6A8}#testeInfo{grid-column:1/-1;justify-self:start}
+  .wrap{margin-left:228px;max-width:1500px;padding:10px 32px 56px}
+  .pzCab{top:0}
+}
+@media(max-width:720px){.card{padding:16px}.chips{margin-right:0;padding:3px;max-width:100%}.barraCel{box-shadow:0 -6px 20px -14px #16201b55;border-top-color:var(--l)}.folha{border-radius:18px 18px 0 0}}
+#recolhe{display:none}
+.tabela td,.tabela th{padding-left:10px;padding-right:10px}
+@media(min-width:721px){
+  .topo-in .logo{padding-right:54px}
+  #recolhe{display:grid;place-items:center;position:absolute;top:27px;right:12px;width:30px;height:30px;background:none;border:0;border-radius:8px;color:#A9BDB2;cursor:pointer}#recolhe:hover{background:#FFFFFF14;color:#FFF}
+  #recolhe svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .rec .topo{width:66px}.rec .wrap{margin-left:66px}.rec .logo,.rec .nav .nm,.rec .dir{display:none}.rec #recolhe{position:static;margin:22px auto 10px;transform:rotate(180deg)}
+  .rec .nav h6{font-size:0;height:1px;background:#FFFFFF1F;margin:9px 8px}.rec .nav button{justify-content:center;position:relative;padding:11px 0}.rec .nav .qtd{position:absolute;top:3px;right:3px}
+}
+@media(max-height:760px) and (min-width:721px){.nav button{padding:6px 10px}.nav h6{margin-top:10px}.logo{padding-top:18px}#recolhe{top:20px}}
+.chips.soltas{display:flex;background:none;padding:0;gap:8px;border-radius:0}.chips.soltas .chip{background:var(--p);border-color:var(--l2)}.chips.soltas .chip:hover{background:var(--p2)}
+#conteudo [style*="border:1px solid"]:not(.card){border-radius:var(--r2)}#conteudo div.itg-grid[style*="border:1px solid"]{border-radius:var(--r)}
+/* a conta em duas linhas quando sete colunas não cabem: entrou e sobrou em cima, descontos embaixo */
+@media(max-width:1330px) and (min-width:901px){.conta{grid-template-columns:repeat(5,minmax(0,1fr))}.conta>div{order:2;border-top:1px solid var(--l)}.conta>div:nth-child(2){border-left:0}.conta>div:first-child{order:0;grid-column:span 3;border-top:0}.conta .fim{order:1;grid-column:span 2;border-top:0}.conta .acoes{order:3}}
 </style></head><body>
 <div class="topo" id="topo" style="display:none"><div class="topo-in">
-  <div class="logo">Smart<em>Place</em> AI</div>
+  <div class="logo">Smart<em>Place</em> AI</div><button id="recolhe" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 7l-5 5 5 5"/></svg></button>
   <div class="dir"><span class="live"><span class="dot"></span> <span id="autosAtivas">automações ativas</span></span><a id="testeInfo" class="pill" href="/#precos" style="display:none;text-decoration:none;color:var(--gold);background:var(--p2)"></a><span id="lojaNome" style="color:var(--t);font-size:.82rem"></span><button class="sair" id="sair">sair</button></div>
 </div><div class="nav-wrap"><div class="nav" id="nav"></div>
 </div></div>
@@ -431,7 +481,12 @@ document.addEventListener("keydown",e=>{ if(e.key!=="Escape" || document.querySe
 function irPara(v){ PROD_EDITA = null; VIEW = v; location.hash = v; shell(); window.scrollTo(0,0); }
 const ICONES = {
   dashboard:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>', pedidos:'<path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/>',
-  produtos:'<path d="M4 4h7l9 9-7 7-9-9zM8 8h.01"/>', ia:'<path d="M4 5h16v11H10l-5 4v-4H4zM8 10h.01M12 10h.01M16 10h.01"/>', menu:'<path d="M4 7h16M4 12h16M4 17h16"/>' };
+  produtos:'<path d="M4 4h7l9 9-7 7-9-9zM8 8h.01"/>', ia:'<path d="M4 5h16v11H10l-5 4v-4H4zM8 10h.01M12 10h.01M16 10h.01"/>', menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+  precos:'<path d="M12 3v18M16.5 7.5C16 6 14.3 5.2 12 5.2c-2.6 0-4.4 1.2-4.4 3.2 0 4.6 9 2.3 9 7 0 2-1.900 3.400-4.600 3.400-2.500 0-4.300-1-4.800-2.800"/>', ads:'<path d="M4 10v4h3l8 4V6l-8 4zM18.500 9.500a4 4 0 0 1 0 5"/>',
+  pesquisa:'<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/>', etiquetas:'<path d="M7 8V4h10v4M7 17H4V8h16v9h-3M7 13.500h10V20H7z"/>', canais:'<path d="M9 7H7a5 5 0 0 0 0 10h2M15 7h2a5 5 0 0 1 0 10h-2M8 12h8"/>',
+  fiscal:'<path d="M6 3h9l4 4v14H6zM9.500 11h6M9.500 15h6"/>', carteira:'<path d="M4 9l1.500-5h13L20 9M5 9v11h14V9M4 9h16M10 20v-6h4v6"/>', ajuda:'<circle cx="12" cy="12" r="8.500"/><path d="M9.700 9.600c.2-1.300 1.100-2 2.400-2 1.400 0 2.400.8 2.400 2.100 0 1.800-2.400 1.900-2.400 3.800M12 16.500h.01"/>' };
+// menu lateral: agrupado pelo que o lojista está fazendo
+const GRUPOS = [["",["dashboard","ia"]],["Vendas",["pedidos","etiquetas"]],["Catálogo",["produtos","precos"]],["Crescer",["ads","pesquisa"]],["Ajustes",["canais","fiscal","carteira","ajuda"]]];
 // No celular o menu de cima escondia 8 das 12 telas: agora é barra embaixo + folha com tudo.
 function menuCelular(d){
   let b = document.getElementById("barraCel"); if(!b){ b = document.createElement("nav"); b.id = "barraCel"; b.className = "barraCel"; b.setAttribute("aria-label","Menu"); document.body.appendChild(b); }
@@ -695,10 +750,15 @@ function shell(){
   }
   const aa = document.getElementById("autosAtivas");
   if(aa){ const n = (d.automacoes||[]).filter(a=>a.ligada).length; aa.textContent = n ? `${n} automaç${n>1?"ões":"ão"} ativa${n>1?"s":""}` : "nenhuma automação ligada"; }
-  document.getElementById("nav").innerHTML = MENU.map(([v,n,conf],i)=>`${conf&&!MENU[i-1][2]?'<span class="sep"></span>':""}<button data-v="${v}" ${v===VIEW?'aria-current="page"':""} class="${v===VIEW?"atv":""} ${conf?"conf":""}">${n}${v==="ia"?`<span class="qtd" id="qtdAvisos" style="display:none"></span>`:""}</button>`).join("");
+  const nomeTela = Object.fromEntries(MENU.map(([v,n])=>[v,n]));
+  document.getElementById("nav").innerHTML = GRUPOS.map(([g,l])=>`${g?`<h6>${g}</h6>`:""}${l.map(v=>`<button data-v="${v}" ${v===VIEW?'aria-current="page"':""} class="${v===VIEW?"atv":""}" title="${nomeTela[v]}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[v]}</svg><span class="nm">${nomeTela[v]}</span>${v==="ia"?`<span class="qtd" id="qtdAvisos" style="display:none"></span>`:""}</button>`).join("")}`).join("");
   document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>irPara(b.dataset.v));
   document.title = (MENU.find(m=>m[0]===VIEW)?.[1]||"Dashboard")+" · SmartPlace AI";
   menuCelular(d);
+  const rc = document.getElementById("recolhe"), recolhe = (r,grava)=>{ document.body.classList.toggle("rec",r); rc.title = r?"Abrir o menu":"Recolher o menu"; rc.setAttribute("aria-label",rc.title); rc.setAttribute("aria-expanded",!r); if(grava) try{ localStorage.setItem("sp_menu",r?"rec":"aberto"); }catch(e){} };
+  let guardado = ""; try{ guardado = localStorage.getItem("sp_menu")||""; }catch(e){}
+  // tela estreita já abre recolhido, até a pessoa escolher
+  recolhe(guardado ? guardado==="rec" : innerWidth<1300); rc.onclick = ()=>recolhe(!document.body.classList.contains("rec"),true);
   document.getElementById("sair").onclick = async()=>{ await sb.auth.signOut(); HIST=[]; CACHE={painel:null,dados:null,ads:null,regras:null}; document.getElementById("barraCel")?.remove(); render(); };
   marcaAvisos();
   const av = avisosAbertos(d), urg = av.filter(avisoUrgente).length;
@@ -738,10 +798,10 @@ async function dados(force){
 function grafBarras(dias){
   const max = Math.max(...dias.map(d=>d.total), 1), W=560, H=170, bw=W/dias.length, cada = Math.ceil(dias.length/8), curto = v => v>=1000 ? (v/1000).toFixed(1).replace(".",",")+" mil" : Math.round(v);
   return `<svg viewBox="0 0 ${W} ${H+40}" style="width:100%;display:block" role="img" aria-label="Vendas por dia">
-    <line x1="0" y1="${H+16}" x2="${W}" y2="${H+16}" stroke="#C9C3B6"/>
+    <line x1="0" y1="${H+16}" x2="${W}" y2="${H+16}" stroke="#D8DCD4"/>
     ${dias.map((d,i)=>{ const h=Math.max(Math.round(d.total/max*H), d.total?4:0), x=i*bw+bw/2, dia=d.dia.slice(8,10)+"/"+d.dia.slice(5,7);
       return `<rect x="${(i*bw+bw*.14).toFixed(1)}" y="${H+16-h}" width="${(bw*.72).toFixed(1)}" height="${h}" fill="#1F6B4A"><title>${dia}: ${brl(d.total)}</title></rect>
-      ${dias.length<=12&&d.total?`<text x="${x}" y="${H+10-h}" fill="#1A1815" font-size="11.5" font-weight="600" text-anchor="middle">${curto(d.total)}</text>`:""}
+      ${dias.length<=12&&d.total?`<text x="${x}" y="${H+10-h}" fill="#16201B" font-size="11.5" font-weight="600" text-anchor="middle">${curto(d.total)}</text>`:""}
       ${i%cada===0?`<text x="${x}" y="${H+34}" fill="#5C574E" font-size="12" text-anchor="middle">${dia}</text>`:""}`; }).join("")}</svg>`;
 }
 // Dia no fuso que o servidor usa para fechar o período (UTC-4). Em UTC puro, a
@@ -775,10 +835,10 @@ function grafCanais(porCanal){
   const soma = ents.reduce((a,e)=>a+e[1],0) || 1;
   const W=460,H=132,bw=W/ents.length,LARG=Math.min(bw*0.42,52);
   return `<svg viewBox="0 0 ${W} ${H+34}" style="width:100%;display:block">
-    <line x1="0" y1="${H}" x2="${W}" y2="${H}" stroke="#C9C3B6" stroke-width="1"/>
+    <line x1="0" y1="${H}" x2="${W}" y2="${H}" stroke="#D8DCD4" stroke-width="1"/>
     ${ents.map(([k,v],i)=>{ const h=v?Math.max(Math.round(v/max*(H-22)),3):2; const x=i*bw+bw/2; const [nome]=NOMES[k];
-      return `<rect x="${x-LARG/2}" y="${H-h}" width="${LARG}" height="${h}" fill="${v?"#1F6B4A":"#DCD7CC"}"><title>${nome}: ${brl(v)}</title></rect>
-      ${v?`<text x="${x}" y="${H-h-6}" fill="#1A1815" font-size="11" font-weight="600" text-anchor="middle">${Math.round(v/soma*100)}%</text>`:""}
+      return `<rect x="${x-LARG/2}" y="${H-h}" width="${LARG}" height="${h}" fill="${v?"#17704B":"#E3E6E0"}"><title>${nome}: ${brl(v)}</title></rect>
+      ${v?`<text x="${x}" y="${H-h-6}" fill="#16201B" font-size="11" font-weight="600" text-anchor="middle">${Math.round(v/soma*100)}%</text>`:""}
       <text x="${x}" y="${H+16}" fill="#5C574E" font-size="11" text-anchor="middle">${nome}</text>
       <text x="${x}" y="${H+29}" fill="#5C574E" font-size="11" text-anchor="middle">${v?brl(v):"sem vendas"}</text>`;}).join("")}
   </svg>`;
@@ -1239,11 +1299,11 @@ function viewPedidos(c){
           <td style="font-family:var(--mono);font-size:.75rem;color:var(--t3);white-space:nowrap">${diaPedido(p).split("-").reverse().join("/")}</td>
           <td style="white-space:nowrap">${ico(p.canal,17)} ${nome}</td>
           <td style="color:var(--t2)">${esc(p.comprador||"—")}</td>
-          <td>${esc(item).slice(0,42)}${(p.itens||[]).length>1?` <small style="color:var(--t3)">+${p.itens.length-1}</small>`:""}</td>
+          <td style="line-height:1.35">${esc(item.length>64?item.slice(0,62).trim()+"…":item)}${(p.itens||[]).length>1?` <small style="color:var(--t3)">+${p.itens.length-1}</small>`:""}</td>
           <td style="text-align:right;font-family:var(--mono);white-space:nowrap"><b>${brl(p.total)}</b>${p.taxa?`<br><small style="color:var(--t3)">taxa ${brl(p.taxa)}</small>`:""}</td>
           <td><span class="pill ${cls}">${rot}</span></td>
-          <td style="font-size:.76rem">${p.nota_chave?`<span style="color:var(--t2)">emitida</span>`:etapaDe(p)==="cancelado"?`<span style="color:var(--t3)">não emitir</span>`:etapaDe(p)!=="importado"?`<span style="color:var(--t3)">—</span>`:`<span style="color:var(--no)">falta emitir</span>`}</td>
-          <td style="font-size:.76rem">${p.envio_id?`<span style="color:var(--t2)">disponível</span>`:p.canal==="mercado_livre"?`<span style="color:var(--t3)">—</span>`:`<span style="color:var(--t3)">no Seller Center</span>`}</td></tr>`; }).join("")}
+          <td style="font-size:.76rem">${p.nota_chave?`<span style="color:var(--t2)">emitida</span>`:etapaDe(p)==="cancelado"?`<span style="color:var(--t3)">não emitir</span>`:etapaDe(p)!=="importado"?`<span style="color:var(--t3)">—</span>`:`<span style="color:var(--no);white-space:nowrap">falta emitir</span>`}</td>
+          <td style="font-size:.76rem">${p.envio_id?`<span style="color:var(--t2)">disponível</span>`:p.canal==="mercado_livre"?`<span style="color:var(--t3)">—</span>`:`<span style="color:var(--t3)" title="Imprima a etiqueta no Seller Center">no canal</span>`}</td></tr>`; }).join("")}
     </table>` : `<p class='vazio'>${FILTRO.etapa==="importado" && !FILTRO.busca.trim() ? "Tudo em dia: nenhum pedido pendente." : "Nenhum pedido nesse filtro."}</p>`;
     document.querySelectorAll("#etapaTabs .chip").forEach(b=>b.onclick=()=>{ FILTRO.etapa=b.dataset.st; SEL.clear(); fill(r); });
     document.querySelectorAll("#canalChips .chip").forEach(b=>b.onclick=()=>{ FILTRO.canal=b.dataset.cn; SEL.clear(); fill(r); });
@@ -1614,7 +1674,7 @@ let PROD_ABA = "cadastro";
 async function viewProdutos(c){
   if(PROD_EDITA) return viewProdutoForm(c, PROD_EDITA);
   c.innerHTML = `
-    <div style="display:flex;gap:8px;margin:22px 0 4px;flex-wrap:wrap">
+    <div class="chips" style="margin:22px 0 0">
       <button class="chip ${PROD_ABA==="cadastro"?"atv":""}" data-aba="cadastro">Seus produtos</button>
       <button class="chip ${PROD_ABA==="anuncios"?"atv":""}" data-aba="anuncios">Anúncios em cada canal</button>
     </div>
@@ -1883,9 +1943,9 @@ async function viewCadastroSku(c){
     <td style="min-width:260px;line-height:1.35">${esc(p.nome||"")}</td>
     <td style="text-align:right;white-space:nowrap">R$ <input class="edt campoP ${p.custo==null?"falta":""}" data-id="${p.id}" data-campo="custo" inputmode="decimal" value="${paraReais(p.custo)}" placeholder="digite" aria-label="Custo de ${esc(p.nome)}" style="text-align:right"></td>
     <td style="text-align:right"><input class="edt campoP ${p.ncm?"":"falta"}" data-id="${p.id}" data-campo="ncm" inputmode="numeric" maxlength="10" value="${esc(p.ncm||"")}" placeholder="8 dígitos" aria-label="NCM de ${esc(p.nome)}" style="text-align:right;width:104px"></td>
-    <td style="text-align:right">${p.peso==null?"—":String(p.peso).replace(".",",")+" kg"}</td>
-    <td>${(p.canais||[]).length?(p.canais||[]).map(x=>NOMES[x]?NOMES[x][0]:x).join(" · "):`<span style="color:var(--no);font-size:.78rem">nenhum ligado</span>`}</td>
-    <td style="text-align:right;white-space:nowrap">${enviaPara(p).map(k=>`<button class="mini envia" data-sku="${esc(p.sku)}" data-destino="${k}">Enviar p/ ${NOMES[k][0]}</button> `).join("")}<button class="mini ed" data-sku="${esc(p.sku)}">Editar</button></td>
+    <td style="text-align:right;white-space:nowrap">${p.peso==null?"—":String(p.peso).replace(".",",")+" kg"}</td>
+    <td>${(p.canais||[]).length?(p.canais||[]).map(x=>NOMES[x]?NOMES[x][0]:x).join(" · "):`<span style="color:var(--no);font-size:.78rem;white-space:nowrap">nenhum ligado</span>`}</td>
+    <td style="text-align:right;white-space:nowrap">${enviaPara(p).map(k=>`<button class="mini envia" title="Criar o anúncio no ${NOMES[k][0]}" aria-label="Enviar para ${NOMES[k][0]}" data-sku="${esc(p.sku)}" data-destino="${k}">${ico(k,14)} Enviar</button> `).join("")}<button class="mini ed" data-sku="${esc(p.sku)}">Editar</button></td>
   </tr>`;};
 
   let FILTRO = ABRE_FILTRO || "todos", BUSCA = ""; ABRE_FILTRO = null;
@@ -2156,7 +2216,7 @@ async function viewFiscal(c){
       </div>
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--l2);background:var(--p);margin-top:16px" class="itg-grid">
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--l2);background:var(--p);margin:16px 0 12px" class="itg-grid">
       ${etapa(feitoEmpresa,1,"Dados da empresa", esc(f.razao_social||"preenchidos"), "falta preencher — é o que cria seu cadastro no emissor")}
       <div style="border-left:1px solid var(--l)">${etapa(feitoCert,2,"Certificado digital",
         "vence em "+esc(String(f.cert_vencimento||"").split("-").reverse().join("/")),
@@ -3034,7 +3094,7 @@ function viewPesquisa(c){
         <div><div class="lbl">Mais vendidos lidos</div><div class="val">${r.mais_vendidos.length}</div><div class="sub">do ranking da categoria</div></div>
       </div>
       ${r.em_alta.length?`<h2>Em alta na busca${r.em_alta_de?` · ${esc(r.em_alta_de)}`:""}</h2>
-      <div class="chips">${r.em_alta.map(t=>`<button class="chip pqTermo" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div>`:""}
+      <div class="chips soltas">${r.em_alta.map(t=>`<button class="chip pqTermo" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div>`:""}
       <h2>Mais vendidos da categoria</h2>
       <div class="card" style="padding:14px 18px;overflow-x:auto">
         ${r.mais_vendidos.length?`<table class="tabela" style="min-width:620px">
@@ -3579,7 +3639,7 @@ function viewCanais(c){
         <div class="regra"><span style="color:${st==="ok"?"var(--n)":"var(--gold)"}">${st==="ok"?"✓":"…"}</span><span style="flex:1">${txt}</span>
         <small style="color:${st==="ok"?"var(--n)":"var(--gold)"};font-weight:600">${st==="ok"?"Ativado":"Em breve"}</small></div>`).join("");
       return `
-      <div class="card" style="padding:20px 24px;border-left:3px solid ${on?"var(--n)":caiu?"var(--no)":"var(--l)"};margin-top:-1px">
+      <div class="card" style="padding:20px 24px;border-left:3px solid ${on?"var(--n)":caiu?"var(--no)":"var(--l)"};margin-top:12px">
         <div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap">
           <div style="flex:1;min-width:230px">
             <div style="display:flex;align-items:center;gap:10px">
@@ -3682,7 +3742,7 @@ const AJUDA = {
     "<b>Anúncios em cada canal</b>: tudo que está à venda, com preço, estoque e em quais outros canais o produto já está.",
     "<b>Só os que faltam em outro canal</b> filtra o que dá pra levar adiante. <b>Copiar para</b> monta o anúncio no outro canal; o canal confere e você clica em publicar.",
     "<b>Seus produtos</b>: um cadastro por produto (não por anúncio), com custo, peso e NCM. O custo entra no cálculo do lucro; o NCM, na nota.",
-    "<b>Juntar repetidos</b> encontra o mesmo produto cadastrado uma vez por canal e deixa um só. <b>Importar produtos</b> traz o catálogo da Shopee, do Mercado Livre, do TikTok, do Tiny ou do Bling. Custo e NCM não vêm do marketplace: preencha depois. Anúncio sem SKU recebe um número em sequência (P0001, P0002…) e já fica ligado. <b>Enviar p/</b> cria o anúncio em outro canal, com o mesmo SKU e já vinculado.",
+    "<b>Juntar repetidos</b> encontra o mesmo produto cadastrado uma vez por canal e deixa um só. <b>Importar produtos</b> traz o catálogo da Shopee, do Mercado Livre, do TikTok, do Tiny ou do Bling. Custo e NCM não vêm do marketplace: preencha depois. Anúncio sem SKU recebe um número em sequência (P0001, P0002…) e já fica ligado. <b>Enviar</b> cria o anúncio em outro canal, com o mesmo SKU e já vinculado.",
   ]},
   pesquisa: { t:"Pesquisa", p:"O que vende e por quanto, antes de você anunciar.", passos:[
     "Digite o produto (ex.: \"cinta modeladora\") e clique em <b>Pesquisar</b>.",
@@ -3747,7 +3807,7 @@ function viewAjuda(c){
     </div>
 
     <h2>Cada tela</h2>
-    <div class="chips" style="margin:0 0 12px">${telas.map(v=>`<button class="chip ajVer" data-v="${v}">${AJUDA[v].t}</button>`).join("")}</div>
+    <div class="chips soltas" style="margin:0 0 12px">${telas.map(v=>`<button class="chip ajVer" data-v="${v}">${AJUDA[v].t}</button>`).join("")}</div>
     ${telas.map(secao).join("")}
 
     <h2>Dúvidas comuns</h2>
