@@ -293,6 +293,20 @@ button:disabled{cursor:not-allowed}
 .pzTesta{display:flex;align-items:center;gap:7px;font-size:1.1rem;color:var(--t)}.pzTesta input{width:130px;font-size:1.2rem;font-weight:600;padding:8px 11px}
 .pzLado .btn{width:100%}.pzLado details{margin-top:16px;border-top:1px solid var(--l);padding-top:12px}.pzLado summary,.pzSim summary{cursor:pointer;font-size:.85rem}
 .pzSim{margin-top:16px;padding:16px 20px}.pzSimGrade{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:14px}.pzSimNum{grid-template-columns:1fr 1fr}
+/* cadastro de produto */
+.pf .card{margin-top:14px;padding:18px 20px}.pf h3{font-size:1rem;font-weight:600;margin-bottom:12px}.pfS{font-size:.82rem;color:var(--t2);line-height:1.45;margin:-6px 0 12px}
+.pfG{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}.pfG.quatro{grid-template-columns:repeat(4,minmax(0,1fr))}.pfG .larga{grid-column:1/-1}
+.pfC{display:block;font-size:.82rem;color:var(--t2)}.pfC>span,.pfC>label{display:block;font-weight:500;margin-bottom:5px}.pfC small{display:block;font-size:.76rem;color:var(--t3);margin-top:4px;line-height:1.4}
+.pf input:not([type=checkbox]),.pf select,.pf textarea{width:100%;min-width:0;background:var(--p);border:1px solid var(--l2);border-radius:0;padding:10px 12px;color:var(--t);font-family:var(--sans);font-size:.92rem}.pf textarea{resize:vertical;line-height:1.5}
+.pfLinha{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}.pfLinha input{flex:1 1 150px}.pfLinha .mini{white-space:nowrap;cursor:pointer}
+.pfFotos{display:flex;flex-wrap:wrap;gap:10px}.pfFotos figure{position:relative;width:112px;height:112px;border:1px solid var(--l2);background:#FFF}.pfFotos img{width:100%;height:100%;object-fit:contain}.pfFotos figcaption{position:absolute;left:0;bottom:0;background:var(--acc);color:#FFF;font-size:.7rem;padding:2px 7px}.pfFotos figure div{position:absolute;top:0;right:0;display:flex}.pfFotos figure button{width:30px;height:30px;border:0;background:#FFFFFFE6;cursor:pointer;font-size:1rem}
+.pfMarca{display:flex;gap:9px;align-items:center;font-size:.9rem;margin-bottom:14px;cursor:pointer}.pfMarca input{width:18px;height:18px}
+.pfNivel{display:grid;grid-template-columns:200px 1fr;gap:14px;margin-bottom:12px}.pfOps{display:flex;flex-wrap:wrap;gap:6px;border:1px solid var(--l2);padding:6px;background:var(--p)}.pf .pfOps input{border:0;flex:1 1 160px;width:auto;padding:5px 7px}.pfOp{display:flex;align-items:center;gap:4px;background:var(--p2);padding:4px 4px 4px 10px;font-size:.86rem;color:var(--t)}.pfOp button{border:0;background:none;cursor:pointer;font-size:1rem;padding:2px 6px;color:var(--t2)}
+#pfGrade{margin-top:14px}.pfTodas{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--p2);padding:10px 12px;margin-bottom:10px;font-size:.84rem}.pf .pfTodas input{width:104px;padding:7px 9px}.pfTab{min-width:860px}.pf .pfTab td{padding:7px 8px}.pf .pfTab th{padding-inline:8px}.pf .pfTab input,.pf .pfTab select{padding:7px 9px;font-size:.86rem;min-width:82px}
+.pfNcmO{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--l);background:none;padding:9px 4px;font:400 .84rem var(--sans);cursor:pointer;color:var(--t)}.pfNcmO:hover{background:var(--p2)}#ncR{max-height:260px;overflow:auto;margin-top:6px}
+.pfCanal{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid var(--fina);font-size:.9rem}.pfCanal .mini,.pfCanal .pill{margin-left:auto}#pfCanais .pfS{margin:12px 0 0}
+.pfPe{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;justify-content:flex-end;align-items:center;background:var(--g);border-top:1px solid var(--l2);padding:12px 0;margin-top:16px}.pfPe p{flex:1;font-size:.88rem;color:var(--no)}.pfPe .btn{padding:11px 22px}
+@media(max-width:720px){.pfG,.pfG.quatro{grid-template-columns:1fr 1fr}.pfG:not(.quatro){grid-template-columns:1fr}.pfNivel{grid-template-columns:1fr;gap:8px}.pfPe{bottom:58px;flex-wrap:wrap}.pfPe p:not(:empty){flex:1 1 100%}.pfPe button{flex:1}.pf .pfTab td input,.pf .pfTab td select{width:58%}.pfTodas b{flex:1 1 100%}.pf .pfTodas input{flex:1 1 80px}}
 @media(max-width:1180px){.pzCab{display:none}.pzProd{grid-template-columns:1fr 150px}.pzCanais{grid-column:1/-1}.pzCols>span[data-r]::before{content:attr(data-r);display:block;font-size:.72rem;color:var(--t3)}}
 
 @media(max-width:900px){.conta{grid-template-columns:1fr 1fr}.conta>div:first-child,.conta .fim{grid-column:1/-1;border-left:0}.conta>div{border-top:1px solid var(--l)}.conta>div:first-child{border-top:0}.conta .fim{border-top:2px solid var(--acc)}}
@@ -377,7 +391,7 @@ function fichaDasTabelas(){
     t.dataset.ok = "1"; t.classList.add("ficha");
     const linhas = [...t.rows], cab = linhas.find(l=>l.cells[0]?.tagName==="TH"); if(!cab) return;
     cab.classList.add("cab");
-    const nomes = [...cab.cells].map(x=>x.textContent.trim()), iNome = Math.max(0, nomes.findIndex(n=>/^(produto|venda|anúncio|loja|modalidade|campanha|se vender)/i.test(n)));
+    const nomes = [...cab.cells].map(x=>x.textContent.trim()), iNome = Math.max(0, nomes.findIndex(n=>/^(variação|produto|venda|anúncio|loja|modalidade|campanha|se vender)/i.test(n)));
     linhas.filter(l=>l!==cab).forEach(l=>{ let i = 0;
       [...l.cells].forEach(td=>{
         td.dataset.r = nomes[i] || "";
@@ -392,7 +406,7 @@ new MutationObserver(()=>{ if(fichaMarcada) return; fichaMarcada = true; request
 // Esc fecha a janela de cima (formulários e prévias)
 document.addEventListener("keydown",e=>{ if(e.key!=="Escape" || document.querySelector("dialog[open]")) return; const j = [...document.querySelectorAll("body > div")].filter(x=>x.style.position==="fixed" && x.id!=="toasts" && !x.firstElementChild?.dataset.ocupado).pop(); if(j) j.remove(); });
 
-function irPara(v){ VIEW = v; location.hash = v; shell(); window.scrollTo(0,0); }
+function irPara(v){ PROD_EDITA = null; VIEW = v; location.hash = v; shell(); window.scrollTo(0,0); }
 const ICONES = {
   dashboard:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>', pedidos:'<path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/>',
   produtos:'<path d="M4 4h7l9 9-7 7-9-9zM8 8h.01"/>', ia:'<path d="M4 5h16v11H10l-5 4v-4H4zM8 10h.01M12 10h.01M16 10h.01"/>', menu:'<path d="M4 7h16M4 12h16M4 17h16"/>' };
@@ -1398,10 +1412,185 @@ async function viewCarteira(c){
   c.querySelectorAll(".trocar").forEach(b=>{ b.onclick = ()=>trocarLoja(b.dataset.loja); });
 }
 
+// ── Cadastro completo do produto ─────────────────────────────────────────────
+// Página inteira: produto, fotos, variações, embalagem, fiscal e onde vender.
+let PROD_EDITA = null; // id do produto aberto, "novo" ou null (lista)
+const VARIACOES_LIMITE = 100, FOTOS_LIMITE = 12, FOTO_LADO = 1600, NIVEIS_LIMITE = 2;
+const UNIDADES = [["UN","UN, unidade"],["CX","CX, caixa"],["PC","PC, peça"],["KIT","KIT"],["PAR","PAR"],["PCT","PCT, pacote"],["KG","KG, quilo"],["L","L, litro"],["M","M, metro"]];
+const ORIGENS = [["0","0, nacional"],["1","1, importado por você"],["2","2, importado, comprado no Brasil"],["3","3, nacional com mais de 40% importado"],["4","4, nacional com processo básico (PPB)"],["5","5, nacional com até 40% importado"],["6","6, importado por você, sem similar nacional"],["7","7, importado, comprado no Brasil, sem similar"],["8","8, nacional com mais de 70% importado"]];
+const CSOSNS = [["102","102, sem crédito (o mais comum)"],["101","101, com crédito"],["103","103, isento por faixa de receita"],["201","201, com crédito e substituição tributária"],["202","202, sem crédito e com substituição tributária"],["203","203, isento por faixa e com substituição"],["300","300, imune"],["400","400, não tributado"],["500","500, ICMS já pago por substituição tributária"],["900","900, outros"]];
+const CSTS_ICMS = [["00","00, tributado integralmente"],["10","10, tributado e com substituição"],["20","20, com redução de base"],["30","30, isento e com substituição"],["40","40, isento"],["41","41, não tributado"],["50","50, suspenso"],["51","51, diferido"],["60","60, ICMS já pago por substituição"],["70","70, redução de base e substituição"],["90","90, outros"]];
+const CSTS_PC = [["01","01, tributado, alíquota básica"],["02","02, tributado, alíquota diferenciada"],["04","04, monofásico, alíquota zero na revenda"],["05","05, substituição tributária"],["06","06, alíquota zero"],["07","07, isento"],["08","08, sem incidência"],["09","09, suspenso"],["49","49, outras saídas"],["99","99, outras operações"]];
+
+async function viewProdutoForm(c, idInicial){
+  c.innerHTML = `<p class="vazio carregando" style="margin-top:24px">Abrindo o produto…</p>`;
+  const r = await acaoApi("produto_abrir", { id:idInicial==="novo"?"":idInicial });
+  if(!r.success){ c.innerHTML = `<p class="vazio">${esc(humano(r.error))}</p>`; return; }
+  const { crt, linhas, anuncios } = r.resultado, p0 = linhas[0] || {}, novo = !linhas.length, normal = crt===3;
+  const niveis = []; // [{nome, valores[]}]
+  linhas.forEach(l=>Object.entries(l.opcoes||{}).forEach(([k,v])=>{ let n = niveis.find(x=>x.nome===k); if(!n) niveis.push(n={ nome:k, valores:[] }); if(!n.valores.includes(v)) n.valores.push(v); }));
+  const f = { varia:niveis.length>0, niveis, fotos:[...(p0.fotos||[])],
+    linhas:linhas.length ? linhas.map(l=>({ id:l.id, opcoes:l.opcoes||{}, sku:l.sku, custo:l.custo, preco:l.preco, estoque:l.estoque, ean:l.ean, foto:l.foto })) : [{ opcoes:{} }], fora:new Set() };
+  const ligado = l => anuncios.some(a=>a.produto_id===l.id);
+  const chave = o => JSON.stringify(f.niveis.map(n=>String(o[n.nome]??"")));
+  const combina = ()=>f.niveis.filter(n=>n.valores.length).reduce((l,n)=>l.flatMap(o=>n.valores.map(v=>({ ...o,[n.nome]:v }))),[{}]);
+  if(f.varia){ const tem = new Set(f.linhas.map(l=>chave(l.opcoes))); combina().forEach(o=>{ if(!tem.has(chave(o))) f.fora.add(chave(o)); }); }
+  let mexeu = false; const mudou = ()=>{ mexeu = true; pintaCanais(); $("pfErro").textContent = ""; };
+  const V = v => v==null ? "" : esc(String(v)), sel = (id,op,v,vazio) => `<select id="${id}">${vazio?`<option value="">${vazio}</option>`:""}${op.map(([k,t])=>`<option value="${k}" ${String(v??"")===k?"selected":""}>${t}</option>`).join("")}</select>`;
+  const campo = (rot,html,dica="",cls="") => `<label class="pfC ${cls}"><span>${rot}</span>${html}${dica?`<small>${dica}</small>`:""}</label>`;
+
+  c.innerHTML = `<form id="pf" class="pf" novalidate>
+    <button type="button" class="link" id="pfVolta" style="margin-top:20px;text-decoration:underline">Voltar para os produtos</button>
+    <div class="cabRel" style="margin-top:8px"><div><h1 style="margin:0">${novo?"Novo produto":V(p0.nome_base||p0.nome)}</h1><div class="sub-h1">${novo?"Preencha o que já souber. Só o nome é obrigatório para salvar.":"O que você muda aqui não altera os anúncios que já estão no ar."}</div></div></div>
+    <section class="card"><h3>O produto</h3><div class="pfG">
+      ${campo("Nome do produto",`<input id="pfNome" maxlength="160" value="${V(p0.nome_base||p0.nome)}" placeholder="Ex.: Sachê Special Cat Ultralife 85g, caixa com 12">`,"Sem a variação: ela é somada sozinha.","larga")}
+      ${campo("Marca",`<input id="pfMarca" maxlength="60" value="${V(p0.marca)}">`)}${campo("Unidade",sel("pfUn",UNIDADES.some(u=>u[0]===(p0.unidade||"UN"))?UNIDADES:[[p0.unidade,p0.unidade],...UNIDADES],p0.unidade||"UN"))}
+      ${campo("Descrição",`<textarea id="pfDesc" rows="7" maxlength="10000">${V(p0.descricao)}</textarea>`,"Vai para o anúncio quando você enviar para um canal.","larga")}</div></section>
+    <section class="card"><h3>Fotos</h3><p class="pfS">A primeira é a principal. De preferência quadrada, com fundo branco. Até ${FOTOS_LIMITE}.</p><div id="pfFotos" class="pfFotos"></div>
+      <div class="pfLinha"><label class="mini prim" tabindex="0" id="pfEscolhe">Escolher fotos<input type="file" id="pfArq" accept="image/jpeg,image/png,image/webp" multiple hidden></label><input id="pfLink" class="busca" placeholder="ou cole o link de uma foto" aria-label="Link de uma foto"><button type="button" class="mini" id="pfAddLink">Adicionar</button></div></section>
+    <section class="card"><h3>Variações, preço e estoque</h3><label class="pfMarca"><input type="checkbox" id="pfVaria" ${f.varia?"checked":""}> Este produto tem variações, como sabor, cor ou tamanho</label><div id="pfNiveis"></div><div id="pfGrade"></div></section>
+    <section class="card"><h3>Embalagem</h3><p class="pfS">Produto já embalado para envio. É o que define o frete.</p><div class="pfG quatro">
+      ${campo("Peso (kg)",`<input id="pfPeso" inputmode="decimal" value="${paraCampo(p0.peso)}" placeholder="0,300">`)}${campo("Comprimento (cm)",`<input id="pfComp" inputmode="decimal" value="${paraCampo(p0.comprimento)}">`)}${campo("Largura (cm)",`<input id="pfLarg" inputmode="decimal" value="${paraCampo(p0.largura)}">`)}${campo("Altura (cm)",`<input id="pfAlt" inputmode="decimal" value="${paraCampo(p0.altura)}">`)}</div></section>
+    <section class="card"><h3>Fiscal</h3><p class="pfS">${normal?"Sua empresa está no Regime normal. Confirme os códigos com o seu contador.":crt?"Sua empresa está no Simples Nacional. Na dúvida, confirme os códigos com o seu contador.":"Preencha os dados da empresa em Fiscal para o sistema saber o seu regime."} O CFOP não fica aqui: ele muda conforme o estado do comprador.</p><div class="pfG">
+      <div class="pfC"><label for="pfNcm">NCM</label><div class="pfLinha" style="margin:0"><input id="pfNcm" inputmode="numeric" value="${V(p0.ncm)}" placeholder="8 dígitos" maxlength="10"><button type="button" class="mini" id="pfNcmB">Buscar pelo nome</button></div><small id="pfNcmD"></small><div id="pfNcmL"></div></div>
+      ${campo("CEST",`<input id="pfCest" inputmode="numeric" value="${V(p0.cest)}" placeholder="7 dígitos" maxlength="9">`,"Só para produto com substituição tributária.")}
+      ${campo("Origem da mercadoria",sel("pfOrig",ORIGENS,p0.origem||"0"))}
+      ${normal ? campo("ICMS (CST)",sel("pfCst",CSTS_ICMS,p0.cst_icms,"escolha"))+campo("Alíquota do ICMS (%)",`<input id="pfIcms" inputmode="decimal" value="${paraCampo(p0.aliq_icms)}" placeholder="17">`) : campo("ICMS no Simples (CSOSN)",sel("pfCsosn",CSOSNS,p0.csosn||"102"))}
+      ${campo("PIS (CST)",sel("pfPis",CSTS_PC,p0.cst_pis,normal?"escolha":"padrão do Simples"))}${normal?campo("Alíquota do PIS (%)",`<input id="pfPisA" inputmode="decimal" value="${paraCampo(p0.aliq_pis)}" placeholder="0,65">`):""}
+      ${campo("COFINS (CST)",sel("pfCof",CSTS_PC,p0.cst_cofins,normal?"escolha":"padrão do Simples"))}${normal?campo("Alíquota da COFINS (%)",`<input id="pfCofA" inputmode="decimal" value="${paraCampo(p0.aliq_cofins)}" placeholder="3">`):""}</div></section>
+    <section class="card"><h3>Onde vender</h3><div id="pfCanais"></div></section>
+    <section class="card"><h3>Anotações</h3><label class="pfC"><span>Só você vê</span><textarea id="pfObs" rows="2" maxlength="2000">${V(p0.observacao)}</textarea></label></section>
+    <div class="pfPe"><p id="pfErro" role="alert"></p><button type="button" class="chip" id="pfCancela">Cancelar</button><button class="btn" id="pfSalva">Salvar produto</button></div></form>`;
+  const $ = id => document.getElementById(id), form = $("pf");
+  form.addEventListener("input", mudou); form.addEventListener("change", mudou);
+  form.addEventListener("keydown", e=>{ if(e.key==="Enter" && e.target.tagName==="INPUT") e.preventDefault(); });
+
+  // fotos
+  const pintaFotos = ()=>{
+    $("pfFotos").innerHTML = f.fotos.map((u,i)=>`<figure><img src="${esc(u)}" alt="Foto ${i+1}" loading="lazy">${i===0?"<figcaption>principal</figcaption>":""}<div>${i?`<button type="button" data-a="frente" data-i="${i}" aria-label="Tornar principal a foto ${i+1}" title="Tornar principal">★</button>`:""}<button type="button" data-a="tira" data-i="${i}" aria-label="Remover foto ${i+1}" title="Remover">×</button></div></figure>`).join("") || `<p class="vazio">Nenhuma foto ainda.</p>`;
+    $("pfFotos").querySelectorAll("button").forEach(b=>b.onclick=()=>{ const i = +b.dataset.i, [u] = f.fotos.splice(i,1); if(b.dataset.a==="frente") f.fotos.unshift(u); else f.linhas.forEach(l=>{ if(l.foto===u) l.foto = null; }); mudou(); pintaFotos(); pintaGrade(); });
+  };
+  // foto de celular tem 5 MB ou mais: reduz aqui, antes de subir
+  const reduz = async arq => {
+    const img = await createImageBitmap(arq), k = Math.min(1, FOTO_LADO/Math.max(img.width,img.height)), t = document.createElement("canvas");
+    t.width = Math.round(img.width*k); t.height = Math.round(img.height*k); const x = t.getContext("2d"); x.fillStyle = "#FFF"; x.fillRect(0,0,t.width,t.height); x.drawImage(img,0,0,t.width,t.height);
+    return t.toDataURL("image/jpeg",0.9).split(",")[1];
+  };
+  $("pfEscolhe").onkeydown = e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); $("pfArq").click(); } };
+  $("pfArq").onchange = async e=>{
+    const arqs = [...e.target.files].slice(0, FOTOS_LIMITE-f.fotos.length), rot = $("pfEscolhe").firstChild; e.target.value = "";
+    if(!arqs.length) return toast(`O limite é de ${FOTOS_LIMITE} fotos.`);
+    for(const [i,a] of arqs.entries()){
+      rot.textContent = `Enviando ${i+1} de ${arqs.length}…`;
+      try{ const x = await acaoApi("produto_foto", { base64:await reduz(a), tipo:"image/jpeg" }); if(!x.success) throw new Error(x.error); f.fotos.push(x.resultado.url); mudou(); pintaFotos(); pintaGrade(); }
+      catch(err){ toast(`${a.name}: ${humano(err.message)||"não consegui ler essa foto"}`); }
+    }
+    rot.textContent = "Escolher fotos";
+  };
+  $("pfAddLink").onclick = ()=>{ const u = $("pfLink").value.trim(); if(!/^https:\/\/\S+$/.test(u)) return toast("Cole um link que comece com https://"); if(f.fotos.length>=FOTOS_LIMITE) return toast(`O limite é de ${FOTOS_LIMITE} fotos.`); f.fotos.push(u); $("pfLink").value = ""; mudou(); pintaFotos(); pintaGrade(); };
+
+  // variações
+  const refazLinhas = ()=>{
+    if(!f.varia){ f.linhas = [{ ...f.linhas[0], opcoes:{} }]; return; }
+    const antes = new Map(f.linhas.map(l=>[chave(l.opcoes),l])), solta = f.linhas.length===1 && !Object.keys(f.linhas[0].opcoes).length ? f.linhas[0] : null, l = combina().filter(o=>Object.keys(o).length && !f.fora.has(chave(o)));
+    f.linhas = l.length ? l.map((o,i)=>antes.has(chave(o)) ? { ...antes.get(chave(o)), opcoes:o } : i===0&&solta ? { ...solta, opcoes:o } : { opcoes:o, custo:f.linhas[0]?.custo, preco:f.linhas[0]?.preco }) : [{ ...(solta||f.linhas[0]||{}), opcoes:{} }];
+  };
+  const pintaNiveis = ()=>{
+    $("pfNiveis").innerHTML = !f.varia ? "" : f.niveis.map((n,i)=>`<div class="pfNivel"><label class="pfC"><span>Tipo de variação</span><input data-n="${i}" class="nvNome" list="nvTipos" value="${esc(n.nome)}" placeholder="Sabor"></label>
+        <div class="pfC"><span>Opções</span><div class="pfOps">${n.valores.map((v,j)=>`<span class="pfOp">${esc(v)}<button type="button" data-n="${i}" data-j="${j}" aria-label="Remover ${esc(v)}">×</button></span>`).join("")}<input data-n="${i}" class="nvVal" placeholder="digite e aperte Enter" aria-label="Nova opção"></div></div></div>`).join("")
+      + `<datalist id="nvTipos"><option>Cor</option><option>Tamanho</option><option>Sabor</option><option>Quantidade</option><option>Voltagem</option><option>Peso</option></datalist>${f.niveis.length<NIVEIS_LIMITE?`<button type="button" class="mini" id="nvMais">${f.niveis.length?"Adicionar outro tipo, como tamanho":"Adicionar tipo"}</button>`:""}`;
+    const tudo = ()=>{ refazLinhas(); mudou(); pintaNiveis(); pintaGrade(); };
+    $("pfNiveis").querySelectorAll(".nvNome").forEach(i=>i.onchange=()=>{
+      const n = f.niveis[+i.dataset.n], para = i.value.trim().slice(0,30), de = n.nome;
+      if(!para || f.niveis.some(x=>x!==n&&x.nome.toLowerCase()===para.toLowerCase())){ i.value = de; return toast(para?"Esse tipo já está em uso.":"Dê um nome ao tipo de variação."); }
+      f.linhas.forEach(l=>{ l.opcoes = Object.fromEntries(Object.entries(l.opcoes).map(([k,v])=>[k===de?para:k,v])); }); n.nome = para; pintaGrade();
+    });
+    $("pfNiveis").querySelectorAll(".nvVal").forEach(i=>{
+      const poe = ()=>{ const n = f.niveis[+i.dataset.n], vs = i.value.split(/[,;\n]/).map(x=>x.trim().slice(0,60)).filter(Boolean); if(!vs.length) return;
+        if(!n.nome) return toast("Diga primeiro qual é o tipo de variação, por exemplo Sabor.");
+        vs.forEach(v=>{ if(!n.valores.some(x=>x.toLowerCase()===v.toLowerCase())) n.valores.push(v); });
+        if(combina().length>VARIACOES_LIMITE){ n.valores = n.valores.filter(x=>!vs.includes(x)); return toast(`O limite é de ${VARIACOES_LIMITE} variações por produto.`); }
+        const k = i.dataset.n; tudo(); $("pfNiveis").querySelector(`.nvVal[data-n="${k}"]`)?.focus(); };
+      i.onkeydown = e=>{ if(e.key==="Enter"||e.key===","){ e.preventDefault(); e.stopPropagation(); poe(); } }; i.onblur = poe;
+    });
+    $("pfNiveis").querySelectorAll(".pfOp button").forEach(b=>b.onclick=()=>{ const n = f.niveis[+b.dataset.n], v = n.valores[+b.dataset.j]; if(f.linhas.some(l=>l.opcoes[n.nome]===v&&ligado(l))) return toast(`"${v}" tem anúncio no ar. Tire a variação do anúncio primeiro.`); n.valores.splice(+b.dataset.j,1); tudo(); });
+    const m = $("nvMais"); if(m) m.onclick = ()=>{ f.niveis.push({ nome:"", valores:[] }); pintaNiveis(); $("pfNiveis").querySelectorAll(".nvNome")[f.niveis.length-1].focus(); };
+  };
+  const pintaGrade = ()=>{
+    const cel = (l,i,k,ph,modo="decimal")=>`<input data-i="${i}" data-k="${k}" inputmode="${modo}" value="${k==="custo"||k==="preco"?paraReais(l[k]):V(l[k])}" placeholder="${ph}" aria-label="${k} ${esc(Object.values(l.opcoes).join(" "))}">`;
+    const temOp = f.varia && f.linhas.some(l=>Object.keys(l.opcoes).length);
+    if(f.varia && !temOp){ $("pfGrade").innerHTML = `<p class="vazio">Diga o tipo e as opções acima, e a grade aparece aqui.</p>`; return; }
+    $("pfGrade").innerHTML = !f.varia ? `<div class="pfG quatro">${[["sku","SKU","automático","text"],["custo","Custo (R$)","0,00"],["preco","Preço de venda (R$)","0,00"],["estoque","Estoque","0","numeric"],["ean","Código de barras","se tiver","numeric"]].map(([k,t,ph,m])=>`<label class="pfC"><span>${t}</span>${cel(f.linhas[0],0,k,ph,m)}</label>`).join("")}</div>`
+      : `${f.linhas.length>1?`<div class="pfTodas"><b>Preencher todas:</b><input id="tdCusto" inputmode="decimal" placeholder="custo" aria-label="Custo para todas"><input id="tdPreco" inputmode="decimal" placeholder="preço" aria-label="Preço para todas"><input id="tdEst" inputmode="numeric" placeholder="estoque" aria-label="Estoque para todas"><button type="button" class="mini" id="tdVai">Aplicar</button></div>`:""}
+        <div style="overflow-x:auto"><table class="tabela pfTab"><thead><tr><th>Variação</th><th>SKU</th><th>Custo (R$)</th><th>Preço (R$)</th><th>Estoque</th><th>Código de barras</th><th>Foto</th><th></th></tr></thead><tbody>
+        ${f.linhas.map((l,i)=>`<tr><td style="min-width:130px"><b>${esc(Object.values(l.opcoes).join(" · "))}</b></td><td>${cel(l,i,"sku","automático","text")}</td><td>${cel(l,i,"custo","0,00")}</td><td>${cel(l,i,"preco","0,00")}</td><td>${cel(l,i,"estoque","0","numeric")}</td><td>${cel(l,i,"ean","se tiver","numeric")}</td>
+          <td><select data-i="${i}" data-k="foto" aria-label="Foto de ${esc(Object.values(l.opcoes).join(" "))}"><option value="">a principal</option>${l.foto&&!f.fotos.includes(l.foto)?`<option value="${esc(l.foto)}" selected>a da variação</option>`:""}${f.fotos.map((u,j)=>`<option value="${esc(u)}" ${l.foto===u?"selected":""}>foto ${j+1}</option>`).join("")}</select></td>
+          <td>${ligado(l)?"":`<button type="button" class="link pfTira" data-i="${i}" aria-label="Remover ${esc(Object.values(l.opcoes).join(" "))}">remover</button>`}</td></tr>`).join("")}</tbody></table></div><p class="pfS">${f.linhas.length} variaç${f.linhas.length>1?"ões":"ão"}. O SKU vazio é numerado sozinho.</p>`;
+    $("pfGrade").querySelectorAll("[data-k]").forEach(i=>i.onchange=()=>{
+      const l = f.linhas[+i.dataset.i], k = i.dataset.k, n = ["custo","preco","estoque"].includes(k) ? numeroBR(i.value) : (i.value.trim()||null), ruim = Number.isNaN(n)||n<0;
+      if(ruim) i.setAttribute("aria-invalid","true"); else { i.removeAttribute("aria-invalid"); l[k] = n; }
+    });
+    $("pfGrade").querySelectorAll(".pfTira").forEach(b=>b.onclick=()=>{ if(f.linhas.length===1) return toast("O produto precisa de ao menos uma variação. Para tirar todas, desmarque a caixa acima."); f.fora.add(chave(f.linhas[+b.dataset.i].opcoes)); f.linhas.splice(+b.dataset.i,1); mudou(); pintaGrade(); });
+    const td = $("tdVai"); if(td) td.onclick = ()=>{ const x = { custo:numeroBR($("tdCusto").value), preco:numeroBR($("tdPreco").value), estoque:numeroBR($("tdEst").value) }; if(Object.values(x).some(v=>Number.isNaN(v))) return toast("Use só números, por exemplo 12,50."); f.linhas.forEach(l=>Object.entries(x).forEach(([k,v])=>{ if(v!=null) l[k] = v; })); mudou(); pintaGrade(); };
+  };
+  $("pfVaria").onchange = e=>{
+    if(!e.target.checked && f.linhas.filter(ligado).length>1){ e.target.checked = true; return toast("Mais de uma variação tem anúncio no ar. Tire as variações do anúncio primeiro."); }
+    f.varia = e.target.checked; if(f.varia && !f.niveis.length) f.niveis.push({ nome:"", valores:[] });
+    if(!f.varia){ const l = f.linhas.find(ligado); if(l) f.linhas = [l]; f.niveis.length = 0; f.fora.clear(); }
+    refazLinhas(); pintaNiveis(); pintaGrade();
+  };
+
+  // NCM: busca pelo nome e confirma o código digitado
+  const soNum = v => String(v||"").replace(/\D/g,"");
+  const descreveNcm = async()=>{ const n = soNum($("pfNcm").value), d = $("pfNcmD"); d.textContent = ""; if(!n) return; if(n.length!==8){ d.textContent = "O NCM tem 8 dígitos."; return; }
+    try{ const x = await consultaPublica(`https://brasilapi.com.br/api/ncm/v1/${n}`); if($("pfNcmD")&&soNum($("pfNcm").value)===n) d.textContent = x.descricao ? "Na tabela oficial: "+x.descricao.replace(/^[-\s]+/,"") : ""; }catch(e){ if($("pfNcmD")) d.textContent = /404/.test(e.message) ? "Esse NCM não existe na tabela oficial. Confira o número." : ""; } };
+  $("pfNcm").onchange = descreveNcm; descreveNcm();
+  $("pfNcmB").onclick = ()=>{
+    $("pfNcmL").innerHTML = `<div class="pfLinha"><input id="ncQ" placeholder="o que é o produto, ex.: ração" aria-label="Buscar NCM pelo nome"><button type="button" class="mini" id="ncV">Buscar</button></div><div id="ncR"></div>`;
+    const vai = async()=>{ const q = $("ncQ").value.trim(), el = $("ncR"); if(q.length<3) return el.innerHTML = `<small>Digite ao menos 3 letras.</small>`; el.innerHTML = `<small>Buscando…</small>`;
+      try{ const l = (await consultaPublica(`https://brasilapi.com.br/api/ncm/v1?search=${encodeURIComponent(q)}`)).filter(x=>soNum(x.codigo).length===8).slice(0,15); if(!$("ncR")) return;
+        el.innerHTML = l.length ? l.map(x=>`<button type="button" class="pfNcmO" data-c="${soNum(x.codigo)}"><b>${esc(x.codigo)}</b> ${esc(x.descricao.replace(/<[^>]+>/g,"").replace(/^[-\s]+/,""))}</button>`).join("") : `<small>Nada com esse nome. A tabela usa termos oficiais: tente outra palavra, como "xampus" ou "preparações".</small>`;
+        el.querySelectorAll("button").forEach(b=>b.onclick=()=>{ $("pfNcm").value = b.dataset.c; $("pfNcmL").innerHTML = ""; mudou(); descreveNcm(); }); }
+      catch(e){ if($("ncR")) el.innerHTML = `<small>A consulta não respondeu agora. Digite o código ou tente de novo.</small>`; } };
+    $("ncV").onclick = vai; $("ncQ").onkeydown = e=>{ if(e.key==="Enter"){ e.preventDefault(); e.stopPropagation(); vai(); } }; $("ncQ").value = ($("pfNome").value.trim().split(/\s+/)[0]||""); $("ncQ").focus(); $("ncQ").select();
+  };
+
+  // onde vender: já anunciado ou botão de enviar, sempre a partir do que foi salvo
+  const conectados = (CACHE.painel?.conexoes||[]).filter(x=>x.status==="conectada"&&NOMES[x.plataforma]).map(x=>x.plataforma);
+  function pintaCanais(){
+    const el = $("pfCanais"); if(!el) return; const trava = novo||mexeu;
+    el.innerHTML = !conectados.length ? `<p class="pfS">Conecte um canal em Integrações para vender este produto.</p>` : conectados.map(k=>{ const tem = anuncios.some(a=>a.canal===k);
+      return `<div class="pfCanal">${ico(k,18)} <b>${NOMES[k][0]}</b>${tem?`<span class="pill ok">anunciado</span>`:`<button type="button" class="mini" data-k="${k}" ${trava?"disabled":""}>Enviar para ${NOMES[k][0]}</button>`}</div>`; }).join("") + (trava&&conectados.some(k=>!anuncios.some(a=>a.canal===k))?`<p class="pfS">Salve o produto para poder enviar.</p>`:`<p class="pfS">Ao enviar, a IA monta a ficha, o canal confere e você aprova antes de publicar.</p>`);
+    el.querySelectorAll("button").forEach(b=>b.onclick=()=>copiarAnuncio("cadastro",{ id:linhas[0].id, titulo:p0.nome_base||p0.nome },b.dataset.k,()=>viewProdutoForm(c,linhas[0].id)));
+  }
+
+  const sai = async()=>{ if(mexeu && !await pedeConfirmacao("Sair sem salvar? O que você mudou vai se perder.","Sair sem salvar")) return; PROD_EDITA = null; viewProdutos(document.getElementById("conteudo")); window.scrollTo(0,0); };
+  $("pfVolta").onclick = sai; $("pfCancela").onclick = sai;
+  form.onsubmit = async e=>{
+    e.preventDefault(); const erro = $("pfErro"), b = $("pfSalva"); erro.textContent = "";
+    const ruim = t => { erro.textContent = t; };
+    if(!$("pfNome").value.trim()){ $("pfNome").focus(); return ruim("Dê um nome ao produto."); }
+    if(form.querySelector("[aria-invalid=true]")){ form.querySelector("[aria-invalid=true]").focus(); return ruim("Tem número para corrigir na grade."); }
+    if(f.varia && !f.linhas.some(l=>Object.keys(l.opcoes).length)) return ruim("Diga as opções da variação, ou desmarque a caixa de variações.");
+    const nm = id => { const el = $(id); if(!el) return undefined; const n = numeroBR(el.value); if(Number.isNaN(n)) throw el; return n; }, vl = id => $(id)?.value;
+    let produto;
+    try{ const peso = nm("pfPeso");
+      produto = { id:linhas[0]?.id, nome:vl("pfNome"), marca:vl("pfMarca"), descricao:vl("pfDesc"), unidade:vl("pfUn"), fotos:f.fotos, comprimento:nm("pfComp"), largura:nm("pfLarg"), altura:nm("pfAlt"), ncm:vl("pfNcm"), cest:vl("pfCest"), origem:vl("pfOrig"),
+        csosn:vl("pfCsosn")??p0.csosn, cst_icms:vl("pfCst")??p0.cst_icms, aliq_icms:nm("pfIcms")??p0.aliq_icms, cst_pis:vl("pfPis"), aliq_pis:nm("pfPisA")??p0.aliq_pis, cst_cofins:vl("pfCof"), aliq_cofins:nm("pfCofA")??p0.aliq_cofins, observacao:vl("pfObs"), variacoes:f.linhas.map(l=>({ ...l, peso })) };
+    }catch(el){ if(!(el instanceof Element)) throw el; el.focus(); return ruim("Confira esse número: use vírgula, por exemplo 0,300."); }
+    b.disabled = true; b.textContent = "Salvando…";
+    const x = await acaoApi("produto_gravar", { produto });
+    if(!x.success){ b.disabled = false; b.textContent = "Salvar produto"; return ruim(humano(x.error)); }
+    toast(novo?"Produto cadastrado.":"Produto salvo.","ok"); PROD_EDITA = x.resultado.id; await viewProdutoForm(c, x.resultado.id); window.scrollTo(0,0);
+  };
+  pintaFotos(); pintaNiveis(); pintaGrade(); pintaCanais(); if(novo) $("pfNome").focus();
+}
+
 // Produtos tem duas faces: os anúncios como estão nos canais (e o que falta
 // em cada um) e o cadastro por SKU, que é de onde sai custo e dado fiscal.
 let PROD_ABA = "cadastro";
 async function viewProdutos(c){
+  if(PROD_EDITA) return viewProdutoForm(c, PROD_EDITA);
   c.innerHTML = `
     <div style="display:flex;gap:8px;margin:22px 0 4px;flex-wrap:wrap">
       <button class="chip ${PROD_ABA==="cadastro"?"atv":""}" data-aba="cadastro">Seus produtos</button>
@@ -1664,13 +1853,13 @@ async function viewCadastroSku(c){
   // Já anunciado num canal e faltando em outro conectado: dá para mandar daqui.
   const conectados = (CACHE.painel?.conexoes||[]).filter(x=>x.status==="conectada" && NOMES[x.plataforma]).map(x=>x.plataforma);
   const origemDe = p => (p.anuncios||[]).find(a=>conectados.includes(a.canal));
-  const enviaPara = p => origemDe(p) ? conectados.filter(k=>!(p.canais||[]).includes(k)) : [];
+  const enviaPara = p => conectados.filter(k=>!(p.canais||[]).includes(k));
 
   const linha = p => {
     return `<tr>
     <td style="white-space:nowrap"><b>${esc(p.sku)}</b></td>
     <td style="min-width:260px;line-height:1.35">${esc(p.nome||"")}</td>
-    <td style="text-align:right;white-space:nowrap">R$ <input class="edt campoP ${p.custo==null?"falta":""}" data-id="${p.id}" data-campo="custo" inputmode="decimal" value="${paraCampo(p.custo)}" placeholder="digite" aria-label="Custo de ${esc(p.nome)}" style="text-align:right"></td>
+    <td style="text-align:right;white-space:nowrap">R$ <input class="edt campoP ${p.custo==null?"falta":""}" data-id="${p.id}" data-campo="custo" inputmode="decimal" value="${paraReais(p.custo)}" placeholder="digite" aria-label="Custo de ${esc(p.nome)}" style="text-align:right"></td>
     <td style="text-align:right"><input class="edt campoP ${p.ncm?"":"falta"}" data-id="${p.id}" data-campo="ncm" inputmode="numeric" maxlength="10" value="${esc(p.ncm||"")}" placeholder="8 dígitos" aria-label="NCM de ${esc(p.nome)}" style="text-align:right;width:104px"></td>
     <td style="text-align:right">${p.peso==null?"—":String(p.peso).replace(".",",")+" kg"}</td>
     <td>${(p.canais||[]).length?(p.canais||[]).map(x=>NOMES[x]?NOMES[x][0]:x).join(" · "):`<span style="color:var(--no);font-size:.78rem">nenhum ligado</span>`}</td>
@@ -1733,13 +1922,13 @@ async function viewCadastroSku(c){
         const erro = campo==="custo" ? (Number.isNaN(v)||v<0) && "Digite o custo só com números, por exemplo 12,50." : v && v.length!==8 && "O NCM tem 8 dígitos.";
         const r = erro ? { success:false, error:erro } : await acaoApi("produto_campos", { id:p.id, [campo]:v });
         if(!r.success){ i.setAttribute("aria-invalid","true"); return toast(humano(r.error)); }
-        p[campo] = r.resultado[campo]; i.value = campo==="custo" ? paraCampo(p.custo) : (p.ncm||""); i.classList.add("salvo"); i.classList.toggle("falta", p[campo]==null);
+        p[campo] = r.resultado[campo]; i.value = campo==="custo" ? paraReais(p.custo) : (p.ncm||""); i.classList.add("salvo"); i.classList.toggle("falta", p[campo]==null);
         const n = ps.filter(x=>x.custo==null).length, el = document.getElementById("nSemCusto"); if(el){ el.textContent = n; el.style.color = n ? "var(--no)" : ""; }
       };
     });
     c.querySelectorAll(".envia").forEach(b=>b.onclick = ()=>{
-      const p = ps.find(x=>String(x.sku)===b.dataset.sku), a = p && origemDe(p);
-      if(a) copiarAnuncio(a.canal, { id:a.anuncio_id, titulo:p.nome }, b.dataset.destino, ()=>viewCadastroSku(c));
+      const p = ps.find(x=>String(x.sku)===b.dataset.sku), a = p && (origemDe(p) || { canal:"cadastro", anuncio_id:p.id });
+      if(a) copiarAnuncio(a.canal, { id:a.anuncio_id, titulo:p.nome_base||p.nome }, b.dataset.destino, ()=>viewCadastroSku(c));
     });
   };
   c.querySelectorAll(".chip[data-f]").forEach(b=>b.onclick=()=>{
@@ -1749,24 +1938,7 @@ async function viewCadastroSku(c){
   });
   document.getElementById("pBusca").oninput = e=>{ BUSCA=e.target.value.trim().toLowerCase(); desenhar(); };
 
-  const CAMPOS_PROD = [
-    { id:"sku",  rot:"SKU", exemplo:"automático", dica:"Deixe vazio: o sistema cria o próximo número (P0001, P0002…)" },
-    { id:"nome", rot:"Nome do produto", req:true, exemplo:"Cinta Modeladora Pós-Cirúrgica" },
-    { id:"custo", rot:"Custo", tipo:"number", passo:"0.01", exemplo:"28.50", dica:"Quanto você paga por unidade — sem isso não existe margem" },
-    { id:"peso", rot:"Peso (kg)", tipo:"number", passo:"0.001", exemplo:"0.300" },
-    { id:"ncm",  rot:"NCM", exemplo:"62122000", dica:"8 dígitos. É do produto — cada um tem o seu" },
-    { id:"unidade", rot:"Unidade", padrao:"UN", exemplo:"UN" },
-    { id:"ean",  rot:"Código de barras", exemplo:"7898675430125", dica:"Deixe vazio se o produto não tiver" },
-    { id:"origem", rot:"Origem", tipo:"select", padrao:"0",
-      opcoes:[["0","0 — Nacional"],["1","1 — Importado direto"],["2","2 — Importado no mercado interno"],["3","3 — Nacional com mais de 40% importado"]] },
-    { id:"csosn", rot:"CSOSN", padrao:"102", exemplo:"102", dica:"Situação do ICMS no Simples Nacional" },
-  ];
-  const abrirProduto = p => formulario(p?`Editar ${p.sku}`:"Novo produto", CAMPOS_PROD, p, async dados=>{
-    const rr = await acaoApi("produto_salvar", { ...dados, id:p?.id });
-    if(!rr.success) return { erro: rr.error };
-    viewCadastroSku(c);
-  });
-
+  const abrirProduto = p => { PROD_EDITA = p ? p.id : "novo"; viewProdutos(document.getElementById("conteudo")); window.scrollTo(0,0); };
   document.getElementById("novoProd").onclick = ()=>abrirProduto(null);
   document.getElementById("juntarRep").onclick = ()=>juntarRepetidos(()=>viewCadastroSku(c));
   const bImp = document.getElementById("impCat");
@@ -2860,6 +3032,7 @@ const MARGEM_PADRAO = 20, PISO_FRETE_ML = 19;
 let PRECOS = { d:null, filtro:"todos", busca:"", vez:0 };
 const numeroBR = t => { const s = String(t??"").trim(); if(!s) return null; const n = Number(s.includes(",") ? s.replace(/\./g,"").replace(",",".") : s); return Number.isFinite(n) ? n : NaN; };
 const paraCampo = v => v==null ? "" : String(v).replace(".",",");
+const paraReais = v => v==null ? "" : Number(v).toFixed(2).replace(".",",");
 const pctBR = (v,c=1) => (v*100).toFixed(c).replace(".",",")+"%";
 
 function motorDePreco(d){
@@ -2970,10 +3143,10 @@ function desenhaPrecos(corpo){
       <div><b class="tit">Custos da sua loja</b><p>Entram na conta de todos os produtos.</p></div>
       <label>Margem que você quer<span><input id="pzMargem" inputmode="decimal" value="${paraCampo(cfg.margem ?? MARGEM_PADRAO)}"> %</span></label>
       <label class="${cfg.imposto_pct==null?"falta":""}">Imposto sobre a venda<span><input id="pzImposto" inputmode="decimal" value="${paraCampo(cfg.imposto_pct)}" placeholder="falta"> %</span></label>
-      <label>Embalagem por pedido<span>R$ <input id="pzEmb" inputmode="decimal" value="${paraCampo(cfg.embalagem)}" placeholder="0,00"></span></label>
+      <label>Embalagem por pedido<span>R$ <input id="pzEmb" inputmode="decimal" value="${paraReais(cfg.embalagem)}" placeholder="0,00"></span></label>
       ${canais.map(k=>k==="mercado_livre"
         ? `<div class="lido">Ads do Mercado Livre<b>${d.ads_ml_30d==null?"sem acesso":brl(d.ads_ml_30d)}</b><small id="pzAds-${k}"></small></div>`
-        : `<label>Ads ${k==="shopee"?"da Shopee":"do TikTok"} por mês<span>R$ <input class="pzAds" data-k="${k}" inputmode="decimal" value="${paraCampo(cfg.ads_gasto?.[k])}" placeholder="0,00"></span><small id="pzAds-${k}"></small></label>`).join("")}
+        : `<label>Ads ${k==="shopee"?"da Shopee":"do TikTok"} por mês<span>R$ <input class="pzAds" data-k="${k}" inputmode="decimal" value="${paraReais(cfg.ads_gasto?.[k])}" placeholder="0,00"></span><small id="pzAds-${k}"></small></label>`).join("")}
     </section>
     <div class="pzFiltros"><div class="chips" id="pzChips"></div><input class="busca" id="pzBusca" placeholder="Buscar por produto ou SKU" aria-label="Buscar por produto ou SKU" value="${esc(PRECOS.busca)}"></div>
     <div class="pzLista"><div class="pzCab" aria-hidden="true"><span>Produto</span><span>Custo</span><span class="pzCols"><i>Canal</i><i>Preço hoje</i><i>O canal fica com</i><i>Sobra para você</i><i>Mínimo</i><i>Ideal</i></span></div><div id="pzLinhas"></div></div>
@@ -3000,7 +3173,7 @@ function desenhaPrecos(corpo){
   const SIT = { prejuizo:["prejuízo","ruim"], abaixo:["abaixo da margem","est"], semcusto:["falta o custo",""], ok:["na margem","ok"] };
   const linha = g => `<article class="pzProd" data-g="${esc(g.id)}">
       <div class="pzNome"><b>${esc(g.nome)}</b><small>${g.p?esc(g.p.sku):"fora do cadastro"} <span class="pill ${SIT[g.sit][1]}" ${SIT[g.sit][1]?"":'style="background:var(--p2);color:var(--t2)"'}>${SIT[g.sit][0]}</span></small></div>
-      <div class="pzCusto">${g.p?`<label><span class="rot">Custo</span>R$ <input class="edt" inputmode="decimal" value="${paraCampo(g.p.custo)}" placeholder="digite" aria-label="Custo de ${esc(g.nome)}"></label>`:`<small>importe em Produtos</small>`}</div>
+      <div class="pzCusto">${g.p?`<label><span class="rot">Custo</span>R$ <input class="edt" inputmode="decimal" value="${paraReais(g.p.custo)}" placeholder="digite" aria-label="Custo de ${esc(g.nome)}"></label>`:`<small>importe em Produtos</small>`}</div>
       <div class="pzCanais">${g.l.map(a=>linhaAnuncio(g,a)).join("")}</div></article>`;
 
   const chips = ()=>{
@@ -3462,6 +3635,8 @@ const AJUDA = {
     "O SmartPlace não mexe em lance nem em verba. A decisão é sua.",
   ]},
   produtos: { t:"Produtos", p:"Seus anúncios nos canais e o cadastro de cada produto.", passos:[
+    "<b>Novo produto</b> ou <b>Editar</b> abre o cadastro completo: fotos, descrição, variações com preço e estoque de cada uma, embalagem e a parte fiscal.",
+    "Depois de salvar, <b>Onde vender</b> envia o produto para os canais conectados. O anúncio já sai com o mesmo SKU e ligado ao cadastro.",
     "<b>Anúncios em cada canal</b>: tudo que está à venda, com preço, estoque e em quais outros canais o produto já está.",
     "<b>Só os que faltam em outro canal</b> filtra o que dá pra levar adiante. <b>Copiar para</b> monta o anúncio no outro canal; o canal confere e você clica em publicar.",
     "<b>Seus produtos</b>: um cadastro por produto (não por anúncio), com custo, peso e NCM. O custo entra no cálculo do lucro; o NCM, na nota.",
