@@ -1620,6 +1620,8 @@ async function viewFiscal(c){
            <button class="chip" id="btnEmpresa" style="background:var(--acc);color:#FBFAF7;border-color:var(--acc);font-weight:700">Preencher dados da empresa</button>`}
     </div>
 
+    ${f.aviso_regime ? `<div class="card" role="status" style="margin-bottom:12px;border-color:#A33A2A"><b class="tit" style="color:#A33A2A">Ainda não emita por aqui</b><p style="font-size:.88rem;color:var(--t2);margin:8px 0 0">${esc(f.aviso_regime)}</p></div>` : ""}
+
     <div class="card" style="margin-bottom:12px;${feitoEmpresa?"":"opacity:.45"}">
       <b class="tit">2. Certificado digital</b>
       ${feitoCert
@@ -1635,7 +1637,7 @@ async function viewFiscal(c){
       <p style="font-size:.88rem;color:var(--t2);margin:8px 0 10px">
         Natureza da operação: <b>${esc(f.natureza_operacao||"—")}</b><br>
         CFOP dentro do estado: <b>${esc(f.cfop_dentro||"5102")}</b> · fora do estado: <b>${esc(f.cfop_fora||"6102")}</b><br>
-        Série <b>${f.serie||1}</b> · Ambiente: <b style="color:${f.ambiente===1?"#A33A2A":"var(--n)"}">${esc(f.ambiente_texto||"")}</b>
+        Ambiente: <b style="color:${f.ambiente===1?"#A33A2A":"var(--n)"}">${esc(f.ambiente_texto||"")}</b>
       </p>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="chip" id="btnRegras" ${feitoEmpresa?"":"disabled"}>Alterar regras</button>
@@ -1643,6 +1645,14 @@ async function viewFiscal(c){
       </div>
       <p style="font-size:.8rem;color:var(--t3);margin:10px 0 0">O CFOP é escolhido na hora da nota: dentro do estado usa um, fora usa outro. Por isso ele fica aqui, e não no produto.</p>
     </div>
+
+    ${f.numeracao ? `<div class="card" style="margin-top:12px">
+      <b class="tit">4. Numeração da nota</b>
+      <p style="font-size:.88rem;color:var(--t2);margin:8px 0 10px">Série <b>${f.numeracao.serie}</b> · próxima nota em produção: <b>${f.numeracao.proximo_numero ? "nº "+f.numeracao.proximo_numero : "—"}</b></p>
+      ${f.numeracao.erro ? `<p style="font-size:.85rem;color:#A33A2A;margin:0 0 10px">${esc(f.numeracao.erro)}</p>` : ""}
+      ${f.numeracao.proximo_numero===1 ? `<p style="font-size:.85rem;color:#A33A2A;margin:0 0 10px">Já emite nota em outro sistema? Informe a última antes de emitir aqui: a SEFAZ recusa número repetido.</p>` : ""}
+      <button class="chip" id="btnNum">Alterar numeração</button>
+    </div>` : ""}
 
     <div class="card" style="margin-top:12px">
       <b class="tit">Notas emitidas</b>
@@ -1704,9 +1714,20 @@ async function viewFiscal(c){
       dica:"Quando o comprador é da mesma UF da empresa" },
     { id:"cfop_fora", rot:"CFOP fora do estado", req:true, padrao:f.cfop_fora||"6102",
       dica:"Quando o comprador é de outra UF" },
-    { id:"serie", rot:"Série da nota", tipo:"number", padrao:String(f.serie||1) },
   ], null, async d=>{
     const rr = await acaoApi("fiscal_regras", d);
+    if(!rr.success) return { erro: rr.error };
+    viewFiscal(c);
+  });
+
+  const bn = document.getElementById("btnNum");
+  if(bn) bn.onclick = ()=> formulario("Numeração da nota", [
+    { id:"serie", rot:"Série", tipo:"number", req:true, padrao:String(f.numeracao.serie),
+      dica:"A mesma do sistema atual, ou uma nova só para cá" },
+    { id:"ultimo_numero", rot:"Última nota emitida", tipo:"number", req:true, exemplo:"1520",
+      dica:"Número da última nota dessa série. Série nova: 0" },
+  ], null, async d=>{
+    const rr = await acaoApi("fiscal_numeracao", d);
     if(!rr.success) return { erro: rr.error };
     viewFiscal(c);
   });
@@ -3010,6 +3031,7 @@ const AJUDA = {
   ]},
   fiscal: { t:"Fiscal", p:"Deixar a empresa pronta pra emitir nota pelos pedidos, sem contratar emissor à parte.", passos:[
     "São 3 passos, feitos uma vez só: dados da empresa, certificado digital (o arquivo .pfx e a senha) e regras fiscais.",
+    "Já emite nota em outro sistema? Em <b>Numeração da nota</b>, informe a série e a última nota emitida. Assim a próxima continua a sequência.",
     "Nos dados da empresa, digite o CNPJ e o resto se preenche sozinho. Se o endereço for outro, troque o CEP. Confira tudo antes de salvar.",
     "O certificado vai direto pro emissor, que guarda criptografado. O SmartPlace não grava o arquivo nem a senha.",
     "A emissão direto da fila de <b>Pedidos</b> está em integração. Quando sair, é só marcar os pedidos e emitir; as notas aparecem aqui.",
