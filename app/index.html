@@ -192,6 +192,143 @@ input:focus{outline:2px solid #1F6B4A55}
 @media(max-width:560px){ .conta{grid-template-columns:1fr 1fr} .numeros>div{padding:13px 15px} .numeros .val{font-size:1.35rem} }
 @media(max-width:460px){ .grid{grid-template-columns:1fr} .grid4{grid-template-columns:1fr 1fr}
   .kpi .lbl{font-size:.6rem;letter-spacing:.06em} .kpi .val{font-size:1.15rem} .kpi .sub{font-size:.7rem} }
+/* ── Revisão de UX (10/12/2026) ───────────────────────────────────────────────
+   Letra maior e mais escura, foco visível, tabela que vira ficha no celular. */
+html{font-size:17px}
+:root{--t3:#6C665B;--gold:#8A5F12}
+:focus-visible{outline:2px solid var(--n);outline-offset:2px}
+button,select,input,textarea{font-size:max(.8rem,13px)}
+.lbl,.kpi .lbl,.numeros .lbl,.conta .r,.tabela th,h2{font-size:.72rem!important;letter-spacing:.06em}
+.mini{font-size:.78rem;padding:7px 13px}
+a.mini{display:inline-flex;align-items:center}
+.chip{font-size:.8rem;padding:7px 13px}
+.chip.atv{background:var(--acc);border-color:var(--acc);color:#FBFAF7}
+.chip.atv img{background:#FFF;border-radius:3px}
+button:disabled{cursor:not-allowed}
+.carregando::before{content:"";display:inline-block;width:12px;height:12px;margin-right:8px;border:2px solid var(--l2);border-top-color:var(--n);border-radius:50%;vertical-align:-1px;animation:gira .8s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* menu: trabalho do dia à esquerda, configuração à direita */
+.nav .sep{flex:1}
+.nav .conf{color:var(--t3)}
+.barraCel{display:none}
+.folha{border:0;padding:0;margin:auto 0 0;width:100%;max-width:none;max-height:86vh;background:var(--p);color:var(--t)}
+.folha::backdrop,.dlg::backdrop{background:#1A181588}
+.folha h2{margin:18px 20px 4px}
+.folha button{display:flex;align-items:center;width:100%;min-height:48px;padding:0 20px;background:none;border:0;border-bottom:1px solid var(--fina);font:500 .95rem var(--sans);color:var(--t);text-align:left;cursor:pointer}
+.folha button.atv{font-weight:700;color:var(--n)}
+
+/* avisos do próprio sistema, no lugar da caixa cinza do navegador */
+#toasts{position:fixed;right:20px;bottom:20px;z-index:200;display:flex;flex-direction:column;gap:8px;max-width:min(420px,calc(100vw - 32px))}
+.toast{background:var(--acc);color:#FBFAF7;padding:13px 16px;font-size:.88rem;line-height:1.4;display:flex;gap:12px;align-items:flex-start;border-left:4px solid #D9A441;white-space:pre-line}
+.toast.ok{border-left-color:#5FB98B}
+.toast button{margin-left:auto;background:none;border:0;color:inherit;font-size:1rem;cursor:pointer;line-height:1;padding:3px}
+.dlg{border:0;margin:auto;padding:24px 26px;max-width:460px;width:calc(100vw - 32px);background:var(--p);color:var(--t)}
+.dlg p{font-size:.95rem;line-height:1.5;white-space:pre-line;margin:0 0 20px}
+.dlg div{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.dlg .btn{padding:10px 18px;font-size:.88rem}
+.dlg .sec{background:none;color:var(--t);border:1px solid var(--l2)}
+
+/* Dashboard: a conta abre a tela, com a sobra em destaque */
+.conta{grid-template-columns:1.35fr repeat(5,minmax(0,1fr)) 1.35fr}
+.conta>div:first-child .v,.conta .fim .v{font-size:1.65rem;letter-spacing:-.025em}
+.conta .obs,.conta .falta{font-size:.76rem}
+.conta .acoes{grid-column:1/-1;border-left:0;border-top:1px solid var(--l);padding:10px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.82rem;color:var(--t2)}
+.conta .acoes span{flex:1 1 260px}
+.numeros .barra{height:6px;margin:8px 0 5px}
+.prim{background:var(--acc);border-color:var(--acc);color:#FBFAF7}
+.passoOnb{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--fina)}
+.passoOnb i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:700;font-style:normal;border:1.5px solid var(--l2);color:var(--t2)}
+.passoOnb.feito i{background:var(--n);border-color:var(--n);color:#FFF}
+.passoOnb.feito b{color:var(--t3);font-weight:500}
+.passoOnb>div{flex:1;min-width:0}.passoOnb small{display:block;font-size:.8rem;color:var(--t3)}
+
+/* custo e NCM digitados na própria tabela */
+.edt{font-size:.88rem;padding:8px 9px}
+.edt.falta{border-color:#C98F84}
+.edt.salvo{border-color:var(--n);background:var(--nd)}
+[aria-invalid=true]{border-color:var(--no)!important;background:var(--nof)!important}
+
+/* Precificação */
+.pzCustos{display:flex;flex-wrap:wrap;gap:16px 26px;align-items:flex-start;margin-top:16px;padding:18px 20px}
+.pzCustos>div:first-child{flex:1 1 190px}.pzCustos p{font-size:.82rem;color:var(--t2);margin-top:3px}
+.pzCustos label,.pzCustos .lido{font-size:.8rem;color:var(--t2);max-width:190px}
+.pzCustos label span{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:.95rem;color:var(--t)}
+.pzCustos input{width:88px;padding:8px 10px;font-size:.95rem;font-variant-numeric:tabular-nums}
+.pzCustos .falta input{border-color:#C98F84}
+.pzCustos .lido b{display:block;margin-top:13px;font-size:.95rem;color:var(--t)}
+.pzCustos small{display:block;margin-top:5px;font-size:.74rem;line-height:1.35;color:var(--t3)}
+.pzFiltros{display:flex;gap:10px 20px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:18px 0 10px}
+.pzFiltros .chips{margin:0}.pzFiltros .busca{flex:0 1 300px}
+.pzLista{background:var(--p);border:1px solid var(--l2)}
+.pzCab,.pzProd{display:grid;grid-template-columns:minmax(200px,1.05fr) 132px minmax(0,3fr);gap:16px;padding:14px 18px}
+.pzCab{position:sticky;top:98px;z-index:3;background:var(--p2);border-bottom:1px solid var(--l2);padding-block:9px;font-size:.72rem;font-weight:600;color:var(--t2)}
+.pzCab i{font-style:normal}
+.pzProd{border-bottom:1px solid var(--l)}
+.pzProd:last-child{border-bottom:0}
+.pzNome b{font-size:.88rem;font-weight:600;line-height:1.35;display:block}
+.pzNome small{display:block;margin-top:5px;font-size:.74rem;color:var(--t3)}
+.pzCusto .rot{display:none}.pzCusto label{font-size:.82rem;color:var(--t2);white-space:nowrap}
+.pzCols{display:grid;grid-template-columns:1.15fr .9fr 1fr 1.05fr .8fr .95fr 78px;gap:10px;align-items:start;font-size:.88rem;font-variant-numeric:tabular-nums}
+.pzCab .pzCols{font-size:inherit}
+.pzCols small{display:block;font-size:.73rem;color:var(--t3);font-weight:400;margin-top:2px;line-height:1.3}
+.pzAn+.pzAn{border-top:1px dashed var(--l);margin-top:11px;padding-top:11px}
+.pzCanal{display:flex;gap:6px;align-items:center;font-size:.82rem}
+.pzSobra.bom b{color:var(--n)}.pzSobra.medio b{color:var(--gold)}.pzSobra.ruim b,.pzSobra.ruim small{color:var(--no)}
+.pzIdeal b{border-bottom:2px solid var(--n)}
+.pzAbre{font-size:.78rem;text-align:right;text-decoration:underline;text-underline-offset:3px;padding:0}
+.pzEspera{grid-column:3/-1;color:var(--t3)}
+.pzRec{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,1fr);gap:26px;margin-top:14px;padding:18px 20px;background:var(--g);border:1px solid var(--l)}
+.pzPapel table{width:100%;border-collapse:collapse;font-size:.84rem;font-variant-numeric:tabular-nums}
+.pzPapel th{font-size:.74rem;font-weight:600;color:var(--t3);text-align:right;padding:0 0 7px;border-bottom:1px solid var(--l2)}
+.pzPapel th:first-child,.pzPapel td:first-child{text-align:left;padding-right:12px}
+.pzPapel td{text-align:right;padding:6px 0 6px 12px;border-bottom:1px dotted var(--l);white-space:nowrap}
+.pzPapel td:first-child{white-space:normal;padding-left:0}
+.pzPapel tfoot td{border-bottom:0;border-top:2px solid var(--acc);font-weight:700;font-size:.98rem;padding-top:10px;color:var(--n)}
+.pzPapel tfoot td:first-child{color:var(--t)}.pzPapel tfoot td.ruim{color:var(--no)}
+.pzPapel tbody small{display:block;font-size:.72rem;color:var(--t3)}
+.pzPapel tfoot small{display:block;font-weight:500;font-size:.75rem}
+.pzTxt{font-size:.82rem;color:var(--t2);line-height:1.45;margin:9px 0}
+.pzTesta{display:flex;align-items:center;gap:7px;font-size:1.1rem;color:var(--t)}.pzTesta input{width:130px;font-size:1.2rem;font-weight:600;padding:8px 11px}
+.pzLado .btn{width:100%}.pzLado details{margin-top:16px;border-top:1px solid var(--l);padding-top:12px}.pzLado summary,.pzSim summary{cursor:pointer;font-size:.85rem}
+.pzSim{margin-top:16px;padding:16px 20px}.pzSimGrade{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:14px}.pzSimNum{grid-template-columns:1fr 1fr}
+@media(max-width:1180px){.pzCab{display:none}.pzProd{grid-template-columns:1fr 150px}.pzCanais{grid-column:1/-1}.pzCols>span[data-r]::before{content:attr(data-r);display:block;font-size:.72rem;color:var(--t3)}}
+
+@media(max-width:900px){.conta{grid-template-columns:1fr 1fr}.conta>div:first-child,.conta .fim{grid-column:1/-1;border-left:0}.conta>div{border-top:1px solid var(--l)}.conta>div:first-child{border-top:0}.conta .fim{border-top:2px solid var(--acc)}}
+@media(max-width:720px){
+  html{font-size:16px}
+  .nav-wrap{display:none}
+  .wrap{padding-bottom:96px}
+  .barraCel{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--p);border-top:1px solid var(--l2);padding-bottom:env(safe-area-inset-bottom)}
+  .barraCel button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px;background:none;border:0;color:var(--t3);font:500 .7rem var(--sans);cursor:pointer}
+  .barraCel button.atv{color:var(--n);font-weight:700;box-shadow:inset 0 3px 0 var(--n)}
+  .barraCel svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7}
+  .barraCel .qtd{position:absolute;top:6px;left:calc(50% + 6px);min-width:17px;padding:0 4px;border-radius:99px;background:var(--gold);color:#FFF;font-size:.66rem;font-weight:700;line-height:17px;text-align:center}
+  .barraCel .qtd.urg{background:var(--no)}
+  #toasts{left:16px;right:16px;bottom:74px}
+  .sair{display:none}
+  .mini,.chip,.btn,.impop,.link,select.busca,input.busca{min-height:42px}
+  input,select,textarea{font-size:16px!important}
+  #mesSel{flex:1 1 100%}
+  .cabRel>div{flex:1 1 100%}.cabRel{gap:12px}.cabRel .mini{flex:1 1 auto}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-14px;padding-right:14px;max-width:calc(100vw - 14px)}
+  .chips::-webkit-scrollbar{display:none}.chip{white-space:nowrap;flex:none}
+  .filtrosDash>div{flex-direction:column;align-items:flex-start;width:100%}
+  .tabela.ficha,.tabela.ficha tbody{display:block;min-width:0!important}
+  .tabela.ficha tr{display:flex;flex-direction:column;position:relative;padding:13px 0;border-bottom:1px solid var(--l2)}
+  .tabela.ficha tr.cab,.tabela.ficha thead{display:none}
+  .tabela.ficha td{display:block;border:0;padding:3px 0;text-align:right!important;min-width:0!important;white-space:normal!important}
+  .tabela.ficha td::before{content:attr(data-r);float:left;color:var(--t3);font-size:.8rem;margin-right:14px}
+  .tabela.ficha td.nomeF{order:-1;text-align:left!important;font-weight:600;padding:0 40px 7px 0}.tabela.ficha td.nomeF::before{content:none}
+  .tabela.ficha td.marcaF{position:absolute;right:0;top:10px;padding:0}.tabela.ficha td.marcaF input{width:22px;height:22px}
+  .tabela.ficha td.vaziaF{display:none}
+  .pzProd{grid-template-columns:1fr;gap:10px;padding:16px 14px}
+  .pzCusto .rot{display:inline-block;margin-right:8px}
+  .pzCols{grid-template-columns:1fr 1fr;gap:10px 14px}.pzCanal{grid-column:1/-1}.pzAbre{grid-column:1/-1;text-align:left}
+  .pzRec,.pzSimGrade{grid-template-columns:minmax(0,1fr);padding:14px}.pzSimGrade{padding:0}
+  .pzCustos label,.pzCustos .lido{flex:1 1 130px}.pzFiltros .busca{flex:1 1 100%}
+}
 </style></head><body>
 <div class="topo" id="topo" style="display:none"><div class="topo-in">
   <div class="logo">Smart<em>Place</em> AI</div>
@@ -214,10 +351,73 @@ function trocarLoja(id){
   VIEW = "dashboard"; location.hash = "#dashboard";
   render();
 }
+// ── Avisos e confirmações do próprio sistema ──
+function toast(msg, tipo=""){
+  let area = document.getElementById("toasts");
+  if(!area){ area = document.createElement("div"); area.id = "toasts"; area.setAttribute("role","status"); area.setAttribute("aria-live","polite"); document.body.appendChild(area); }
+  const t = document.createElement("div"); t.className = "toast "+tipo;
+  t.innerHTML = `<span>${esc(String(msg||"Não consegui concluir. Tente de novo."))}</span><button aria-label="Fechar aviso">×</button>`;
+  const some = ()=>t.remove();
+  t.querySelector("button").onclick = some; area.appendChild(t); setTimeout(some, tipo==="ok" ? 5000 : 9000);
+}
+function pedeConfirmacao(texto, sim="Confirmar"){
+  return new Promise(ok=>{
+    const d = document.createElement("dialog"); d.className = "dlg";
+    d.innerHTML = `<p>${esc(texto)}</p><div><button class="btn sec" value="nao">Cancelar</button><button class="btn" value="sim">${esc(sim)}</button></div>`;
+    let r = false;
+    d.querySelectorAll("button").forEach(b=>b.onclick=()=>{ r = b.value==="sim"; d.close(); });
+    d.onclose = ()=>{ d.remove(); ok(r); };
+    document.body.appendChild(d); d.showModal();
+  });
+}
+// Tabela larga não cabe no celular: cada linha vira uma ficha, com o nome da
+// coluna ao lado do valor. Vale para toda tabela que a tela desenhar.
+function fichaDasTabelas(){
+  document.querySelectorAll(".tabela:not([data-ok])").forEach(t=>{
+    t.dataset.ok = "1"; t.classList.add("ficha");
+    const linhas = [...t.rows], cab = linhas.find(l=>l.cells[0]?.tagName==="TH"); if(!cab) return;
+    cab.classList.add("cab");
+    const nomes = [...cab.cells].map(x=>x.textContent.trim()), iNome = Math.max(0, nomes.findIndex(n=>/^(produto|venda|anúncio|loja|modalidade|campanha|se vender)/i.test(n)));
+    linhas.filter(l=>l!==cab).forEach(l=>{ let i = 0;
+      [...l.cells].forEach(td=>{
+        td.dataset.r = nomes[i] || "";
+        if(i===iNome) td.classList.add("nomeF");
+        else if(td.querySelector("input[type=checkbox]")) td.classList.add("marcaF");
+        else if(/^[—-]?$/.test(td.textContent.trim()) && !td.querySelector("input,select,button,img")) td.classList.add("vaziaF");
+        i += td.colSpan||1; }); });
+  });
+}
+let fichaMarcada = false;
+new MutationObserver(()=>{ if(fichaMarcada) return; fichaMarcada = true; requestAnimationFrame(()=>{ fichaMarcada = false; fichaDasTabelas(); }); }).observe(document.body,{ childList:true, subtree:true });
+// Esc fecha a janela de cima (formulários e prévias)
+document.addEventListener("keydown",e=>{ if(e.key!=="Escape" || document.querySelector("dialog[open]")) return; const j = [...document.querySelectorAll("body > div")].filter(x=>x.style.position==="fixed" && x.id!=="toasts" && !x.firstElementChild?.dataset.ocupado).pop(); if(j) j.remove(); });
+
+function irPara(v){ VIEW = v; location.hash = v; shell(); window.scrollTo(0,0); }
+const ICONES = {
+  dashboard:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>', pedidos:'<path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/>',
+  produtos:'<path d="M4 4h7l9 9-7 7-9-9zM8 8h.01"/>', ia:'<path d="M4 5h16v11H10l-5 4v-4H4zM8 10h.01M12 10h.01M16 10h.01"/>', menu:'<path d="M4 7h16M4 12h16M4 17h16"/>' };
+// No celular o menu de cima escondia 8 das 12 telas: agora é barra embaixo + folha com tudo.
+function menuCelular(d){
+  let b = document.getElementById("barraCel"); if(!b){ b = document.createElement("nav"); b.id = "barraCel"; b.className = "barraCel"; b.setAttribute("aria-label","Menu"); document.body.appendChild(b); }
+  const itens = [["dashboard","Dashboard"],["pedidos","Pedidos"],["produtos","Produtos"],["ia","Gestão IA"],["menu","Menu"]], dentro = itens.some(([v])=>v===VIEW);
+  const av = avisosAbertos(d);
+  b.innerHTML = itens.map(([v,n])=>`<button data-v="${v}" class="${v===VIEW||(v==="menu"&&!dentro)?"atv":""}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[v]}</svg>${n}${v==="ia"&&av.length?`<span class="qtd ${av.some(avisoUrgente)?"urg":""}">${av.length}</span>`:""}</button>`).join("");
+  b.querySelectorAll("button").forEach(x=>x.onclick=()=>x.dataset.v==="menu" ? folhaMenu(d) : irPara(x.dataset.v));
+}
+function folhaMenu(d){
+  const f = document.createElement("dialog"); f.className = "folha"; f.setAttribute("aria-label","Todas as telas");
+  const bt = ([v,n])=>`<button data-v="${v}" class="${v===VIEW?"atv":""}">${n}</button>`;
+  f.innerHTML = `<h2>Dia a dia</h2>${MENU.filter(m=>!m[2]).map(bt).join("")}<h2>Configuração</h2>${MENU.filter(m=>m[2]).map(bt).join("")}<h2>${esc(d.loja.nome)}</h2><button data-v="sair">Sair</button>`;
+  f.querySelectorAll("button").forEach(x=>x.onclick=()=>{ f.close(); x.dataset.v==="sair" ? document.getElementById("sair").click() : irPara(x.dataset.v); });
+  f.onclick = e=>{ if(e.target===f) f.close(); }; f.onclose = ()=>f.remove();
+  document.body.appendChild(f); f.showModal();
+}
+
 const app = document.getElementById("app");
 const NOMES = {mercado_livre:["Mercado Livre","#FFE600","ML","ml.png"],shopee:["Shopee","#EE4D2D","S","shopee.svg"],tiktok:["TikTok Shop","#161616","TT","tiktok-tinta.svg"]};
 const ico = (c,s=18)=> NOMES[c]?`<img src="/icons/${NOMES[c][3]}" alt="${NOMES[c][0]}" style="width:${Math.round(s*1.15)}px;height:${s}px;object-fit:contain;vertical-align:middle">`:"";
-const MENU = [["dashboard","Dashboard"],["pedidos","Pedidos"],["etiquetas","Etiquetas"],["ia","Gestão IA"],["precos","Precificação"],["ads","Ads"],["produtos","Produtos"],["pesquisa","Pesquisa"],["canais","Integrações"],["fiscal","Fiscal"],["carteira","Carteira"],["ajuda","Ajuda"]];
+// [tela, nome, é configuração?] — o dia a dia primeiro, o que se mexe uma vez à direita
+const MENU = [["dashboard","Dashboard"],["pedidos","Pedidos"],["produtos","Produtos"],["precos","Precificação"],["ads","Ads"],["ia","Gestão IA"],["pesquisa","Pesquisa"],["etiquetas","Etiquetas"],["canais","Integrações",1],["fiscal","Fiscal",1],["carteira","Carteira",1],["ajuda","Ajuda",1]];
 
 function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 const brl = v => Number(v??0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
@@ -368,9 +568,11 @@ function telaLogin(criando = new URLSearchParams(location.search).has("criar")){
   <div class="centro">
     <div class="logo" style="text-align:center;font-size:1.6rem">Smart<em>Place</em> AI</div>
     <p style="color:var(--t2);text-align:center;font-size:.9rem">${criando ? "Crie sua conta e teste grátis por 14 dias. Sem cartão de crédito." : "Sua loja de marketplaces no piloto automático"}</p>
-    <input id="email" type="email" placeholder="seu e-mail">
-    <input id="senha" type="password" placeholder="${criando ? "crie uma senha (mínimo 6 letras ou números)" : "senha"}">
-    <button class="btn" id="entrar">${criando ? "Começar teste grátis" : "Entrar"}</button>
+    <form id="fLogin" style="display:flex;flex-direction:column;gap:12px">
+      <label class="lb">E-mail<input id="email" type="email" autocomplete="email" required></label>
+      <label class="lb">${criando ? "Crie uma senha, com 6 caracteres ou mais" : "Senha"}<input id="senha" type="password" autocomplete="${criando ? "new-password" : "current-password"}" required minlength="6"></label>
+      <label style="display:flex;gap:8px;align-items:center;font-size:.82rem;color:var(--t2)"><input type="checkbox" id="verSenha" style="padding:0;width:16px;height:16px"> Mostrar senha</label>
+      <button class="btn" id="entrar">${criando ? "Começar teste grátis" : "Entrar"}</button></form>
     <button class="link" id="trocar">${criando ? "Já tem conta? Entrar" : "Não tem conta? Teste grátis por 14 dias"}</button>
     ${criando ? "" : `<button class="link" id="esqueci">Esqueci minha senha</button>`}
     <div class="erro" id="erro"></div>
@@ -394,7 +596,9 @@ function telaLogin(criando = new URLSearchParams(location.search).has("criar")){
     const { error } = await sb.auth.resetPasswordForEmail(email.value, { redirectTo: "https://smartplaceai.app/app/?nova_senha=1" });
     erro(error ? error.message : "Pronto: se esse e-mail tiver conta, chega um link pra criar senha nova. Confira também o spam.");
   };
-  document.getElementById("entrar").onclick = async()=>{
+  document.getElementById("verSenha").onchange = e=>{ senha.type = e.target.checked ? "text" : "password"; };
+  document.getElementById("fLogin").onsubmit = async ev=>{
+    ev.preventDefault();
     if(criando){
       const { data, error } = await sb.auth.signUp({ email: email.value, password: senha.value,
         options: { emailRedirectTo: "https://smartplaceai.app/app/" } });
@@ -455,9 +659,11 @@ function shell(){
   }
   const aa = document.getElementById("autosAtivas");
   if(aa){ const n = (d.automacoes||[]).filter(a=>a.ligada).length; aa.textContent = n ? `${n} automaç${n>1?"ões":"ão"} ativa${n>1?"s":""}` : "nenhuma automação ligada"; }
-  document.getElementById("nav").innerHTML = MENU.map(([v,n])=>`<button data-v="${v}" class="${v===VIEW?"atv":""}">${n}${v==="ia"?`<span class="qtd" id="qtdAvisos" style="display:none"></span>`:""}</button>`).join("");
-  document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{ VIEW=b.dataset.v; location.hash=VIEW; shell(); });
-  document.getElementById("sair").onclick = async()=>{ await sb.auth.signOut(); HIST=[]; CACHE={painel:null,dados:null,ads:null,regras:null}; render(); };
+  document.getElementById("nav").innerHTML = MENU.map(([v,n,conf],i)=>`${conf&&!MENU[i-1][2]?'<span class="sep"></span>':""}<button data-v="${v}" ${v===VIEW?'aria-current="page"':""} class="${v===VIEW?"atv":""} ${conf?"conf":""}">${n}${v==="ia"?`<span class="qtd" id="qtdAvisos" style="display:none"></span>`:""}</button>`).join("");
+  document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>irPara(b.dataset.v));
+  document.title = (MENU.find(m=>m[0]===VIEW)?.[1]||"Dashboard")+" · SmartPlace AI";
+  menuCelular(d);
+  document.getElementById("sair").onclick = async()=>{ await sb.auth.signOut(); HIST=[]; CACHE={painel:null,dados:null,ads:null,regras:null}; document.getElementById("barraCel")?.remove(); render(); };
   marcaAvisos();
   const av = avisosAbertos(d), urg = av.filter(avisoUrgente).length;
   const views = { dashboard:viewDashboard, pedidos:viewPedidos, etiquetas:viewEtiquetas, precos:viewPrecos, ia:viewIA, ads:viewAds, canais:viewCanais, carteira:viewCarteira, produtos:viewProdutos, pesquisa:viewPesquisa, fiscal:viewFiscal, ajuda:viewAjuda };
@@ -494,13 +700,13 @@ async function dados(force){
 
 // ── Dashboard ──
 function grafBarras(dias){
-  const max = Math.max(...dias.map(d=>d.total), 1);
-  const W=940,H=170,bw=W/dias.length;
-  return `<svg viewBox="0 0 ${W} ${H+26}" style="width:100%;display:block">
-    ${dias.map((d,i)=>{ const h=Math.max(Math.round(d.total/max*H), d.total?4:2);
-      return `<rect x="${(i*bw+2).toFixed(1)}" y="${H-h}" width="${(bw-4).toFixed(1)}" height="${h}" rx="3" fill="${d.total?"#1F6B4A":"#DCD7CC"}"><title>${d.dia.slice(8,10)}/${d.dia.slice(5,7)} — ${brl(d.total)}</title></rect>`;}).join("")}
-    ${dias.map((d,i)=> i%5===0?`<text x="${(i*bw+2).toFixed(1)}" y="${H+18}" fill="#6A87A3" font-size="11" font-family="JetBrains Mono,monospace">${d.dia.slice(8,10)}/${d.dia.slice(5,7)}</text>`:"").join("")}
-  </svg>`;
+  const max = Math.max(...dias.map(d=>d.total), 1), W=560, H=170, bw=W/dias.length, cada = Math.ceil(dias.length/8), curto = v => v>=1000 ? (v/1000).toFixed(1).replace(".",",")+" mil" : Math.round(v);
+  return `<svg viewBox="0 0 ${W} ${H+40}" style="width:100%;display:block" role="img" aria-label="Vendas por dia">
+    <line x1="0" y1="${H+16}" x2="${W}" y2="${H+16}" stroke="#C9C3B6"/>
+    ${dias.map((d,i)=>{ const h=Math.max(Math.round(d.total/max*H), d.total?4:0), x=i*bw+bw/2, dia=d.dia.slice(8,10)+"/"+d.dia.slice(5,7);
+      return `<rect x="${(i*bw+bw*.14).toFixed(1)}" y="${H+16-h}" width="${(bw*.72).toFixed(1)}" height="${h}" fill="#1F6B4A"><title>${dia}: ${brl(d.total)}</title></rect>
+      ${dias.length<=12&&d.total?`<text x="${x}" y="${H+10-h}" fill="#1A1815" font-size="11.5" font-weight="600" text-anchor="middle">${curto(d.total)}</text>`:""}
+      ${i%cada===0?`<text x="${x}" y="${H+34}" fill="#5C574E" font-size="12" text-anchor="middle">${dia}</text>`:""}`; }).join("")}</svg>`;
 }
 // Dia no fuso que o servidor usa para fechar o período (UTC-4). Em UTC puro, a
 // partir das 20h a tela já abria no dia (e no mês) seguinte.
@@ -538,61 +744,63 @@ function grafCanais(porCanal){
       return `<rect x="${x-LARG/2}" y="${H-h}" width="${LARG}" height="${h}" fill="${v?"#1F6B4A":"#DCD7CC"}"><title>${nome}: ${brl(v)}</title></rect>
       ${v?`<text x="${x}" y="${H-h-6}" fill="#1A1815" font-size="11" font-weight="600" text-anchor="middle">${Math.round(v/soma*100)}%</text>`:""}
       <text x="${x}" y="${H+16}" fill="#5C574E" font-size="11" text-anchor="middle">${nome}</text>
-      <text x="${x}" y="${H+29}" fill="#8A8378" font-size="10" text-anchor="middle">${v?brl(v):"não conectada"}</text>`;}).join("")}
+      <text x="${x}" y="${H+29}" fill="#5C574E" font-size="11" text-anchor="middle">${v?brl(v):"sem vendas"}</text>`;}).join("")}
   </svg>`;
 }
-// Primeiro acesso: loja nova entra no Dashboard zerado e não sabe por onde
-// começar — é onde o teste grátis se perde. Três passos, cada um com o botão
-// que resolve; some quando tudo está feito ou quando o dono oculta.
-let IA_AUTO = null; // ação que a Gestão IA dispara ao abrir (vinda dos primeiros passos)
+// Primeiro acesso: é onde o teste grátis se perde. Os passos são os que fazem o
+// resultado aparecer (canal → produtos → custo e imposto → IA), conferidos no
+// banco e não em clique; somem quando tudo está feito ou quando o dono oculta.
+let IA_AUTO = null; // ação que a Gestão IA dispara ao abrir
+let ABRE_IMPORTAR = false, ABRE_FILTRO = null; // como abrir Produtos, vindo dos primeiros passos
 const lsLe = k => { try { return localStorage.getItem(k); } catch(e) { return null; } };
 const lsGrava = (k, v) => { try { localStorage.setItem(k, v); } catch(e) {} };
-function primeirosPassos(d){
+async function primeirosPassos(d){
   const id = d.loja?.id || "";
-  if(lsLe("sp_onb_ocultar_"+id)) return "";
-  const conectou = (d.conexoes||[]).some(x=>x.status==="conectada");
-  const checou = !!lsLe("sp_onb_saude_"+id) || (d.acoes||[]).some(a=>/checagem de saúde/i.test(a.descricao||""));
-  const ligou = (d.automacoes||[]).some(a=>a.ligada);
-  if(conectou && checou && ligou) return "";
-  const passo = (n, feito, tit, sub, botao, alvo) => `
-    <div style="display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--fina)">
-      <span style="flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;${feito?"background:var(--n);color:#FFF":"border:1.5px solid var(--l2);color:var(--t2)"}">${feito?"✓":n}</span>
-      <div style="flex:1;min-width:0"><b style="font-size:.88rem;${feito?"color:var(--t3);text-decoration:line-through":""}">${tit}</b><div style="font-size:.76rem;color:var(--t3)">${sub}</div></div>
-      ${feito?"":(n>1 && !conectou)?`<span style="flex:none;font-size:.74rem;color:var(--t3)">depois do passo 1</span>`
-        :`<button class="mini onb" data-alvo="${alvo}" style="flex:none;background:var(--acc);border-color:var(--acc);color:#FBFAF7">${botao}</button>`}
-    </div>`;
-  return `<div class="card" id="onbCard" style="margin:20px 0 4px;padding:16px 20px">
-    <div style="display:flex;align-items:baseline;gap:10px">
-      <b class="tit" style="font-size:1rem">Primeiros passos</b>
-      <span style="font-size:.78rem;color:var(--t3)">${[conectou,checou,ligou].filter(Boolean).length} de 3</span>
-      <button class="link" id="onbOcultar" style="margin-left:auto;font-size:.76rem">Ocultar</button>
-    </div>
-    ${passo(1, conectou, "Conecte seu primeiro canal", "Mercado Livre, Shopee ou TikTok Shop — leva 1 minuto e não muda nada na sua loja", "Conectar", "canais")}
-    ${passo(2, checou, "Veja como está sua loja", "a IA confere promoção, frete grátis, avaliações e estoque em cada canal", "Checar agora", "saude")}
-    ${passo(3, ligou, "Ligue o que a IA faz sozinha", "promoção que nunca vence, avisos de devolução e de estoque — você escolhe", "Escolher", "ia")}
-  </div>`;
+  if(!id || lsLe("sp_onb2_ocultar_"+id)) return;
+  const banco = sb.schema("smartplace"), conta = f => { const q = banco.from("produtos").select("id",{ count:"exact", head:true }).eq("loja_id",id); return f ? f(q) : q; };
+  const [todos, semCusto, loja] = await Promise.all([conta(), conta(q=>q.is("custo",null)), banco.from("lojas").select("config").eq("id",id).maybeSingle()]);
+  const el = document.getElementById("onb");
+  if(!el || todos.error || semCusto.error || loja.error) return;
+  const cfg = loja.data?.config||{}, total = todos.count||0, faltam = semCusto.count||0;
+  const conectou = (d.conexoes||[]).some(x=>x.status==="conectada"), temCusto = total>0 && (faltam===0 || cfg.custo_pct!=null), temImposto = cfg.imposto_pct!=null;
+  const passos = [
+    [conectou,"Conecte seu canal de venda","Leva 1 minuto e não muda nada na sua loja.","Conectar",()=>irPara("canais")],
+    [total>0,"Traga seus produtos","O sistema puxa os anúncios que você já tem.","Importar",()=>{ PROD_ABA="cadastro"; ABRE_IMPORTAR=true; irPara("produtos"); }],
+    [temCusto,"Diga quanto custa cada produto",total?`Faltam ${faltam} de ${total}. É o que mostra se você está ganhando ou perdendo.`:"É o que mostra se você está ganhando ou perdendo.","Preencher",()=>{ PROD_ABA="cadastro"; ABRE_FILTRO="semcusto"; irPara("produtos"); }],
+    [temImposto,"Informe seu imposto","O percentual que você paga sobre cada venda.","Informar",()=>configuraCustos(cfg)],
+    [(d.automacoes||[]).some(a=>a.ligada),"Escolha o que a IA faz sozinha","Avisos de estoque, devolução e promoção vencendo.","Escolher",()=>irPara("ia")],
+  ];
+  const feitos = passos.filter(x=>x[0]).length, atual = passos.findIndex(x=>!x[0]);
+  if(atual<0) return;
+  el.innerHTML = `<section class="card" style="margin:20px 0 4px;padding:16px 20px 6px" aria-label="Primeiros passos">
+    <div style="display:flex;align-items:baseline;gap:10px;padding-bottom:10px"><b class="tit" style="font-size:1rem">Primeiros passos</b><span style="font-size:.82rem;color:var(--t3)">${feitos} de ${passos.length} prontos</span><button class="link" id="onbOcultar" style="margin-left:auto">Ocultar</button></div>
+    ${passos.map(([ok,tit,sub,bt],i)=>`<div class="passoOnb ${ok?"feito":""}"><i aria-hidden="true">${ok?"✓":i+1}</i><div><b>${tit}</b>${ok?"":`<small>${sub}</small>`}</div>${ok?`<small>feito</small>`:i>0&&!conectou?"":`<button class="mini ${i===atual?"prim":""}" data-i="${i}">${bt}</button>`}</div>`).join("")}</section>`;
+  el.querySelectorAll("[data-i]").forEach(b=>b.onclick=passos[+b.dataset.i][4]);
+  document.getElementById("onbOcultar").onclick = ()=>{ lsGrava("sp_onb2_ocultar_"+id,"1"); el.innerHTML = ""; };
 }
-function ligarPrimeirosPassos(c, d){
-  const id = d.loja?.id || "";
-  const oc = c.querySelector("#onbOcultar");
-  if(oc) oc.onclick = ()=>{ lsGrava("sp_onb_ocultar_"+id, "1"); c.querySelector("#onbCard")?.remove(); };
-  c.querySelectorAll(".onb").forEach(b=>b.onclick = ()=>{
-    const alvo = b.dataset.alvo;
-    if(alvo==="saude"){ lsGrava("sp_onb_saude_"+id, "1"); IA_AUTO = "saude_loja"; VIEW = "ia"; }
-    else VIEW = alvo;
-    location.hash = VIEW; shell();
+// Custo e imposto num formulário só. Campo vazio = não informado (não é zero).
+function configuraCustos(cfg){
+  formulario("Custo e imposto da loja",[
+    { id:"imposto", rot:"Imposto sobre a venda (%)", exemplo:"6", largo:true, dica:"Simples Nacional: a alíquota do seu último DAS. MEI: 0" },
+    { id:"custo", rot:"Custo médio dos produtos (%)", exemplo:"45", largo:true, dica:"Opcional. Só vale para produto sem custo próprio: é melhor preencher o custo de cada um em Produtos" },
+  ],{ imposto:paraCampo(cfg.imposto_pct), custo:paraCampo(cfg.custo_pct) }, async dados=>{
+    const imposto_pct = numeroBR(dados.imposto), custo_pct = numeroBR(dados.custo);
+    if([imposto_pct,custo_pct].some(v=>Number.isNaN(v)||v<0||v>=100)) return { erro:"Use só números de 0 a 99, por exemplo 6,5." };
+    const r = await acaoApi("config_loja",{ set:{ imposto_pct, custo_pct } });
+    if(!r.success) return { erro:humano(r.error) };
+    toast("Custo e imposto salvos.","ok"); if(VIEW==="dashboard"){ carregarDash(); primeirosPassos(CACHE.painel); }
   });
 }
 
 function viewDashboard(c){
   const d = CACHE.painel;
-  c.innerHTML = `${primeirosPassos(d)}
+  c.innerHTML = `<div id="onb"></div>
     <div class="cabRel">
       <div style="flex:1 1 260px">
         <h1 style="margin:0">Resultado do período</h1>
         <div class="sub-h1" style="margin:2px 0 0" id="periodoTxt"></div>
       </div>
-      <button class="mini" id="csv">Exportar CSV</button>
+      <button class="mini" id="csv">Baixar planilha</button>
     </div>
     <div class="filtrosDash">
       <div role="group" aria-label="Período"><span class="lbl">Período</span><span class="chips" id="fPeriodos"></span>
@@ -600,16 +808,15 @@ function viewDashboard(c){
       <div role="group" aria-label="Canal"><span class="lbl">Canal</span><span class="chips" id="fCanais"></span></div>
       <p id="fAviso" role="status" hidden></p>
     </div>
-    <div class="numeros" id="kpis" style="margin-top:16px"><div><div class="vazio">carregando…</div></div></div>
-    <div id="metaLinha"></div>
     <div class="conta" id="finstrip"></div>
+    <div class="numeros" id="kpis" style="margin-top:14px"><div><div class="vazio carregando">Somando suas vendas…</div></div></div>
+    <div class="grid" style="margin-top:12px">
+      <div class="card"><b class="tit">Vendas por dia</b><div id="grafico" style="margin-top:8px"><p class="vazio">carregando…</p></div><div id="situacao" style="margin-top:12px"></div></div>
+      <div class="card"><b class="tit">Quanto cada canal vendeu</b><div id="grafcanal" style="margin-top:8px"><p class="vazio">carregando…</p></div></div>
+    </div>
     <h2 style="display:flex;align-items:baseline;gap:10px">Lucro venda a venda
       <span style="font-family:var(--sans);font-size:.76rem;letter-spacing:0;text-transform:none;color:var(--t2);font-weight:400">o que sobrou de cada pedido</span></h2>
     <div class="card" id="lucroVendas" style="padding:14px 18px;overflow-x:auto"><p class="vazio">carregando…</p></div>
-    <div class="grid" style="margin-top:12px">
-      <div class="card"><b class="tit">Valor total de pedidos por dia</b><div id="grafico" style="margin-top:8px"><p class="vazio">carregando…</p></div><div id="situacao" style="margin-top:12px"></div></div>
-      <div class="card"><b class="tit">Valor total por canal no período</b><div id="grafcanal" style="margin-top:8px"><p class="vazio">carregando…</p></div></div>
-    </div>
     <h2>Vendas por canal</h2>
     <div class="card" style="padding:6px 14px;overflow-x:auto" id="porcanal"><p class="vazio">carregando…</p></div>
     <h2 style="display:flex;align-items:center;gap:12px">Top 10 mais vendidos
@@ -618,7 +825,7 @@ function viewDashboard(c){
         <button class="chip" data-m="prod">Por produto</button>
       </span></h2>
     <div class="card" id="topskus"><p class="vazio">carregando…</p></div>`;
-  ligarPrimeirosPassos(c, d);
+  primeirosPassos(d);
   const chipsCanal = ()=>{
     document.getElementById("fCanais").innerHTML = [["todos","Todos"],...Object.keys(NOMES).map(k=>[k,NOMES[k][0]])]
       .map(([v,n])=>`<button class="chip ${FDASH.canal===v?"atv":""}" data-c="${v}">${n}</button>`).join("");
@@ -655,7 +862,7 @@ let LUCRO_LINHAS = 10;
 async function carregarLucroVendas(){
   const el = document.getElementById("lucroVendas"); if(!el) return;
   LUCRO_LINHAS = 10;
-  el.innerHTML = `<p class="vazio">conferindo os valores com os marketplaces…</p>`;
+  el.innerHTML = `<p class="vazio">Conferindo cada venda com o marketplace…</p>`;
   const vez = DASH_VEZ;
   const res = await acaoApi("lucro_por_venda", {...FDASH});
   if(vez !== DASH_VEZ || !document.getElementById("lucroVendas")) return;
@@ -714,7 +921,7 @@ function desenhaConta(R){
   </div>`;
   const t = R.totais, cfg = R.config||{};
   const bruto = Number(t.receita)||0;
-  const doBruto = v => bruto ? String((v/bruto*100).toFixed(1)).replace(".",",")+"% do bruto" : "";
+  const doBruto = v => bruto ? String((v/bruto*100).toFixed(1)).replace(".",",")+"% do faturamento" : "";
   const temCusto = t.pedidos ? t.sem_custo===0 : cfg.custo_pct!=null;
   const temImposto = cfg.imposto_pct!=null;
   const completo = temCusto && temImposto;
@@ -727,34 +934,25 @@ function desenhaConta(R){
   fs.innerHTML =
     passo("Faturamento", brl(bruto), "tudo que entrou no período")
   + passo("Comissão do canal", "&minus; "+brl(t.taxa), doBruto(t.taxa))
-  + passo("Frete que você bancou", "&minus; "+brl(t.frete), "")
+  + passo("Frete que você pagou", "&minus; "+brl(t.frete), "")
   + passo("Custo dos produtos",
           temCusto ? "&minus; "+brl(t.custo) : null,
-          temCusto ? doBruto(t.custo) : "falta cadastrar")
+          temCusto ? doBruto(t.custo) : "não informado")
   + passo("Imposto",
           temImposto ? "&minus; "+brl(t.imposto) : null,
-          temImposto ? doBruto(t.imposto) : "falta configurar")
-  + passo("Anúncios (Ads)",
+          temImposto ? doBruto(t.imposto) : "não informado")
+  + passo("Ads",
           ads!=null ? "&minus; "+brl(ads) : null,
-          ads!=null ? "Mercado Livre · "+doBruto(ads) : "sem gasto no ML no período")
+          ads!=null ? "Mercado Livre · "+doBruto(ads) : "sem gasto no período")
   + passo(completo ? "Sobra" : "Sobra parcial", brl(sobra),
           completo ? pctSobra+"% do faturamento"
-                   : "antes do custo e do imposto &mdash; "+pctSobra+"% do bruto",
+                   : "antes do custo e do imposto &mdash; "+pctSobra+"% do faturamento",
           "fim")
-  + `<div style="grid-column:1/-1;border-left:0;border-top:1px solid var(--l);padding:10px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-      <span style="font-size:.78rem;color:var(--t2)">${completo
-        ? "A conta está fechada: custo e imposto configurados."
-        : "Enquanto faltar custo ou imposto, este resultado é parcial &mdash; ele ainda vai diminuir."}</span>
-      <button class="mini" id="cfgFin" style="margin-left:auto">${completo?"Alterar custo e imposto":"Configurar custo e imposto"}</button>
-    </div>`;
-  document.getElementById("cfgFin").onclick = async()=>{
-    const c = prompt("% de CUSTO sobre o faturamento (ex.: 27.2):", cfg.custo_pct??"");
-    if(c===null) return;
-    const i = prompt("% de IMPOSTO (ex.: 8.63):", cfg.imposto_pct??"");
-    if(i===null) return;
-    await acaoApi("config_loja",{ set:{ custo_pct:+String(c).replace(",","."), imposto_pct:+String(i).replace(",",".") } });
-    carregarDash();
-  };
+  + (completo ? `<div class="acoes"><span>Custo e imposto informados: a conta está completa.</span><button class="mini" id="cfgFin">Mudar imposto</button></div>`
+    : `<div class="acoes"><span><b>Este resultado ainda vai diminuir.</b> ${!temCusto&&!temImposto?"Falta informar o custo dos produtos e o imposto.":!temCusto?`Falta o custo do produto em ${t.sem_custo} venda${t.sem_custo>1?"s":""}.`:"Falta informar o imposto."}</span>
+      ${temCusto?"":`<button class="mini prim" id="irCusto">Preencher custos</button>`}<button class="mini ${temCusto?"prim":""}" id="cfgFin">${temImposto?"Mudar imposto":"Informar imposto"}</button></div>`);
+  document.getElementById("cfgFin").onclick = ()=>configuraCustos(cfg);
+  const ic = document.getElementById("irCusto"); if(ic) ic.onclick = ()=>{ PROD_ABA="cadastro"; ABRE_FILTRO="semcusto"; irPara("produtos"); };
 }
 
 // Trocou o filtro antes de a resposta chegar: a atrasada é descartada, senão o
@@ -774,39 +972,40 @@ async function carregarDash(){
     if(r.erro){ k.innerHTML = `<p class='vazio'>${esc(humano(r.erro))}</p>`; return; }
     const pecaPorPed = r.dias30.pedidos ? (r.produtos_vendidos/r.dias30.pedidos) : 0;
     k.innerHTML = `
-      <div><div class="lbl">Faturamento</div><div class="val">${brl(r.dias30.total)}</div><div class="sub">no período filtrado</div></div>
       <div><div class="lbl">Pedidos</div><div class="val">${r.dias30.pedidos}</div><div class="sub">pagos no período</div></div>
-      <div><div class="lbl">Peças</div><div class="val">${r.produtos_vendidos??"—"}</div><div class="sub">${pecaPorPed?pecaPorPed.toFixed(2).replace(".",",")+" peça por pedido":"peças no período"}</div></div>
-      <div><div class="lbl">Ticket médio</div><div class="val">${brl(r.dias30.ticket)}</div><div class="sub">por pedido pago</div></div>`;
+      <div><div class="lbl">Peças</div><div class="val">${r.produtos_vendidos??"—"}</div><div class="sub">${pecaPorPed?pecaPorPed.toFixed(2).replace(".",",")+" por pedido":"no período"}</div></div>
+      <div><div class="lbl">Ticket médio</div><div class="val">${brl(r.dias30.ticket)}</div><div class="sub">por pedido pago</div></div>
+      <div id="metacard"></div>`;
+    // a conta completa confere cada venda no marketplace e demora mais: o
+    // faturamento já aparece enquanto isso
+    const fsE = document.getElementById("finstrip");
+    if(fsE && !fsE.children.length) fsE.innerHTML = `<div><div class="r">Faturamento</div><div class="v">${brl(r.dias30.total)}</div></div><div style="grid-column:2/-1"><p class="vazio carregando" style="padding:12px 0">Calculando quanto sobrou…</p></div>`;
     const pt = document.getElementById("periodoTxt");
     if(pt){
       const dt = x=>{ const [a,m,dd]=String(x).split("-"); return dd&&m&&a?`${dd}/${m}/${a}`:x; };
       const canalTxt = FDASH.canal&&FDASH.canal!=="todos" ? (NOMES[FDASH.canal]||[FDASH.canal])[0] : "todos os canais";
       pt.textContent = `${dt(FDASH.de)} a ${dt(FDASH.ate)} · ${canalTxt}`;
     }
-    const metaLinha = document.getElementById("metaLinha");
-    if(metaLinha) metaLinha.innerHTML = `<div class="card kpi" id="metacard" style="margin-top:14px;max-width:420px"></div>`;
     const f = r.financeiro||{};
     const meta = f.meta_mes ? Number(f.meta_mes) : null;
     const mc = document.getElementById("metacard");
     if(mc){
-      // a meta é do mês atual com todos os canais: em outro recorte a conta não vale
-      mc.hidden = !!meta && !(PERIODO==="mes" && FDASH.canal==="todos");
       const agora = new Date(), diaMes = agora.getDate(), diasMes = new Date(agora.getFullYear(),agora.getMonth()+1,0).getDate();
-      if(meta){
-        const pctV = Math.min(100, Math.round(r.dias30.total/meta*100));
-        const pctP = Math.round(diaMes/diasMes*100);
-        const esperado = meta*diaMes/diasMes, delta = r.dias30.total-esperado;
-        mc.innerHTML = `<div class="lbl">Meta do mês (dia ${diaMes}/${diasMes})</div>
-          <div style="display:flex;align-items:center;gap:8px;margin-top:8px"><small style="color:var(--t2);width:38px">Valor</small><div class="barra" style="flex:1;margin:0"><i style="width:${pctV}%;background:var(--n)"></i></div><small style="font-family:var(--mono);color:var(--n)">${pctV}%</small></div>
-          <div style="display:flex;align-items:center;gap:8px;margin-top:6px"><small style="color:var(--t2);width:38px">Prazo</small><div class="barra" style="flex:1;margin:0"><i style="width:${pctP}%;background:var(--acc)"></i></div><small style="font-family:var(--mono);color:var(--acc)">${pctP}%</small></div>
-          <div class="sub" style="margin-top:7px">${brl(r.dias30.total)} de ${brl(meta)} · esperado ${brl(esperado)}<br><b style="color:${delta>=0?"var(--n)":"#A33A2A"}">${delta>=0?"✓ adiantado ":"⚠ atrasado "}${brl(Math.abs(delta))}</b></div>`;
-      } else {
-        mc.innerHTML = `<div class="lbl">Meta do mês</div><div class="sub" style="margin:8px 0">Defina uma meta de faturamento pro mês e acompanhe aqui.</div><button class="mini" id="defMeta">definir meta</button>`;
-        const bm = document.getElementById("defMeta");
-        if(bm) bm.onclick = async()=>{ const v = prompt("Meta de faturamento do mês (R$):","30000"); if(!v) return;
-          await acaoApi("config_loja",{ set:{ meta_mes:+String(v).replace(/[^\d.,]/g,"").replace(",",".") } }); carregarDash(); };
+      const defineMeta = ()=>formulario("Meta de faturamento do mês",[{ id:"meta", rot:"Quanto você quer vender (R$)", exemplo:"30.000", req:true, largo:true }],{ meta:meta?paraCampo(meta):"" },async dados=>{
+        const v = numeroBR(dados.meta); if(!(v>0)) return { erro:"Digite um valor, por exemplo 30.000." };
+        const x = await acaoApi("config_loja",{ set:{ meta_mes:v } }); if(!x.success) return { erro:humano(x.error) };
+        carregarDash();
+      });
+      // a meta é do mês atual com todos os canais: em outro recorte a conta não vale
+      const vale = PERIODO==="mes" && FDASH.canal==="todos";
+      if(!meta) mc.innerHTML = `<div class="lbl">Meta do mês</div><button class="mini" id="defMeta" style="margin-top:12px">Definir meta</button>`;
+      else if(!vale) mc.innerHTML = `<div class="lbl">Meta do mês</div><div class="val">${brl(meta)}</div><div class="sub">acompanhe no Mês atual, com todos os canais</div>`;
+      else {
+        const pctV = Math.round(r.dias30.total/meta*100), delta = r.dias30.total-meta*diaMes/diasMes;
+        mc.innerHTML = `<div class="lbl">Meta do mês</div><div class="val">${pctV}%</div><div class="barra"><i style="width:${Math.min(100,pctV)}%;background:var(--n)"></i></div>
+          <div class="sub">de ${brl(meta)} · <b style="color:${delta>=0?"var(--n)":"var(--no)"}">${brl(Math.abs(delta))} ${delta>=0?"à frente":"atrás"}</b> do ritmo <button class="link" id="defMeta" style="text-decoration:underline;padding:0">mudar</button></div>`;
       }
+      const bm = document.getElementById("defMeta"); if(bm) bm.onclick = defineMeta;
     }
     const gc = document.getElementById("grafcanal");
     if(gc) gc.innerHTML = grafCanais(r.por_canal||{});
@@ -832,22 +1031,17 @@ async function carregarDash(){
     const din = v => v!=null ? brl(v) : "—";
     if(pcEl){
       const linhas = Object.entries(r.por_canal||{});
+      const tem = campo => linhas.some(([,v])=>v[campo]!=null);
       const th = t=>`<th style="text-align:right">${t}</th>`;
       const td = (x,extra)=>`<td style="text-align:right;font-family:var(--mono);white-space:nowrap;${extra||""}">${x}</td>`;
-      pcEl.innerHTML = linhas.length ? `<table class="tabela">
-        <tr><th>Loja</th>${["Pedidos","Ticket Médio","Quantidade","Custo","Valor","Frete","Valor Peça","Margem Bruta %","Impostos","Taxas","Margem Contrib. %","Contribuição R$"].map(th).join("")}</tr>
-        ${linhas.map(([cn,v])=>{ const [nome,cor,sigla]=NOMES[cn]||[cn,"#888",cn];
-          return `<tr><td style="white-space:nowrap">${ico(cn,17)} ${nome}</td>
-          ${td(v.pedidos)}${td(brl(v.pedidos?v.total/v.pedidos:0))}${td(v.quantidade??"—")}
-          ${td(din(v.custo),"color:var(--t3)")}${td("<b>"+brl(v.total)+"</b>")}${td(din(v.frete),"color:var(--t3)")}
-          ${td(din(v.valor_peca))}${td(pct(v.margem_bruta_pct))}${td(din(v.impostos),"color:var(--t3)")}
-          ${td(brl(v.taxa),"color:var(--t3)")}${td(pct(v.margem_contrib_pct))}${td("<b style='color:#1F6B4A'>"+din(v.contribuicao)+"</b>")}</tr>`;}).join("")}
-        <tr><td><b>TOTAL</b></td>
-          ${td("<b>"+r.dias30.pedidos+"</b>")}${td(brl(r.dias30.ticket))}${td(r.produtos_vendidos??"—")}
-          ${td(din(f.custo),"color:var(--t3)")}${td("<b>"+brl(r.dias30.total)+"</b>")}${td(din(f.frete),"color:var(--t3)")}
-          ${td("—")}${td(pct(f.margem_bruta_pct))}${td(din(f.impostos),"color:var(--t3)")}
-          ${td(brl(f.taxa),"color:var(--t3)")}${td(pct(f.margem_contrib_pct))}${td("<b style='color:#1F6B4A'>"+din(f.contribuicao)+"</b>")}</tr>
-      </table>` : "<p class='vazio'>Sem vendas — sincronize na aba Pedidos.</p>";
+      const leve = "color:var(--t2)";
+      const COL = [["Pedidos",v=>v.pedidos],["Ticket médio",v=>brl(v.pedidos?v.total/v.pedidos:0)],["Vendido",v=>"<b>"+brl(v.total)+"</b>"],["Comissão",v=>brl(v.taxa),leve],["Frete",v=>din(v.frete),leve],
+        ...(tem("impostos")?[["Imposto",v=>din(v.impostos),leve]]:[]), ...(tem("custo")?[["Custo",v=>din(v.custo),leve]]:[]),
+        ...(tem("contribuicao")?[["Sobra",v=>"<b style='color:var(--n)'>"+din(v.contribuicao)+"</b>"],["Margem",v=>pct(v.margem_contrib_pct)]]:[])];
+      const soma = { pedidos:r.dias30.pedidos, total:r.dias30.total, taxa:f.taxa, frete:f.frete, impostos:f.impostos, custo:f.custo, contribuicao:f.contribuicao, margem_contrib_pct:f.margem_contrib_pct };
+      pcEl.innerHTML = linhas.length ? `<table class="tabela"><tr><th>Loja</th>${COL.map(x=>th(x[0])).join("")}</tr>
+        ${linhas.map(([cn,v])=>`<tr><td style="white-space:nowrap">${ico(cn,17)} ${(NOMES[cn]||[cn])[0]}</td>${COL.map(x=>td(x[1](v),x[2])).join("")}</tr>`).join("")}
+        ${linhas.length>1?`<tr><td><b>Total</b></td>${COL.map(x=>td(x[1](soma),x[2])).join("")}</tr>`:""}</table>` : "<p class='vazio'>Sem vendas no período.</p>";
     }
     const desenhaTop = modo=>{
       const ts = document.getElementById("topskus"); if(!ts) return;
@@ -1040,13 +1234,13 @@ function viewPedidos(c){
   const marcaConcluido = async concluir=>{
     const alvos = marcados(), n = alvos.length, LOTE = 500;
     if(!n) return;
-    if(!confirm(concluir
+    if(!await pedeConfirmacao(concluir
       ? `Concluir ${n} pedido${n>1?"s":""} sem emitir nota por aqui?\n\nEles saem de Pendentes e vão para Concluídos.`
       : `Voltar ${n} pedido${n>1?"s":""} para Pendentes?\n\nO que o marketplace já enviou continua em Concluídos.`)) return;
     document.querySelectorAll("#selBar button").forEach(b=>b.disabled=true);
     for(let i=0;i<n;i+=LOTE){
       const { error } = await sb.schema("smartplace").rpc("pedidos_concluir",{ p_loja:lojaAberta(), p_ids:alvos.slice(i,i+LOTE).map(p=>p.id), p_concluir:concluir });
-      if(error){ alert("Não consegui salvar: "+error.message); break; }
+      if(error){ toast("Não consegui salvar: "+error.message); break; }
     }
     SEL.clear(); CACHE.dados=null; await recarrega();
   };
@@ -1058,14 +1252,14 @@ function viewPedidos(c){
     if(!achados.length) return { erro:"Não achei nenhum desses pedidos. Confira o mês escolhido." };
     achados.forEach(p=>SEL.add(p.pedido_id));
     FILTRO.etapa="todas"; FILTRO.canal="todos"; FILTRO.busca=""; document.getElementById("buscaPed").value=""; fill(R);
-    if(achados.length<codigos.length) alert(`${achados.length} marcados. ${codigos.length-achados.length} não encontrados neste mês.`);
+    if(achados.length<codigos.length) toast(`${achados.length} marcados. ${codigos.length-achados.length} não encontrados neste mês.`);
   });
   document.getElementById("buscaPed").oninput = e=>{ FILTRO.busca=e.target.value; if(R) fill(R); };
   document.getElementById("syncPed").onclick = async()=>{
     const b=document.getElementById("syncPed"); b.disabled=true; b.textContent="sincronizando…";
     const r=await acaoApi("sincronizar_pedidos");
     b.disabled=false; b.textContent="Sincronizar";
-    if(!r.success) return alert("Ops: "+r.error);
+    if(!r.success) return toast(r.error);
     CACHE.dados=null; recarrega();
   };
   // Os botões do lote vivem na barra de seleção e são recriados a cada marcação.
@@ -1073,22 +1267,22 @@ function viewPedidos(c){
     const be=document.getElementById("btnEtq"); if(be) be.onclick = gerarEtiquetas;
     const bc=document.getElementById("btnConc"); if(bc) bc.onclick = ()=>marcaConcluido(true);
     const br=document.getElementById("btnReabrir"); if(br) br.onclick = ()=>marcaConcluido(false);
-    const bn=document.getElementById("btnNfe"); if(bn) bn.onclick = ()=>alert("O faturamento automático de NF-e direto da fila está em integração — é a próxima entrega. Por enquanto, a nota sai pelo seu emissor de sempre.");
+    const bn=document.getElementById("btnNfe"); if(bn) bn.onclick = ()=>toast("O faturamento automático de NF-e direto da fila está em integração — é a próxima entrega. Por enquanto, a nota sai pelo seu emissor de sempre.");
   }
   const menu=document.getElementById("impMenu");
   document.getElementById("btnImp").onclick = ()=>{ menu.style.display = menu.style.display==="none"?"block":"none"; };
   document.querySelectorAll(".impop").forEach(b=>b.onclick=()=>{
     menu.style.display="none";
     if(b.dataset.imp==="etq") return gerarEtiquetas();
-    alert("As DANFEs chegam junto com o faturamento automático (em integração) — a nota fiscal vai nascer aqui e a impressão sai em lote.");
+    toast("As DANFEs chegam junto com o faturamento automático (em integração) — a nota fiscal vai nascer aqui e a impressão sai em lote.");
   });
 }
 async function gerarEtiquetas(){
-  if(!SEL.size) return alert("Marca os pedidos que você quer imprimir (caixinha da primeira coluna).");
+  if(!SEL.size) return toast("Marque primeiro os pedidos que você quer imprimir.");
   const area = document.getElementById("etqArea");
   if(area) area.innerHTML = `<div class="card" style="margin-top:14px"><p class="vazio">⚙ Buscando etiquetas oficiais no Mercado Livre…</p></div>`;
   const r = await acaoApi("gerar_etiquetas", { pedido_ids:[...SEL] });
-  if(!r.success){ if(area) area.innerHTML = `<div class="card" style="margin-top:14px"><p class="vazio">Ops: ${esc(r.error)}</p></div>`; else alert("Ops: "+r.error); return; }
+  if(!r.success){ if(area) area.innerHTML = `<div class="card" style="margin-top:14px"><p class="vazio">Não deu certo: ${esc(r.error)}</p></div>`; else toast(r.error); return; }
   ZPL_ATUAL = r.resultado.zpl;
   VIEW="etiquetas"; location.hash="etiquetas"; shell();
 }
@@ -1183,8 +1377,8 @@ async function viewCarteira(c){
 
   c.innerHTML = `
     <div class="cabRel"><div>
-      <h1 style="margin:0">Lojas que você atende</h1>
-      <div class="sub-h1">Você entra na operação de cada cliente sem pedir a senha dele. Trocar de loja troca todas as telas.</div>
+      <h1 style="margin:0">Carteira</h1>
+      <div class="sub-h1">As lojas que você atende. Entrar em uma troca todas as telas para ela.</div>
     </div></div>
     <div class="numeros" style="margin-top:16px">
       <div><div class="lbl">Lojas</div><div class="val">${d.total_lojas}</div><div class="sub">na carteira</div></div>
@@ -1206,12 +1400,12 @@ async function viewCarteira(c){
 
 // Produtos tem duas faces: os anúncios como estão nos canais (e o que falta
 // em cada um) e o cadastro por SKU, que é de onde sai custo e dado fiscal.
-let PROD_ABA = "anuncios";
+let PROD_ABA = "cadastro";
 async function viewProdutos(c){
   c.innerHTML = `
     <div style="display:flex;gap:8px;margin:22px 0 4px;flex-wrap:wrap">
-      <button class="chip ${PROD_ABA==="anuncios"?"atv":""}" data-aba="anuncios">Anúncios nos canais</button>
-      <button class="chip ${PROD_ABA==="cadastro"?"atv":""}" data-aba="cadastro">Cadastro por SKU</button>
+      <button class="chip ${PROD_ABA==="cadastro"?"atv":""}" data-aba="cadastro">Seus produtos</button>
+      <button class="chip ${PROD_ABA==="anuncios"?"atv":""}" data-aba="anuncios">Anúncios em cada canal</button>
     </div>
     <div id="prodConteudo"></div>`;
   c.querySelectorAll("[data-aba]").forEach(b=>b.onclick=()=>{ PROD_ABA=b.dataset.aba; viewProdutos(c); });
@@ -1472,20 +1666,18 @@ async function viewCadastroSku(c){
   const origemDe = p => (p.anuncios||[]).find(a=>conectados.includes(a.canal));
   const enviaPara = p => origemDe(p) ? conectados.filter(k=>!(p.canais||[]).includes(k)) : [];
 
-  // Linha com problema ganha fundo — o olho encontra o que falta sem ler tudo.
   const linha = p => {
-    const pende = p.custo==null || !p.ncm || !(p.canais||[]).length;
-    return `<tr${pende?' style="background:#FDF9F8"':""}>
+    return `<tr>
     <td style="white-space:nowrap"><b>${esc(p.sku)}</b></td>
     <td style="min-width:260px;line-height:1.35">${esc(p.nome||"")}</td>
-    <td style="text-align:right">${p.custo==null?`<span style="color:var(--no);font-size:.8rem;font-weight:600">falta cadastrar</span>`:brl(p.custo)}</td>
-    <td style="text-align:right">${p.ncm||`<span style="color:var(--no);font-size:.8rem;font-weight:600">falta o NCM</span>`}</td>
+    <td style="text-align:right;white-space:nowrap">R$ <input class="edt campoP ${p.custo==null?"falta":""}" data-id="${p.id}" data-campo="custo" inputmode="decimal" value="${paraCampo(p.custo)}" placeholder="digite" aria-label="Custo de ${esc(p.nome)}" style="text-align:right"></td>
+    <td style="text-align:right"><input class="edt campoP ${p.ncm?"":"falta"}" data-id="${p.id}" data-campo="ncm" inputmode="numeric" maxlength="10" value="${esc(p.ncm||"")}" placeholder="8 dígitos" aria-label="NCM de ${esc(p.nome)}" style="text-align:right;width:104px"></td>
     <td style="text-align:right">${p.peso==null?"—":String(p.peso).replace(".",",")+" kg"}</td>
     <td>${(p.canais||[]).length?(p.canais||[]).map(x=>NOMES[x]?NOMES[x][0]:x).join(" · "):`<span style="color:var(--no);font-size:.78rem">nenhum ligado</span>`}</td>
     <td style="text-align:right;white-space:nowrap">${enviaPara(p).map(k=>`<button class="mini envia" data-sku="${esc(p.sku)}" data-destino="${k}">Enviar p/ ${NOMES[k][0]}</button> `).join("")}<button class="mini ed" data-sku="${esc(p.sku)}">Editar</button></td>
   </tr>`;};
 
-  let FILTRO = "todos", BUSCA = "";
+  let FILTRO = ABRE_FILTRO || "todos", BUSCA = ""; ABRE_FILTRO = null;
   const filtrar = () => ps.filter(p =>
     (FILTRO==="todos" || (FILTRO==="semcusto" && p.custo==null) || (FILTRO==="semanuncio" && !(p.canais||[]).length))
     && (!BUSCA || String(p.sku).toLowerCase().includes(BUSCA) || String(p.nome||"").toLowerCase().includes(BUSCA)));
@@ -1494,25 +1686,24 @@ async function viewCadastroSku(c){
     <div class="cabRel">
       <div style="flex:1 1 300px">
         <h1 style="margin:0">Seus produtos</h1>
-        <div class="sub-h1">Um cadastro por SKU — não um por anúncio. É daqui que sai o custo, o peso e o dado fiscal.</div>
+        <div class="sub-h1">Digite o custo e o NCM direto na tabela. Aperte Enter para ir ao próximo.</div>
       </div>
       <div style="display:flex;gap:8px;align-items:center">
         <button class="mini" id="impCat">Importar produtos</button>
         <button class="mini" id="juntarRep">Juntar repetidos</button>
-        <button class="mini" id="casarSku">Ligar anúncios pelo SKU</button>
         <button class="mini" id="novoProd" style="background:var(--acc);color:#FBFAF7;border-color:var(--acc)">Novo produto</button>
       </div>
     </div>
     <div class="numeros" style="margin-top:16px;grid-template-columns:repeat(3,minmax(0,1fr))">
       <div><div class="lbl">Cadastrados</div><div class="val">${d.total}</div><div class="sub">produtos no catálogo</div></div>
-      <div${d.sem_custo?' style="background:#FDF7F5"':""}><div class="lbl">Sem custo</div><div class="val"${d.sem_custo?' style="color:var(--no)"':""}>${d.sem_custo}</div><div class="sub">a margem real não calcula sem ele</div></div>
+      <div${d.sem_custo?' style="background:#FDF7F5"':""}><div class="lbl">Sem custo</div><div class="val" id="nSemCusto"${d.sem_custo?' style="color:var(--no)"':""}>${d.sem_custo}</div><div class="sub">sem ele não dá para saber se sobra</div></div>
       <div${d.sem_anuncio?' style="background:#FDF7F5"':""}><div class="lbl">Sem anúncio ligado</div><div class="val"${d.sem_anuncio?' style="color:var(--no)"':""}>${d.sem_anuncio}</div><div class="sub">o custo não chega na margem sem o vínculo</div></div>
     </div>
     <div class="card" style="margin-top:16px;padding:16px 20px">
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
         <input class="busca" id="pBusca" placeholder="Buscar por SKU ou nome" style="flex:1;min-width:180px">
-        <button class="chip atv" data-f="todos">Todos</button>
-        <button class="chip" data-f="semcusto">Sem custo</button>
+        <button class="chip ${FILTRO==="todos"?"atv":""}" data-f="todos">Todos</button>
+        <button class="chip ${FILTRO==="semcusto"?"atv":""}" data-f="semcusto">Sem custo</button>
         <button class="chip" data-f="semanuncio">Sem anúncio</button>
       </div>
       <div style="overflow-x:auto"><table class="tabela"><thead><tr>
@@ -1521,7 +1712,7 @@ async function viewCadastroSku(c){
       </tr></thead><tbody id="pCorpo"></tbody></table></div>
       <div style="border-top:1px solid var(--l2);margin-top:12px;padding-top:11px;display:flex;gap:14px;align-items:center;font-size:.8rem;color:var(--t2)">
         <span id="pConta"></span>
-        <span style="margin-left:auto">Cada produto fica ligado aos anúncios dele. É assim que o custo chega na margem.</span>
+        <button class="link" id="casarSku" style="margin-left:auto;text-decoration:underline">Ligar anúncios pelo SKU</button>
       </div>
     </div>`;
 
@@ -1532,6 +1723,19 @@ async function viewCadastroSku(c){
     document.getElementById("pConta").textContent = `Mostrando ${lista.length} de ${ps.length}`;
     c.querySelectorAll(".ed").forEach(b=>b.onclick = ()=>{
       const p = ps.find(x=>String(x.sku)===b.dataset.sku); if(p) abrirProduto(p);
+    });
+    c.querySelectorAll(".campoP").forEach(i=>{
+      i.onfocus = ()=>i.select();
+      i.onkeydown = e=>{ if(e.key!=="Enter") return; e.preventDefault(); const l = [...c.querySelectorAll(`.campoP[data-campo="${i.dataset.campo}"]`)]; (l[l.indexOf(i)+1]||i).focus(); if(l[l.indexOf(i)+1]===undefined) i.blur(); };
+      i.onchange = async()=>{
+        const p = ps.find(x=>String(x.id)===i.dataset.id), campo = i.dataset.campo, v = campo==="custo" ? numeroBR(i.value) : i.value.replace(/\D/g,"");
+        i.classList.remove("salvo"); i.removeAttribute("aria-invalid");
+        const erro = campo==="custo" ? (Number.isNaN(v)||v<0) && "Digite o custo só com números, por exemplo 12,50." : v && v.length!==8 && "O NCM tem 8 dígitos.";
+        const r = erro ? { success:false, error:erro } : await acaoApi("produto_campos", { id:p.id, [campo]:v });
+        if(!r.success){ i.setAttribute("aria-invalid","true"); return toast(humano(r.error)); }
+        p[campo] = r.resultado[campo]; i.value = campo==="custo" ? paraCampo(p.custo) : (p.ncm||""); i.classList.add("salvo"); i.classList.toggle("falta", p[campo]==null);
+        const n = ps.filter(x=>x.custo==null).length, el = document.getElementById("nSemCusto"); if(el){ el.textContent = n; el.style.color = n ? "var(--no)" : ""; }
+      };
     });
     c.querySelectorAll(".envia").forEach(b=>b.onclick = ()=>{
       const p = ps.find(x=>String(x.sku)===b.dataset.sku), a = p && origemDe(p);
@@ -1578,7 +1782,7 @@ async function viewCadastroSku(c){
         if(!previa.success) return { erro: humano(previa.error) };
         const x = previa.resultado||{}, falhas = x.falhas?.length ? `\n\nNão consegui ler: ${humano(x.falhas.join(" · "))}` : "";
         if(!x.novos) return { erro: `Nada novo: ${x.ja_cadastrados||0} produto(s) já estão no cadastro.${falhas}` };
-        if(!confirm(`${x.novos} produto(s) novos para importar.\n${x.ja_cadastrados||0} já estão no cadastro e não mudam.`
+        if(!await pedeConfirmacao(`${x.novos} produto(s) novos para importar.\n${x.ja_cadastrados||0} já estão no cadastro e não mudam.`
           + (x.numerados ? `\n\n${x.numerados} não têm SKU no anúncio e vão receber um número em sequência (P0001, P0002…).` : "")
           + `${falhas}\n\nCusto e NCM não vêm do marketplace: preencha depois. Importar?`)) return { erro:"Nada foi importado." };
         const feito = await acaoApi("importar_catalogo", { origem:dados.origem, confirmar:true });
@@ -1589,7 +1793,7 @@ async function viewCadastroSku(c){
       const rr = await acaoApi("importar_catalogo", { ...dados, confirmar:false });
       if(!rr.success) return { erro: humano(rr.error) };
       const pv = rr.resultado||{};
-      if(!confirm(`${pv.importaveis??0} produto(s) prontos pra importar (${pv.sem_custo??0} sem custo, ${pv.sem_sku??0} sem SKU serão ignorados). Importar?`)) return;
+      if(!await pedeConfirmacao(`${pv.importaveis??0} produto(s) prontos pra importar (${pv.sem_custo??0} sem custo, ${pv.sem_sku??0} sem SKU serão ignorados). Importar?`)) return;
       const rc = await acaoApi("importar_catalogo", { ...dados, confirmar:true });
       if(!rc.success) return { erro: humano(rc.error) };
       viewCadastroSku(c);
@@ -1598,15 +1802,16 @@ async function viewCadastroSku(c){
       form.elements.origem.onchange = mostra; mostra();
     });
   desenhar();
+  if(ABRE_IMPORTAR){ ABRE_IMPORTAR = false; bImp?.click(); }
   document.getElementById("casarSku").onclick = async()=>{
     const pv = await acaoApi("vincular_por_sku", { confirmar:false });
-    if(!pv.success) return alert("Ops: "+pv.error);
+    if(!pv.success) return toast(pv.error);
     const x = pv.resultado;
-    if(!x.casados) return alert(`Nenhum anúncio casou com o cadastro.\n\n${x.sem_produto||0} anúncio(s) têm SKU que não está cadastrado aqui.\n\n${x.regra||""}`);
-    if(!confirm(`${x.casados} anúncio(s) casaram pelo SKU.\n${x.sem_produto||0} sem produto cadastrado.\n\n${x.regra||""}\n\nLigar agora?`)) return;
+    if(!x.casados) return toast(`Nenhum anúncio casou com o cadastro.\n\n${x.sem_produto||0} anúncio(s) têm SKU que não está cadastrado aqui.\n\n${x.regra||""}`);
+    if(!await pedeConfirmacao(`${x.casados} anúncio(s) casaram pelo SKU.\n${x.sem_produto||0} sem produto cadastrado.\n\n${x.regra||""}\n\nLigar agora?`)) return;
     const rr = await acaoApi("vincular_por_sku", { confirmar:true });
-    if(!rr.success) return alert("Ops: "+rr.error);
-    alert(`${rr.resultado.vinculados} anúncio(s) ligados `);
+    if(!rr.success) return toast(rr.error);
+    toast(`${rr.resultado.vinculados} anúncio(s) ligados.`,"ok");
     viewCadastroSku(c);
   };
 }
@@ -1737,23 +1942,23 @@ async function viewFiscal(c){
   const feitoEmpresa = !!f.eminota_empresa_id, feitoCert = !!f.cert_vencimento;
 
   const etapa = (ok, num, nome, detalhe, pendencia) => `
-      <div style="display:flex;gap:11px;align-items:center;padding:14px 20px;${ok?"":"background:#FDF7F5"}">
+      <div style="display:flex;gap:11px;align-items:center;padding:14px 20px;${ok?"":""}">
         ${ok
           ? `<span style="width:22px;height:22px;border-radius:50%;background:var(--n);color:#FFF;display:grid;place-items:center;font-size:12px;flex:none">✓</span>`
-          : `<span style="width:22px;height:22px;border-radius:50%;border:2px solid var(--no);color:var(--no);display:grid;place-items:center;font-size:11px;font-weight:700;flex:none">${num}</span>`}
+          : `<span style="width:22px;height:22px;border-radius:50%;border:2px solid var(--l2);color:var(--t2);display:grid;place-items:center;font-size:11px;font-weight:700;flex:none">${num}</span>`}
         <div><b style="font-size:.86rem">${num} · ${nome}</b>
-        <div style="font-size:.78rem;color:${ok?"var(--t2)":"var(--no)"}">${ok?detalhe:pendencia}</div></div>
+        <div style="font-size:.78rem;color:var(--t2)">${ok?detalhe:pendencia}</div></div>
       </div>`;
 
   c.innerHTML = `
     <div class="cabRel">
       <div style="flex:1 1 300px">
-        <h1 style="margin:0">Configuração fiscal</h1>
+        <h1 style="margin:0">Fiscal</h1>
         <div class="sub-h1">Uma vez só. Depois disso a nota do pedido sai daqui, sem contratar emissor à parte.</div>
       </div>
       <div style="display:flex;align-items:center;gap:9px;border:1px solid ${f.ambiente===1?"#A33A2A44":"var(--gold)"};background:${f.ambiente===1?"#FDF7F5":"#FDF8F0"};padding:7px 14px;font-size:.8rem">
-        <span style="color:var(--t2)">Ambiente</span>
-        <b style="color:${f.ambiente===1?"var(--no)":"#8A6A2E"}">${f.ambiente===1?"PRODUÇÃO":"HOMOLOGAÇÃO"}</b>
+        <span style="color:var(--t2)">As notas saem</span>
+        <b style="color:${f.ambiente===1?"var(--no)":"#8A6A2E"}">${f.ambiente===1?"valendo":"em modo de teste"}</b>
       </div>
     </div>
 
@@ -1797,7 +2002,7 @@ async function viewFiscal(c){
       </p>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="chip" id="btnRegras" ${feitoEmpresa?"":"disabled"}>Alterar regras</button>
-        <button class="chip" id="btnAmb" ${feitoEmpresa&&feitoCert?"":"disabled"}>${f.ambiente===1?"Voltar para homologação":"Virar produção"}</button>
+        <button class="chip" id="btnAmb" ${feitoEmpresa&&feitoCert?"":"disabled"}>${f.ambiente===1?"Voltar ao modo de teste":"Começar a valer"}</button>
       </div>
       <p style="font-size:.8rem;color:var(--t3);margin:10px 0 0">O CFOP é escolhido na hora da nota: dentro do estado usa um, fora usa outro. Por isso ele fica aqui, e não no produto.</p>
     </div>
@@ -1813,7 +2018,7 @@ async function viewFiscal(c){
     <div class="card" style="margin-top:12px">
       <b class="tit">Notas emitidas</b>
       <div style="font-size:1.6rem;font-weight:600;margin-top:6px;font-variant-numeric:tabular-nums">${f.notas_emitidas??0}</div>
-      <p style="font-size:.8rem;color:var(--t3);margin:6px 0 0">${(f.notas_emitidas??0)?"no total, por esta loja":"nenhuma ainda — a primeira sai em homologação, que é nota de teste sem valor fiscal, pra você conferir o DANFE antes de virar produção"}</p>
+      <p style="font-size:.8rem;color:var(--t3);margin:6px 0 0">${(f.notas_emitidas??0)?"no total, por esta loja":"nenhuma ainda — a primeira sai em modo de teste, sem valor fiscal, para você conferir antes"}</p>
     </div>`;
 
   const be = document.getElementById("btnEmpresa");
@@ -1839,7 +2044,7 @@ async function viewFiscal(c){
       endereco:{ logradouro:d.logradouro, numero:d.numero, bairro:d.bairro,
                  municipio:d.municipio, cep:d.cep, codigo_municipio:d.codigo_municipio } });
     if(!rr.success) return { erro: rr.error };
-    alert("Empresa cadastrada \u2705\n\n" + (rr.resultado.proximo||""));
+    toast("Empresa cadastrada. " + (rr.resultado.proximo||""),"ok");
     viewFiscal(c);
   }, preencheEmpresaSozinho);
 
@@ -1856,7 +2061,7 @@ async function viewFiscal(c){
         const b64 = await new Promise(res=>{ const fr=new FileReader(); fr.onload=()=>res(String(fr.result).split(",")[1]); fr.readAsDataURL(arq); });
         const rr = await acaoApi("fiscal_certificado", { pfx:b64, senha:d.senha });
         if(!rr.success) return { erro: rr.error };
-        alert("Certificado aceito \n\n"+(rr.resultado.proximo||""));
+        toast("Certificado aceito. "+(rr.resultado.proximo||""),"ok");
         viewFiscal(c);
       });
     };
@@ -1892,10 +2097,10 @@ async function viewFiscal(c){
   if(ba) ba.onclick = async()=>{
     const producao = f.ambiente !== 1;
     const pv = await acaoApi("fiscal_ambiente", { producao, confirmar:false });
-    if(!pv.success) return alert("Ops: "+pv.error);
-    if(!confirm(pv.resultado.confirme)) return;
+    if(!pv.success) return toast(pv.error);
+    if(!await pedeConfirmacao(pv.resultado.confirme)) return;
     const rr = await acaoApi("fiscal_ambiente", { producao, confirmar:true });
-    if(!rr.success) return alert("Ops: "+rr.error);
+    if(!rr.success) return toast(rr.error);
     viewFiscal(c);
   };
 }
@@ -1985,7 +2190,7 @@ function viewIA(c){
       <span style="flex:none;min-width:62px">${selo(a)}</span>
       <span style="flex:1;color:var(--t)">${esc(a.mensagem)}<br><small style="color:var(--t3)">${quandoTxt(a.quando)}</small></span>
       <button class="mini feito" data-id="${a.id}" style="flex:none">Feito</button></div>`;
-  const feed = (d.acoes||[]).slice(0,10).map(a=>`<div class="ev"><span class="t" style="min-width:86px">${quandoTxt(a.quando)}</span><span>${esc(a.descricao)} ${a.resultado==="ok"?"<b style='color:var(--n)'>✓</b>":"⚠"}</span></div>`).join("")
+  const feed = (d.acoes||[]).filter(a=>!/nada a fazer|não conectad/i.test(a.descricao||"")).slice(0,10).map(a=>`<div class="ev"><span class="t" style="min-width:86px">${quandoTxt(a.quando)}</span><span>${esc(a.descricao)} ${a.resultado==="ok"?"<b style='color:var(--n)'>✓</b>":"⚠"}</span></div>`).join("")
     || "<p class='vazio'>Quando a IA fizer algo na sua loja, aparece aqui.</p>";
 
   c.innerHTML = `
@@ -1999,7 +2204,7 @@ function viewIA(c){
       <h2>Converse com a IA</h2>
       <div class="card chat">
         <div class="chat" id="chatMsgs" style="max-height:42vh;overflow-y:auto">${bolhas()}</div>
-        <div class="inpt"><input id="chatIn" placeholder="Peça o que precisar da sua loja" style="flex:1;background:none;border:0;padding:4px 0;font-size:.86rem">
+        <div class="inpt"><input id="chatIn" placeholder="Peça o que precisar da sua loja" aria-label="Mensagem para a IA" style="flex:1;background:none;border:0;padding:4px 0;font-size:.86rem">
           <button class="btn" id="chatSend" style="padding:8px 16px;font-size:.85rem">Enviar</button></div>
         <div style="display:flex;gap:6px;flex-wrap:wrap">${sugestoes.map(s=>`<button class="chip sug" style="font-size:.74rem;padding:5px 10px">${esc(s)}</button>`).join("")}</div>
       </div>
@@ -2166,7 +2371,9 @@ function viewIA(c){
     if(!r.success){ el.innerHTML = `<p class="vazio">${esc(humano(r.error))}</p>`; return; }
     const FREQ = { "15min":"a cada 15 min", "6h":"a cada 6h", diaria:"todo dia", semanal:"toda semana" };
     const grupos = ["Preço e promoções","Atendimento","Anúncios e estoque","Relatórios"];
-    const lista = r.resultado.automacoes||[];
+    // automação de canal que a loja não tem só confunde: some até conectar
+    const DE_CANAL = { relampago:["tiktok"], buy_box:["mercado_livre"], responder_perguntas:["mercado_livre"], perguntas:["mercado_livre","shopee"], avaliacoes:["shopee"], devolucoes:["shopee","mercado_livre"], promocao_nunca_vence:["shopee","mercado_livre"], saldo_ads:["shopee"] };
+    const lista = (r.resultado.automacoes||[]).filter(a=>a.ligada || !DE_CANAL[a.tipo] || DE_CANAL[a.tipo].some(k=>on.has(k)));
     el.innerHTML = grupos.map(g=>{
       const itens = lista.filter(a=>(a.grupo||"Relatórios")===g);
       if(!itens.length) return "";
@@ -2192,7 +2399,7 @@ function viewIA(c){
     }).join("");
     const modo = el.querySelector(".modoPerg");
     if(modo) modo.onchange = async()=>{
-      if(modo.value==="automatico" && !confirm("A IA vai publicar sozinha as respostas de que tiver certeza.\n\nAssunto delicado (defeito, troca, atraso) e pergunta sem informação no anúncio continuam vindo para você. Resposta no anúncio é pública e não dá pra apagar.\n\nConfirmar?")){ modo.value = "aprovar"; return; }
+      if(modo.value==="automatico" && !await pedeConfirmacao("A IA vai publicar sozinha as respostas de que tiver certeza.\n\nAssunto delicado (defeito, troca, atraso) e pergunta sem informação no anúncio continuam vindo para você. Resposta no anúncio é pública e não dá pra apagar.\n\nConfirmar?")){ modo.value = "aprovar"; return; }
       const a = lista.find(x=>x.tipo==="responder_perguntas");
       const rr = await acaoApi("automacao_definir", { tipo:"responder_perguntas", ligada: !!a?.ligada, config:{ modo: modo.value } });
       if(!rr.success) return mostra("Não deu certo", `<p style="font-size:.88rem;color:var(--no);margin:0">${esc(humano(rr.error))}</p>`);
@@ -2258,15 +2465,15 @@ const DPI_OPTIONS = [["6 dpmm (152 dpi)","6dpmm"],["8 dpmm (203 dpi)","8dpmm"],[
 function viewEtiquetas(c){
   c.innerHTML = `
     <div class="cabRel"><div>
-      <h1 style="margin:0">Etiquetas de envio</h1>
-      <div class="sub-h1">Sai em ZPL, direto na térmica. Marque os pedidos na aba Pedidos e gere em lote — ou cole um código aqui.</div>
+      <h1 style="margin:0">Etiquetas</h1>
+      <div class="sub-h1">O jeito mais rápido é marcar os pedidos em Pedidos e clicar em Gerar etiqueta. Aqui você confere, imprime ou abre um arquivo ZPL.</div>
     </div></div>
     <div class="grid" style="margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(340px,1fr))">
       <div>
         <div class="card">
           <div style="display:flex;align-items:center;gap:8px"><b class="tit">Código ZPL</b>
             <span style="margin-left:auto;display:flex;gap:8px">
-              <button class="mini" id="zplArq">Carregar Arquivo</button>
+              <button class="mini" id="zplArq">Abrir arquivo</button>
               <input type="file" id="zplFile" accept=".zpl,.txt" style="display:none">
               <button class="mini" id="zplLimpar">Limpar</button>
             </span></div>
@@ -2275,15 +2482,15 @@ function viewEtiquetas(c){
         <div class="card" style="margin-top:12px">
           <b class="tit">Configurações</b>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
-            <label class="lb">Tamanho da Etiqueta<select id="zplTam" class="busca w100">${LABEL_SIZES.map((s,i)=>`<option value="${s[1]}x${s[2]}" ${i===1?"selected":""}>${s[0]}</option>`).join("")}</select></label>
-            <label class="lb">Resolução (DPI)<select id="zplDpi" class="busca w100">${DPI_OPTIONS.map(d=>`<option value="${d[1]}" ${d[1]==="8dpmm"?"selected":""}>${d[0]}</option>`).join("")}</select></label>
+            <label class="lb">Tamanho da etiqueta<select id="zplTam" class="busca w100">${LABEL_SIZES.map((s,i)=>`<option value="${s[1]}x${s[2]}" ${i===1?"selected":""}>${s[0]}</option>`).join("")}</select></label>
+            <label class="lb">Resolução da impressora<select id="zplDpi" class="busca w100">${DPI_OPTIONS.map(d=>`<option value="${d[1]}" ${d[1]==="8dpmm"?"selected":""}>${d[0]}</option>`).join("")}</select></label>
           </div>
-          <label class="lb" style="margin-top:10px;display:flex">Modo de Renderização
+          <label class="lb" style="margin-top:10px;display:flex">O que imprimir
             <select id="zplModo" class="busca w100">
-              <option value="etiqueta_produtos" selected>Etiqueta + Produtos</option>
-              <option value="etiqueta_pura">Etiqueta Pura (DANFE/Envio)</option>
+              <option value="etiqueta_produtos" selected>Etiqueta com os produtos embaixo</option>
+              <option value="etiqueta_pura">Só a etiqueta</option>
             </select></label>
-          <button class="btn" id="zplVer" style="width:100%;margin-top:12px;font-size:.9rem">Visualizar Etiqueta(s)</button>
+          <button class="btn" id="zplVer" style="width:100%;margin-top:12px;font-size:.9rem">Ver etiquetas</button>
         </div>
       </div>
       <div class="card">
@@ -2292,7 +2499,7 @@ function viewEtiquetas(c){
             <button class="mini" id="zplImp" style="background:var(--acc);border-color:var(--acc);color:#FBFAF7"> Imprimir</button>
           </span></div>
         <div id="zplPrev" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;justify-content:center">
-          <p class="vazio" style="text-align:center;padding:60px 10px"><br><br>Cole o código ZPL e clique em "Visualizar"<br><small>Suporta etiquetas ~DGR Z64 e ^GFA (RLE-ASCII)</small></p>
+          <p class="vazio" style="text-align:center;padding:60px 10px"><br><br>Cole o código e clique em "Ver etiquetas"</p>
         </div>
       </div>
     </div>`;
@@ -2301,11 +2508,11 @@ function viewEtiquetas(c){
   const prev = ()=>renderZpl(txt.value);
   document.getElementById("zplVer").onclick = prev;
   document.getElementById("zplModo").onchange = ()=>{ if((txt.value||"").trim()) prev(); };
-  document.getElementById("zplLimpar").onclick = ()=>{ txt.value=""; ZPL_ATUAL=""; document.getElementById("zplPrev").innerHTML="<p class='vazio' style='text-align:center;padding:60px 10px'><br><br>Cole o código ZPL e clique em \"Visualizar\"<br><small>Suporta etiquetas ~DGR Z64 e ^GFA (RLE-ASCII)</small></p>"; };
+  document.getElementById("zplLimpar").onclick = ()=>{ txt.value=""; ZPL_ATUAL=""; document.getElementById("zplPrev").innerHTML="<p class='vazio' style='text-align:center;padding:60px 10px'><br><br>Cole o código ZPL e clique em \"Visualizar\"</p>"; };
   document.getElementById("zplArq").onclick = ()=>document.getElementById("zplFile").click();
   document.getElementById("zplFile").onchange = async e=>{ const f=e.target.files[0]; if(f){ txt.value = await f.text(); prev(); } };
   document.getElementById("zplImp").onclick = ()=>{
-    const imgs=[...document.querySelectorAll("#zplPrev img")]; if(!imgs.length) return alert("Clique em Visualizar primeiro.");
+    const imgs=[...document.querySelectorAll("#zplPrev img")]; if(!imgs.length) return toast("Clique em Ver etiquetas primeiro.");
     const w=window.open("","_blank");
     w.document.write("<html><head><title>Etiquetas</title></head><body style='margin:0'>"+imgs.map(i=>`<img src="${i.src}" style="width:100mm;display:block;page-break-after:always">`).join("")+"</body></html>");
     w.document.close(); setTimeout(()=>w.print(), 400);
@@ -2592,9 +2799,9 @@ async function renderZpl(zpl){
 let PESQ = { termo:"", r:null };
 function viewPesquisa(c){
   c.innerHTML = `
-    <h1>Pesquisa de mercado</h1><div class="sub-h1">O que mais vende no Mercado Livre, por quanto e o que o público está buscando: pra decidir o que anunciar e por qual preço.</div>
+    <h1>Pesquisa</h1><div class="sub-h1">O que mais vende no Mercado Livre, por quanto e o que o público está buscando: pra decidir o que anunciar e por qual preço.</div>
     <div class="card" style="padding:16px 20px;margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
-      <input id="pqTermo" class="busca" style="flex:1 1 240px" placeholder="ex.: cinta modeladora, ração para gato, fone bluetooth" value="${esc(PESQ.termo)}">
+      <input id="pqTermo" class="busca" style="flex:1 1 240px" placeholder="ex.: ração para gato" aria-label="Produto ou categoria" value="${esc(PESQ.termo)}">
       <button class="btn" id="pqBtn" style="padding:10px 22px">Pesquisar</button>
     </div>
     <div id="pqRes"></div>`;
@@ -2645,195 +2852,285 @@ function viewPesquisa(c){
   desenha();
 }
 
-// ── Precificação (calculadora + tabela precificadora) ──
-const PRESET_CANAL = { ml:["Mercado Livre",14,6], shopee:["Shopee",20,4], tiktok:["TikTok Shop",13.6,2] };
-function viewPrecos(c){
-  c.innerHTML = `
-    <h1>Precificação</h1><div class="sub-h1">O piso e o teto que você define aqui são a trava do sistema — a IA não fura, nem por ordem sua.</div>
-    <div class="colunas">
-      <div>
-        <h2 style="margin-top:20px">Calcular preço de venda</h2>
-        <div class="card" style="padding:20px">
-          <div class="campos">
-            <label class="lb">Custo do produto<input id="cCusto" type="number" step="0.01" class="busca w100" placeholder="R$ 0,00"></label>
-            <label class="lb">Canal<select id="cCanal" class="busca w100">
-              <option value="ml">Mercado Livre</option><option value="shopee">Shopee</option><option value="tiktok">TikTok Shop</option></select></label>
-            <label class="lb">Margem desejada (%)<input id="cMarg" type="number" step="0.1" class="busca w100" value="20"></label>
-            <label class="lb">Frete que você banca (R$)<input id="cFixa" type="number" step="0.01" class="busca w100" value="6"></label>
-          </div>
-          <details style="margin-top:14px">
-            <summary style="cursor:pointer;font-size:.8rem;color:var(--t2)">Taxas e embalagem — já vêm dos seus pedidos</summary>
-            <div class="campos" style="margin-top:12px">
-              <label class="lb">Embalagem/extra (R$)<input id="cExtra" type="number" step="0.01" class="busca w100" value="0"></label>
-              <label class="lb">Comissão do canal (%)<input id="cTaxa" type="number" step="0.1" class="busca w100" value="14"></label>
-              <label class="lb">Imposto (%)<input id="cImp" type="number" step="0.01" class="busca w100" value="0"></label>
-              <label class="lb">Ads (%)<input id="cAds" type="number" step="0.1" class="busca w100" value="0"></label>
-            </div>
-            <small style="color:var(--t3);font-size:.74rem;display:block;margin-top:10px">Ads (%) é quanto do preço você reinveste em anúncio. ROAS 5 → 20. ROAS 10 → 10. Sem anúncio pago → 0.</small>
-          </details>
-          <div id="cRes"></div>
-          <button class="btn" id="cCalc" style="width:100%;margin-top:16px">Calcular preço</button>
-        </div>
-      </div>
+// ── Precificação ─────────────────────────────────────────────────────────────
+// Uma linha por anúncio, com o que aquele canal cobra de verdade. O servidor
+// traz taxa, frete e gasto com Ads; a conta é feita aqui pra responder na hora
+// em que a pessoa digita o custo ou testa outro preço.
+const MARGEM_PADRAO = 20, PISO_FRETE_ML = 19;
+let PRECOS = { d:null, filtro:"todos", busca:"", vez:0 };
+const numeroBR = t => { const s = String(t??"").trim(); if(!s) return null; const n = Number(s.includes(",") ? s.replace(/\./g,"").replace(",",".") : s); return Number.isFinite(n) ? n : NaN; };
+const paraCampo = v => v==null ? "" : String(v).replace(".",",");
+const pctBR = (v,c=1) => (v*100).toFixed(c).replace(".",",")+"%";
 
-      <div>
-        <h2 style="margin-top:20px;display:flex;align-items:baseline;gap:12px">Regras de piso e teto
-          <span id="qtdRegras" style="font-family:var(--sans);font-size:.76rem;letter-spacing:0;text-transform:none;color:var(--t2);font-weight:400"></span>
-          <button class="mini" id="pRecalc" style="margin-left:auto">Recalcular</button></h2>
-        <div class="card" style="padding:16px 20px;overflow-x:auto" id="precCard"><p class="vazio">carregando anúncios…</p></div>
-        <div id="avisoPiso"></div>
-      </div>
-    </div>`;
-
-  const V = id => Number(document.getElementById(id).value||0);
-  document.getElementById("cCanal").onchange = e=>{ const [,t,f]=PRESET_CANAL[e.target.value];
-    document.getElementById("cTaxa").value=t; document.getElementById("cFixa").value=f; };
-  dados().then(r=>{ const f=r.financeiro||{};
-    if(f.imposto_pct!=null && !V("cImp")) document.getElementById("cImp").value=f.imposto_pct;
-    if(f.taxa_pct!=null) document.getElementById("cTaxa").value=f.taxa_pct;
-  });
-
-  // A conta aberta, linha por linha. O número final sozinho não convence
-  // ninguém a mudar preço — o caminho até ele convence.
-  const calc = ()=>{
-    const el = document.getElementById("cRes");
-    const custo=V("cCusto")+V("cExtra"), fixa=V("cFixa");
-    const pctT=V("cTaxa"), pctI=V("cImp"), pctA=V("cAds");
-    const pct=(pctT+pctI+pctA)/100, marg=V("cMarg")/100;
-    if(!custo) return el.innerHTML=`<p class="vazio" style="margin-top:14px">Informe o custo do produto pra ver a conta.</p>`;
-    const den=1-pct-marg;
-    if(den<=0.01) return el.innerHTML=`<p class="vazio" style="margin-top:14px;color:var(--no)">Taxas mais margem passam de 100% — não existe preço que feche. Reduza a margem ou as taxas.</p>`;
-    const sug=Math.max(Math.floor((custo+fixa)/den)+0.90,(custo+fixa)/den);
-    const comissao=sug*pctT/100, imposto=sug*pctI/100, ads=sug*pctA/100;
-    const luc=sug-custo-fixa-comissao-imposto-ads;
-    const linha=(r,v,forte)=>`<div style="display:flex;justify-content:space-between;padding:7px 0;font-size:.86rem${forte?";border-top:1px solid var(--l);margin-top:4px;padding-top:11px":""}">
-      <span style="color:${forte?"var(--t)":"var(--t2)"};font-weight:${forte?600:400}">${r}</span>
-      <span style="font-variant-numeric:tabular-nums;font-weight:${forte?700:400}">${v}</span></div>`;
-    const cen=p=>({p, luc:p-custo-fixa-p*pct, mg:p?(p-custo-fixa-p*pct)/p*100:0});
-    el.innerHTML = `
-      <div style="border-top:1px solid var(--l2);margin-top:18px;padding-top:14px">
-        <h2 style="margin:0 0 6px">A conta</h2>
-        ${linha("Custo do produto", brl(custo))}
-        ${linha("Frete que você banca", brl(fixa))}
-        ${linha("Comissão do canal ("+String(pctT).replace(".",",")+"%)", brl(comissao))}
-        ${pctI?linha("Imposto ("+String(pctI).replace(".",",")+"%)", brl(imposto)):""}
-        ${pctA?linha("Anúncio ("+String(pctA).replace(".",",")+"%)", brl(ads)):""}
-        <div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--acc);margin-top:8px;padding-top:12px">
-          <span style="font-weight:600">Preço sugerido</span>
-          <span style="font-size:1.6rem;font-weight:700;color:var(--n);letter-spacing:-.02em;font-variant-numeric:tabular-nums">${brl(sug)}</span>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-size:.84rem;color:var(--t2)">
-          <span>Sobra por peça</span><span style="font-variant-numeric:tabular-nums">${brl(luc)} · ${luc/sug*100>=0?"":""}${(luc/sug*100).toFixed(1).replace(".",",")}%</span>
-        </div>
-        <table class="tabela" style="margin-top:16px">
-          <tr><th>Se vender por</th><th style="text-align:right">Sobra</th><th style="text-align:right">Margem</th></tr>
-          ${[["o sugerido",sug],["5% acima",sug*1.05],["10% acima",sug*1.10],["20% acima",sug*1.20]].map(([n,p])=>{const x=cen(p);
-            return `<tr><td>${n} — ${brl(p)}</td><td style="text-align:right;color:${x.luc>=0?"var(--n)":"var(--no)"}">${brl(x.luc)}</td><td style="text-align:right">${x.mg.toFixed(1).replace(".",",")}%</td></tr>`;}).join("")}
-        </table>
-        <small style="color:var(--t3);font-size:.76rem;display:block;margin-top:10px">Pra aplicar num anúncio, use a coluna <b>Sugerido</b> da tabela ao lado.</small>
-        ${document.getElementById("cCanal").value==="ml" ? `
-        <div style="border-top:1px solid var(--l2);margin-top:18px;padding-top:14px">
-          <h2 style="margin:0 0 4px">Comparar envio no Mercado Livre</h2>
-          <div style="font-size:.8rem;color:var(--t2)">Frete pela tabela da sua conta, no preço sugerido.</div>
-          <div class="campos" style="margin-top:10px">
-            <label class="lb">Peso da embalagem (g)<input id="eP" type="number" class="busca w100" placeholder="ex.: 350"></label>
-            <label class="lb">Medidas (cm)<input id="eD" class="busca w100" placeholder="ex.: 25x18x6"></label>
-            <label class="lb">Seu custo de entrega no Flex (R$)<input id="eFlex" type="number" step="0.01" class="busca w100" placeholder="opcional"></label>
-          </div>
-          <button class="mini" id="eBtn" style="margin-top:10px">Comparar modalidades</button>
-          <div id="eRes"></div>
-        </div>` : ""}
-      </div>`;
-    const eBtn = document.getElementById("eBtn");
-    if(eBtn) eBtn.onclick = async()=>{
-      const out = document.getElementById("eRes");
-      out.innerHTML = `<p class="vazio" style="margin-top:10px">consultando o Mercado Livre…</p>`;
-      const r = await acaoApi("frete_modalidades", { preco: sug, peso_g: V("eP"), dims: document.getElementById("eD").value });
-      if(!r.success) return out.innerHTML = `<p class="vazio" style="margin-top:10px;color:var(--no)">${esc(humano(r.error))}</p>`;
-      const linhas = r.resultado.modalidades.map(m=>({ nome:m.nome, frete:m.frete, ok:m.disponivel }));
-      if(V("eFlex")>0) linhas.push({ nome:"Flex (você entrega)", frete:V("eFlex"), ok:true });
-      const sobraDe = fr => sug - custo - fr - sug*pct;
-      const melhor = Math.max(...linhas.filter(l=>l.ok).map(l=>sobraDe(l.frete)));
-      out.innerHTML = `<table class="tabela" style="margin-top:12px">
-        <tr><th>Modalidade</th><th style="text-align:right">Frete por venda</th><th style="text-align:right">Sobra por peça</th><th style="text-align:right">Margem</th></tr>
-        ${linhas.map(l=>{ if(!l.ok) return `<tr><td>${l.nome}</td><td colspan="3" style="text-align:right;color:var(--t3);font-size:.8rem">não disponível pra sua conta</td></tr>`;
-          const sb = sobraDe(l.frete), top = Math.abs(sb-melhor)<0.005;
-          return `<tr${top?' style="background:var(--nd)"':""}><td>${l.nome}${top?' <span class="pill ok">melhor</span>':""}</td><td style="text-align:right">${brl(l.frete)}</td><td style="text-align:right;color:${sb>=0?"var(--n)":"var(--no)"}">${brl(sb)}</td><td style="text-align:right">${(sb/sug*100).toFixed(1).replace(".",",")}%</td></tr>`; }).join("")}
-      </table>
-      <small style="color:var(--t3);font-size:.74rem;display:block;margin-top:8px">${r.resultado.nota?esc(r.resultado.nota)+" ":""}No Full o ML também cobra armazenagem, que não entra aqui. No Flex a entrega é sua: use o custo do seu entregador.</small>`;
-    };
+function motorDePreco(d){
+  const c = d.config, imposto = (Number(c.imposto_pct)||0)/100, embalagem = Number(c.embalagem)||0, alvo = (c.margem ?? MARGEM_PADRAO)/100;
+  const gastoAds = canal => canal==="mercado_livre" ? d.ads_ml_30d : c.ads_gasto?.[canal];
+  const ads = canal => { const v = d.receita_30d[canal]||0; return v>0 ? (Number(gastoAds(canal))||0)/v : 0; };
+  const faixa = (lista,p) => lista.find(f=>f.ate==null || p<f.ate);
+  const frete = (a,p) => {
+    if(!a.frete) return a.frete_real ?? 0;
+    const f = faixa(a.frete,p);
+    if(a.frete_real!=null && f===faixa(a.frete,a.preco)) return a.frete_real; // o que o ML cobrou mesmo
+    return p<PISO_FRETE_ML ? Math.min(f.valor, p/2) : f.valor;
   };
-  document.getElementById("cCalc").onclick = calc;
+  const conta = (a,p,custo) => {
+    const f = faixa(a.taxa,p), r = { preco:p, custo, taxa:p*f.pct/100+f.fixo, taxaPct:f.pct, taxaFixa:f.fixo, pedido:d.por_pedido[a.canal]||0,
+      frete:frete(a,p), imposto:p*imposto, ads:p*ads(a.canal), embalagem };
+    r.canal = r.taxa+r.pedido+r.frete;
+    r.sobra = p-r.canal-r.imposto-r.ads-r.embalagem-(custo||0);
+    r.margem = p ? r.sobra/p : 0;
+    return r;
+  };
+  // Menor preço que deixa a margem pedida. Taxa e frete mudam em degraus, então
+  // resolve dentro de cada faixa e fica com a primeira que fecha.
+  const precoPara = (a,custo,margem) => {
+    const cortes = [...new Set([PISO_FRETE_ML,...a.taxa.map(f=>f.ate),...(a.frete||[]).map(f=>f.ate)].filter(x=>x!=null))].sort((x,y)=>x-y);
+    let de = 0.01;
+    for(const ate of [...cortes, Infinity]){
+      const f = faixa(a.taxa,de), sobraPct = 1-f.pct/100-imposto-ads(a.canal)-margem;
+      const fr = a.frete ? (a.frete_real!=null && faixa(a.frete,de)===faixa(a.frete,a.preco) ? a.frete_real : faixa(a.frete,de).valor) : (a.frete_real??0);
+      if(sobraPct>0.005){
+        const p = Math.max(de, (f.fixo+fr+(d.por_pedido[a.canal]||0)+embalagem+custo)/sobraPct);
+        if(p<ate) return Math.ceil(p*100-1e-6)/100;
+      }
+      de = ate;
+    }
+    return null; // nem subindo o preço fecha: os percentuais passam de 100%
+  };
+  const ideal = (a,custo) => {
+    const p = precoPara(a,custo,alvo); if(p==null) return null;
+    let q = Math.floor(p)+0.9; if(q<p-1e-9) q += 1;
+    for(let i=0;i<80;i++,q+=1){ q = Math.round(q*100)/100; if(conta(a,q,custo).margem>=alvo-1e-9) return q; }
+    return p;
+  };
+  // logo acima de um degrau da taxa, baixar o preço pode render MAIS
+  const dica = (a,custo) => {
+    const hoje = conta(a,a.preco,custo||0).sobra;
+    return [...a.taxa,...(a.frete||[])].map(f=>f.ate).filter(x=>x && x<=a.preco).map(x=>Math.round((x-0.1)*100)/100)
+      .map(p=>({ p, ganho:conta(a,p,custo||0).sobra-hoje })).filter(x=>x.ganho>0.5).sort((x,y)=>y.ganho-x.ganho)[0] || null;
+  };
+  return { conta, precoPara, ideal, dica, alvo, ads, imposto, gastoAds };
+}
+const dataBR = t => t ? new Date(t).toLocaleDateString("pt-BR") : "—";
+const noCanal = k => (k==="shopee"?"na ":"no ")+NOMES[k][0];
+const chaveAnuncio = a => a.anuncio_id+(a.variacao_id?":"+a.variacao_id:"");
 
-  const carregaPrec = async()=>{
-    const a = await acaoApi("precificador_lista");
-    const el=document.getElementById("precCard"); if(!el) return;
-    if(!a.success) return el.innerHTML=`<p class="vazio">${esc(humano(a.error||"indisponível"))}</p>`;
-    const prods=(a.resultado.produtos||[]);
-    const pct=(V("cTaxa")+V("cImp")+V("cAds"))/100, marg=V("cMarg")/100, fixa=V("cFixa");
-    let abaixo=[];
-    // A SITUAÇÃO é a coluna que faz a tabela valer: piso e teto sozinhos são
-    // dois números; o que importa é se o preço de hoje está fora deles.
-    const situacao = p=>{
-      if(p.piso==null && p.teto==null) return ["sem regra","",""];
-      if(p.piso!=null && p.preco<Number(p.piso)) return ["abaixo do piso","ruim","1"];
-      if(p.teto!=null && p.preco>Number(p.teto)) return ["acima do teto","ruim",""];
-      return ["dentro","ok",""];
-    };
-    el.innerHTML = prods.length? `<table class="tabela">
-      <tr><th>Produto</th><th style="text-align:right">Piso</th><th style="text-align:right">Preço hoje</th><th style="text-align:right">Teto</th><th style="text-align:right">Margem</th><th>Situação</th><th style="text-align:right">Sugerido</th></tr>
-      ${prods.map(p=>{
-        const custo=p.custo!=null?Number(p.custo):null;
-        const mLuc = custo!=null? p.preco*(1-pct)-fixa-custo : null;
-        const mPct = mLuc!=null&&p.preco? mLuc/p.preco*100 : null;
-        const den=1-pct-marg;
-        // A sugestão nunca sai da faixa que o lojista definiu: fora dela, a trava
-        // recusaria o "Aplicar" e o botão pareceria quebrado.
-        let sug = custo!=null&&den>0.01? Math.floor((custo+fixa)/den)+0.90 : null;
-        if(sug!=null && p.piso!=null && sug<Number(p.piso)) sug=Number(p.piso);
-        if(sug!=null && p.teto!=null && sug>Number(p.teto)) sug=Number(p.teto);
-        const [txt,cls,alerta]=situacao(p);
-        if(alerta) abaixo.push({titulo:p.titulo,piso:p.piso,preco:p.preco,id:p.id,canal:p.canal});
-        const canal=p.canal||"mercado_livre";
-        return `<tr${alerta?' style="background:#FDF9F8"':""}>
-          <td><b>${esc(p.titulo||"—").slice(0,44)}</b><br><small style="font-size:.7rem;color:var(--t3)">${humano(esc(canal))} · ${esc(p.id)}${custo==null?" · sem custo":""}</small></td>
-          <td style="text-align:right"><input class="edt" data-id="${esc(p.id)}" data-canal="${esc(canal)}" data-campo="piso" type="number" step="0.01" value="${p.piso??""}" placeholder="definir"></td>
-          <td style="text-align:right;font-weight:600;${alerta?"color:var(--no)":""}">${brl(p.preco)}</td>
-          <td style="text-align:right"><input class="edt" data-id="${esc(p.id)}" data-canal="${esc(canal)}" data-campo="teto" type="number" step="0.01" value="${p.teto??""}" placeholder="definir"></td>
-          <td style="text-align:right;color:${mPct==null?"var(--t3)":mPct>=0?"var(--n)":"var(--no)"}">${mPct==null?'<span style="font-size:.8rem">falta o custo</span>':mPct.toFixed(1).replace(".",",")+"%"}</td>
-          <td>${cls?`<span class="pill ${cls}">${txt}</span>`:`<span style="font-size:.78rem;color:var(--t3)">${txt}</span>`}</td>
-          <td style="text-align:right">${sug!=null?`<b>${brl(sug)}</b><br><button class="mini aplicar" data-id="${esc(p.id)}" data-canal="${esc(canal)}" data-preco="${sug.toFixed(2)}" style="margin-top:4px">Aplicar</button>`:'<span style="font-size:.8rem;color:var(--t3)">—</span>'}</td></tr>`;}).join("")}
-    </table>` : "<p class='vazio'>Nenhum anúncio encontrado — conecte o Mercado Livre ou o TikTok Shop em Integrações.</p>";
+async function viewPrecos(c){
+  const vez = ++PRECOS.vez;
+  c.innerHTML = `<div class="cabRel"><div style="flex:1 1 300px"><h1 style="margin:0">Precificação</h1>
+      <div class="sub-h1">Quanto sobra de cada venda depois de tudo que é cobrado, e por quanto vender para sobrar o que você quer.</div></div></div>
+    <div id="pzCorpo"><p class="vazio carregando">Buscando seus preços e as taxas de cada canal… leva uns 20 segundos.</p></div>`;
+  const r = await acaoApi("precos_lista", {});
+  const corpo = document.getElementById("pzCorpo");
+  if(vez!==PRECOS.vez || !corpo) return;
+  if(!r.success) return corpo.innerHTML = `<p class="vazio">${esc(humano(r.error))}</p>`;
+  PRECOS.d = r.resultado;
+  if(!PRECOS.d.anuncios.length) return corpo.innerHTML = `<div class="alerta" style="margin-top:16px">${PRECOS.d.falhas.length ? "Não consegui ler: "+esc(PRECOS.d.falhas.join(" · ")) : "Nenhum anúncio ainda. Conecte um canal em <b>Integrações</b>."}</div>`;
+  desenhaPrecos(corpo);
+  if(PRECOS.d.taxas_faltando) buscaTaxasML(c, vez, PRECOS.d.taxas_faltando);
+}
+// A taxa e o frete do ML vêm de uma consulta por anúncio: busca aos poucos.
+async function buscaTaxasML(c, vez, faltam){
+  while(faltam>0){
+    const el = document.getElementById("pzTaxas"); if(vez!==PRECOS.vez || !el) return;
+    el.innerHTML = `<div class="alerta">Consultando a taxa e o frete de cada anúncio no Mercado Livre: faltam ${faltam}. Pode ir usando a tela.</div>`;
+    const r = await acaoApi("precos_taxas", {});
+    const el2 = document.getElementById("pzTaxas"); if(vez!==PRECOS.vez || !el2) return;
+    if(!r.success || !r.resultado.conferidos) return el2.innerHTML = `<div class="alerta">Ainda faltam ${faltam} anúncios do Mercado Livre sem taxa conferida. ${esc(humano(r.error||"Tente de novo mais tarde."))}</div>`;
+    faltam = r.resultado.faltam;
+  }
+  const r = await acaoApi("precos_lista", {}), corpo = document.getElementById("pzCorpo");
+  if(vez!==PRECOS.vez || !corpo || !r.success) return;
+  PRECOS.d = r.resultado; desenhaPrecos(corpo);
+}
 
-    const q=document.getElementById("qtdRegras");
-    if(q){ const comRegra=prods.filter(p=>p.piso!=null||p.teto!=null).length;
-      q.textContent = prods.length? `${comRegra} de ${prods.length} anúncios com regra` : ""; }
+function desenhaPrecos(corpo){
+  const d = PRECOS.d, cfg = d.config;
+  let M = motorDePreco(d);
+  const prod = new Map(d.produtos.map(p=>[p.id,p]));
+  const canais = Object.keys(NOMES).filter(k=>d.anuncios.some(a=>a.canal===k));
+  const grupos = new Map();
+  d.anuncios.forEach(a=>{ const k = a.produto_id || "solto:"+chaveAnuncio(a); if(!grupos.has(k)) grupos.set(k,{ id:k, p:prod.get(a.produto_id)||null, nome:prod.get(a.produto_id)?.nome||a.titulo, l:[] }); grupos.get(k).l.push(a); });
+  grupos.forEach(g=>g.l.sort((x,y)=>canais.indexOf(x.canal)-canais.indexOf(y.canal)));
+  // situação do grupo = a do pior anúncio dele
+  const situacao = g => {
+    if(g.p?.custo==null) return "semcusto";
+    const s = g.l.filter(a=>a.taxa).map(a=>M.conta(a,a.preco,g.p.custo));
+    return s.some(x=>x.sobra<0) ? "prejuizo" : s.some(x=>x.margem<M.alvo-0.0005) ? "abaixo" : "ok";
+  };
+  const ORDEM = { prejuizo:0, abaixo:1, semcusto:2, ok:3 };
+  const lista = [...grupos.values()].map(g=>({ ...g, sit:situacao(g) })).sort((a,b)=>ORDEM[a.sit]-ORDEM[b.sit] || a.nome.localeCompare(b.nome,"pt-BR",{numeric:true}));
+  const mudou = Math.abs(d.por_pedido.shopee||0)>1.5;
 
-    // O aviso só aparece quando existe o problema — alerta permanente vira ruído.
-    const av=document.getElementById("avisoPiso");
-    if(av) av.innerHTML = abaixo.length? `<div class="alerta" style="border-left-color:var(--gold);margin-top:14px">
-      <b style="color:var(--t)">${abaixo.length===1?"Um anúncio está":abaixo.length+" anúncios estão"} abaixo do próprio piso.</b>
-      Isso acontece quando o preço foi mudado direto no marketplace, por fora daqui.
-      ${abaixo.slice(0,3).map(x=>`<br>· ${esc(String(x.titulo||"").slice(0,40))} — hoje ${brl(x.preco)}, piso ${brl(x.piso)}
-        <button class="mini subirPiso" data-id="${esc(x.id)}" data-canal="${esc(x.canal||"mercado_livre")}" data-preco="${Number(x.piso).toFixed(2)}">Subir para ${brl(x.piso)}</button>`).join("")}
-      </div>` : "";
+  corpo.innerHTML = `
+    <div id="pzTaxas"></div>
+    ${d.falhas.length?`<div class="alerta" style="margin-top:14px">Não consegui ler: ${esc(d.falhas.join(" · "))}</div>`:""}
+    ${mudou?`<div class="alerta" style="margin-top:14px">As últimas vendas da Shopee vieram com ${brl(d.por_pedido.shopee)} de diferença da tabela que usamos. Ela pode ter mudado as taxas: o cálculo já inclui essa diferença.</div>`:""}
+    <section class="card pzCustos" aria-label="Custos que valem para todos os produtos">
+      <div><b class="tit">Custos da sua loja</b><p>Entram na conta de todos os produtos.</p></div>
+      <label>Margem que você quer<span><input id="pzMargem" inputmode="decimal" value="${paraCampo(cfg.margem ?? MARGEM_PADRAO)}"> %</span></label>
+      <label class="${cfg.imposto_pct==null?"falta":""}">Imposto sobre a venda<span><input id="pzImposto" inputmode="decimal" value="${paraCampo(cfg.imposto_pct)}" placeholder="falta"> %</span></label>
+      <label>Embalagem por pedido<span>R$ <input id="pzEmb" inputmode="decimal" value="${paraCampo(cfg.embalagem)}" placeholder="0,00"></span></label>
+      ${canais.map(k=>k==="mercado_livre"
+        ? `<div class="lido">Ads do Mercado Livre<b>${d.ads_ml_30d==null?"sem acesso":brl(d.ads_ml_30d)}</b><small id="pzAds-${k}"></small></div>`
+        : `<label>Ads ${k==="shopee"?"da Shopee":"do TikTok"} por mês<span>R$ <input class="pzAds" data-k="${k}" inputmode="decimal" value="${paraCampo(cfg.ads_gasto?.[k])}" placeholder="0,00"></span><small id="pzAds-${k}"></small></label>`).join("")}
+    </section>
+    <div class="pzFiltros"><div class="chips" id="pzChips"></div><input class="busca" id="pzBusca" placeholder="Buscar por produto ou SKU" aria-label="Buscar por produto ou SKU" value="${esc(PRECOS.busca)}"></div>
+    <div class="pzLista"><div class="pzCab" aria-hidden="true"><span>Produto</span><span>Custo</span><span class="pzCols"><i>Canal</i><i>Preço hoje</i><i>O canal fica com</i><i>Sobra para você</i><i>Mínimo</i><i>Ideal</i></span></div><div id="pzLinhas"></div></div>
+    <details class="card pzSim"><summary><b class="tit">Simular um produto que você ainda não vende</b></summary><div id="pzSimCorpo"></div></details>`;
 
-    document.querySelectorAll(".edt").forEach(i=>i.onchange=async()=>{
-      const r=await acaoApi("regras_preco_definir",{ produto_id:i.dataset.id, canal:i.dataset.canal||"mercado_livre", [i.dataset.campo]: i.value===""?null:+i.value });
-      if(!r.success) alert(humano(r.error)); else carregaPrec();
+  const textoAds = ()=>canais.forEach(k=>{ const el = document.getElementById("pzAds-"+k); if(!el) return; const v = M.ads(k), rec = d.receita_30d[k]||0;
+    el.textContent = !rec ? "sem vendas em 30 dias" : v ? `${pctBR(v)} do que você vendeu: cada R$ 1 de Ads para ${brl(rec/(M.gastoAds(k)))} em vendas` : k==="mercado_livre" ? "nos últimos 30 dias" : `${NOMES[k][0]} não informa o gasto: digite aqui`; });
+
+  const linhaAnuncio = (g,a) => {
+    const id = chaveAnuncio(a), custo = g.p?.custo ?? null, tag = `${ico(a.canal,16)} <span>${NOMES[a.canal][0]}</span>`;
+    const promo = a.preco_cheio ? `<small>em promoção, cheio ${brl(a.preco_cheio)}</small>` : a.ativo ? "" : "<small>pausado</small>";
+    if(!a.taxa) return `<div class="pzAn"><div class="pzCols"><span class="pzCanal">${tag}</span><span data-r="Preço hoje">${brl(a.preco)}${promo}</span><span class="pzEspera">consultando a taxa…</span></div></div>`;
+    const x = M.conta(a,a.preco,custo), tem = custo!=null, min = tem?M.precoPara(a,custo,0):null, ideal = tem?M.ideal(a,custo):null;
+    const cor = !tem ? "" : x.sobra<0 ? "ruim" : x.margem<M.alvo-0.0005 ? "medio" : "bom";
+    return `<div class="pzAn" data-an="${esc(id)}" data-canal="${a.canal}"><div class="pzCols">
+        <span class="pzCanal">${tag}</span>
+        <span data-r="Preço hoje"><b>${brl(a.preco)}</b>${promo}</span>
+        <span data-r="O canal fica com">${brl(x.canal)}<small>${pctBR(a.preco?x.canal/a.preco:0,0)} do preço</small></span>
+        <span data-r="Sobra para você" class="pzSobra ${cor}">${tem?`<b>${brl(x.sobra)}</b><small>${x.sobra<0?"prejuízo, ":""}${pctBR(x.margem)}</small>`:`<b>${brl(x.sobra)}</b><small>antes do custo</small>`}</span>
+        <span data-r="Mínimo">${tem?(min==null?"não fecha":brl(min)):"—"}</span>
+        <span data-r="Ideal" class="pzIdeal">${tem?(ideal==null?"<small>os percentuais não deixam essa margem</small>":`<b>${brl(ideal)}</b>`):"—"}</span>
+        <button class="pzAbre link" aria-expanded="false">Ver a conta</button></div><div class="pzConta" hidden></div></div>`;
+  };
+  const SIT = { prejuizo:["prejuízo","ruim"], abaixo:["abaixo da margem","est"], semcusto:["falta o custo",""], ok:["na margem","ok"] };
+  const linha = g => `<article class="pzProd" data-g="${esc(g.id)}">
+      <div class="pzNome"><b>${esc(g.nome)}</b><small>${g.p?esc(g.p.sku):"fora do cadastro"} <span class="pill ${SIT[g.sit][1]}" ${SIT[g.sit][1]?"":'style="background:var(--p2);color:var(--t2)"'}>${SIT[g.sit][0]}</span></small></div>
+      <div class="pzCusto">${g.p?`<label><span class="rot">Custo</span>R$ <input class="edt" inputmode="decimal" value="${paraCampo(g.p.custo)}" placeholder="digite" aria-label="Custo de ${esc(g.nome)}"></label>`:`<small>importe em Produtos</small>`}</div>
+      <div class="pzCanais">${g.l.map(a=>linhaAnuncio(g,a)).join("")}</div></article>`;
+
+  const chips = ()=>{
+    const n = k => lista.filter(g=>g.sit===k).length;
+    document.getElementById("pzChips").innerHTML = [["todos","Todos",lista.length],["prejuizo","Dando prejuízo",n("prejuizo")],["abaixo","Abaixo da margem",n("abaixo")],["semcusto","Falta o custo",n("semcusto")],["ok","Na margem",n("ok")]]
+      .map(([k,t,q])=>`<button class="chip ${PRECOS.filtro===k?"atv":""}" aria-pressed="${PRECOS.filtro===k}" data-f="${k}">${t} (${q})</button>`).join("");
+    document.querySelectorAll("#pzChips .chip").forEach(b=>b.onclick=()=>{ PRECOS.filtro=b.dataset.f; chips(); desenha(); });
+  };
+  const desenha = ()=>{
+    const q = PRECOS.busca.trim().toLowerCase();
+    const v = lista.filter(g=>(PRECOS.filtro==="todos"||g.sit===PRECOS.filtro) && (!q || (g.nome+" "+(g.p?.sku||"")).toLowerCase().includes(q)));
+    const el = document.getElementById("pzLinhas");
+    el.innerHTML = v.length ? v.map(linha).join("") : `<p class="vazio" style="padding:18px">Nenhum produto nesse filtro.</p>`;
+    el.querySelectorAll(".pzProd").forEach(liga);
+  };
+  const acha = art => lista.find(g=>g.id===art.dataset.g);
+  const refaz = art => { const g = acha(art); g.sit = situacao(g); const novo = document.createElement("div"); novo.innerHTML = linha(g); const n = novo.firstElementChild; art.replaceWith(n); liga(n); chips(); return n; };
+
+  function liga(art){
+    const g = acha(art), inp = art.querySelector(".pzCusto input");
+    if(inp){
+      inp.onkeydown = e=>{ if(e.key==="Enter"){ e.preventDefault(); const t = [...document.querySelectorAll(".pzCusto input")], prox = t[t.indexOf(inp)+1]; inp.blur(); if(prox){ prox.focus(); prox.select(); } } };
+      inp.onchange = async()=>{
+        const v = numeroBR(inp.value); if(Number.isNaN(v) || v<0){ inp.setAttribute("aria-invalid","true"); return toast("Digite o custo só com números, por exemplo 12,50."); }
+        const r = await acaoApi("produto_campos", { id:g.p.id, custo:v });
+        if(!r.success){ inp.setAttribute("aria-invalid","true"); return toast(humano(r.error)); }
+        g.p.custo = v; const foco = document.activeElement, n = refaz(art);
+        if(foco===document.body) n.querySelector(".pzCusto input")?.classList.add("salvo");
+      };
+    }
+    art.querySelectorAll(".pzAbre").forEach(b=>b.onclick=()=>{
+      const box = b.closest(".pzAn"), det = box.querySelector(".pzConta"), abre = det.hidden;
+      det.hidden = !abre; b.setAttribute("aria-expanded",abre); b.textContent = abre?"Fechar":"Ver a conta";
+      if(abre) recibo(det, g, g.l.find(a=>chaveAnuncio(a)===box.dataset.an && a.canal===box.dataset.canal), art);
     });
-    const aplicar = async(b)=>{
-      const canal=b.dataset.canal||"mercado_livre";
-      if(!confirm("Mudar o preço do "+b.dataset.id+" para "+brl(+b.dataset.preco)+" no "+humano(canal)+"?")) return;
-      b.disabled=true; const t=b.textContent; b.textContent="aplicando…";
-      const r=await acaoApi("atualizar_preco",{ item_id:b.dataset.id, preco:+b.dataset.preco, canal });
-      b.disabled=false; b.textContent=t;
-      r.success? carregaPrec() : alert(humano(r.error));
+  }
+
+  function recibo(det, g, a, art){
+    const custo = g.p?.custo ?? null, regra = d.regras[chaveAnuncio(a)] || {}, ideal = custo!=null ? M.ideal(a,custo) : null, dica = M.dica(a,custo);
+    det.innerHTML = `<div class="pzRec"><div class="pzPapel" id="rc"></div><div class="pzLado">
+        <label class="lb">Testar outro preço<span class="pzTesta">R$ <input inputmode="decimal" class="testa" value="${paraCampo((ideal ?? a.preco).toFixed(2))}"></span></label>
+        <p class="pzTxt" aria-live="polite"></p>
+        ${dica?`<p class="alerta" style="margin:10px 0">A <b>${brl(dica.p)}</b> sobraria ${brl(dica.ganho)} <b>a mais</b> do que hoje, porque a cobrança do canal cai de faixa.</p>`:""}
+        ${a.preco_cheio?`<p class="pzTxt">Este anúncio está em promoção. Para mudar o preço, ajuste a promoção no canal.</p>`:`<button class="btn aplica">Aplicar este preço</button>`}
+        <details><summary>Travar o preço para a IA</summary><p class="pzTxt">A IA não vende abaixo do menor nem acima do maior, nem se você pedir no chat.</p>
+          <div class="campos"><label class="lb">Menor preço<input class="busca w100 piso" inputmode="decimal" value="${paraCampo(regra.piso)}" placeholder="${custo!=null&&M.precoPara(a,custo,0)?paraCampo(M.precoPara(a,custo,0).toFixed(2)):"sem trava"}"></label>
+          <label class="lb">Maior preço<input class="busca w100 teto" inputmode="decimal" value="${paraCampo(regra.teto)}" placeholder="sem trava"></label></div><button class="mini trava" style="margin-top:8px">Salvar trava</button></details></div></div>`;
+    const papel = det.querySelector(".pzPapel"), testa = det.querySelector(".testa"), txt = det.querySelector(".pzTxt"), bt = det.querySelector(".aplica");
+    const item = (rot,h,n,menos=true)=>`<tr><td>${rot}</td><td>${menos?(h?"− "+brl(h):"—"):brl(h)}</td><td>${menos?(n?"− "+brl(n):"—"):brl(n)}</td></tr>`;
+    const pinta = ()=>{
+      const p = numeroBR(testa.value), vale = p>0; if(bt) bt.disabled = !vale || Math.abs(p-a.preco)<0.005;
+      const h = M.conta(a,a.preco,custo), n = M.conta(a,vale?p:a.preco,custo);
+      const regraTaxa = x=>`<small>${paraCampo(x.taxaPct)}%${x.taxaFixa?" + "+brl(x.taxaFixa):""}</small>`;
+      papel.innerHTML = `<table><thead><tr><th>A conta de uma venda</th><th>Hoje</th><th>Testando</th></tr></thead><tbody>
+        ${item("Preço de venda",h.preco,n.preco,false)}<tr><td>Comissão do canal${a.tipo?" ("+a.tipo+")":""}</td><td>− ${brl(h.taxa)}${regraTaxa(h)}</td><td>− ${brl(n.taxa)}${regraTaxa(n)}</td></tr>${h.pedido?item("Proteção de envio, por pedido",h.pedido,n.pedido):""}
+        ${h.frete||n.frete?item(a.frete_real!=null?`Frete que você paga (média de ${a.vendas_frete} venda${a.vendas_frete>1?"s":""})`:"Frete que você paga",h.frete,n.frete):""}
+        ${item(d.config.imposto_pct==null?"Imposto (falta informar)":"Imposto",h.imposto,n.imposto)}${item("Ads",h.ads,n.ads)}${item("Embalagem",h.embalagem,n.embalagem)}${item(custo==null?"Custo do produto (falta informar)":"Custo do produto",custo||0,custo||0)}
+        </tbody><tfoot><tr><td>${custo==null?"Sobra antes do custo":"Sobra para você"}</td><td class="${h.sobra<0?"ruim":""}">${brl(h.sobra)}<small>${pctBR(h.margem)}</small></td><td class="${n.sobra<0?"ruim":""}">${brl(n.sobra)}<small>${pctBR(n.margem)}</small></td></tr></tfoot></table>
+        ${a.canal==="tiktok"?`<p class="pzTxt">Taxa do TikTok estimada pela tabela geral.</p>`:""}`;
+      const dif = n.sobra-h.sobra;
+      txt.textContent = !vale ? "Digite um preço." : Math.abs(p-a.preco)<0.005 ? "É o preço de hoje." : `Sobram ${brl(Math.abs(dif))} a ${dif>=0?"mais":"menos"} por venda do que hoje.`;
     };
-    document.querySelectorAll(".aplicar,.subirPiso").forEach(b=>b.onclick=()=>aplicar(b));
+    testa.oninput = pinta; pinta();
+    if(bt) bt.onclick = async()=>{
+      const p = numeroBR(testa.value), n = M.conta(a,p,custo);
+      if(!await pedeConfirmacao(`Mudar o preço ${noCanal(a.canal)} de ${brl(a.preco)} para ${brl(p)}?\n\n${g.nome}\n\n${custo==null?"O custo deste produto não foi informado, então não dá para saber se sobra.":n.sobra<0?`Atenção: nesse preço você perde ${brl(-n.sobra)} por venda.`:`Sobram ${brl(n.sobra)} por venda (${pctBR(n.margem)}).`}`,"Mudar o preço")) return;
+      bt.disabled = true; bt.textContent = "Aplicando…";
+      const r = await acaoApi("atualizar_preco", { item_id:a.anuncio_id, variacao_id:a.variacao_id, preco:p, canal:a.canal });
+      if(!r.success){ bt.disabled = false; bt.textContent = "Aplicar este preço"; return toast(humano(r.error)); }
+      a.preco = p; refaz(art); toast(`Preço ${noCanal(a.canal)} mudou para ${brl(p)}.`,"ok");
+    };
+    det.querySelector(".trava").onclick = async()=>{
+      const piso = numeroBR(det.querySelector(".piso").value), teto = numeroBR(det.querySelector(".teto").value);
+      if(Number.isNaN(piso)||Number.isNaN(teto)) return toast("Use só números na trava, por exemplo 49,90.");
+      if(piso!=null && teto!=null && piso>teto) return toast("O menor preço está acima do maior.");
+      const r = await acaoApi("regras_preco_definir", { produto_id:chaveAnuncio(a), canal:a.canal, piso, teto });
+      if(!r.success) return toast(humano(r.error));
+      d.regras[chaveAnuncio(a)] = { piso, teto }; toast("Trava salva.","ok");
+    };
+  }
+
+  // custos da loja: salvou, refaz a conta de todo mundo
+  const salvaCustos = async inp => {
+    const le = id => numeroBR(document.getElementById(id).value);
+    const margem = le("pzMargem"), imposto = le("pzImposto"), embalagem = le("pzEmb"), ads = Object.fromEntries([...corpo.querySelectorAll(".pzAds")].map(i=>[i.dataset.k,numeroBR(i.value)]));
+    const ruim = [margem,imposto,embalagem,...Object.values(ads)].some(v=>Number.isNaN(v)||v<0) || margem>=90 || imposto>=60;
+    inp.toggleAttribute("aria-invalid",ruim); if(ruim) return toast("Confira os números: use vírgula para os centavos, por exemplo 6,5.");
+    const r = await acaoApi("config_loja", { set:{ imposto_pct:imposto, precos:{ margem, embalagem, ads_gasto:ads } } });
+    if(!r.success) return toast(humano(r.error));
+    Object.assign(d.config,{ margem, imposto_pct:imposto, embalagem, ads_gasto:ads });
+    M = motorDePreco(d); lista.forEach(g=>g.sit=situacao(g)); lista.sort((a,b)=>ORDEM[a.sit]-ORDEM[b.sit] || a.nome.localeCompare(b.nome,"pt-BR",{numeric:true}));
+    inp.closest("label").classList.remove("falta"); textoAds(); chips(); desenha(); simula(); toast("Conta refeita para todos os produtos.","ok");
   };
-  carregaPrec();
-  document.getElementById("pRecalc").onclick = ()=>{ carregaPrec(); calc(); };
+  corpo.querySelectorAll(".pzCustos input").forEach(i=>i.onchange=()=>salvaCustos(i));
+  document.getElementById("pzBusca").oninput = e=>{ PRECOS.busca = e.target.value; desenha(); };
+
+  // simulador: mesma conta, com a taxa típica dos anúncios que a loja já tem
+  const taxaML = (()=>{ const l = d.anuncios.filter(a=>a.canal==="mercado_livre"&&a.taxa).map(a=>a.taxa[0].pct).sort((x,y)=>x-y); return l.length ? l[Math.floor(l.length/2)] : 14; })();
+  document.getElementById("pzSimCorpo").innerHTML = `<div class="pzSimGrade"><div class="campos">
+      <label class="lb">Custo do produto (R$)<input id="smCusto" class="busca w100" inputmode="decimal" placeholder="ex.: 28,50"></label>
+      <label class="lb">Canal<select id="smCanal" class="busca w100">${Object.keys(NOMES).map(k=>`<option value="${k}" ${k===canais[0]?"selected":""}>${NOMES[k][0]}</option>`).join("")}</select></label>
+      <label class="lb ml">Comissão do Mercado Livre (%)<input id="smTaxa" class="busca w100" inputmode="decimal" value="${paraCampo(taxaML)}"></label>
+      <label class="lb ml">Frete que você paga (R$)<input id="smFrete" class="busca w100" inputmode="decimal" placeholder="0,00"></label></div><div id="smRes"></div></div>
+    <div class="ml" id="smEnvio"><h2>Comparar formas de envio no Mercado Livre</h2><div class="campos" style="max-width:620px">
+      <label class="lb">Peso com embalagem (g)<input id="eP" inputmode="numeric" class="busca w100" placeholder="ex.: 350"></label><label class="lb">Medidas (cm)<input id="eD" class="busca w100" placeholder="ex.: 25x18x6"></label></div>
+      <button class="mini" id="eBtn" style="margin-top:10px">Comparar no preço ideal</button><div id="eRes"></div></div>`;
+  let sim = null;
+  function simula(){
+    const custo = numeroBR(document.getElementById("smCusto").value), k = document.getElementById("smCanal").value, el = document.getElementById("smRes");
+    corpo.querySelectorAll(".pzSim .ml").forEach(x=>x.hidden = k!=="mercado_livre");
+    if(!(custo>0)){ sim = null; el.innerHTML = `<p class="vazio">Digite o custo para ver o preço mínimo e o ideal.</p>`; return; }
+    const tabela = k==="mercado_livre" ? [{ ate:null, pct:numeroBR(document.getElementById("smTaxa").value)||0, fixo:0 }] : d.tabelas[k];
+    const a = { canal:k, preco:0, taxa:tabela, frete:null, frete_real:k==="mercado_livre"?numeroBR(document.getElementById("smFrete").value)||0:0 };
+    const min = M.precoPara(a,custo,0), ideal = M.ideal(a,custo);
+    if(ideal==null){ sim = null; el.innerHTML = `<p class="vazio">Com essa margem e esses percentuais nenhum preço fecha a conta. Diminua a margem.</p>`; return; }
+    const x = M.conta(a,ideal,custo); sim = { custo, ideal, taxa:a.taxa[0].pct };
+    el.innerHTML = `<div class="numeros pzSimNum"><div><div class="lbl">Preço mínimo</div><div class="val">${brl(min)}</div><div class="sub">não ganha nem perde</div></div><div><div class="lbl">Preço ideal</div><div class="val" style="color:var(--n)">${brl(ideal)}</div><div class="sub">sobram ${brl(x.sobra)} (${pctBR(x.margem)})</div></div></div>
+      <p class="pzTxt">No preço ideal o canal fica com ${brl(x.canal)}${x.imposto?`, o imposto leva ${brl(x.imposto)}`:""}${x.ads?`, o Ads ${brl(x.ads)}`:""}${x.embalagem?` e a embalagem ${brl(x.embalagem)}`:""}.</p>`;
+  }
+  ["smCusto","smCanal","smTaxa","smFrete"].forEach(id=>document.getElementById(id).oninput=simula);
+  document.getElementById("eBtn").onclick = async()=>{
+    const out = document.getElementById("eRes"); if(!sim) return out.innerHTML = `<p class="vazio">Digite o custo do produto primeiro.</p>`;
+    out.innerHTML = `<p class="vazio carregando">Consultando o Mercado Livre…</p>`;
+    const r = await acaoApi("frete_modalidades", { preco:sim.ideal, peso_g:numeroBR(document.getElementById("eP").value)||0, dims:document.getElementById("eD").value });
+    if(!r.success) return out.innerHTML = `<p class="vazio" style="color:var(--no)">${esc(humano(r.error))}</p>`;
+    const l = r.resultado.modalidades.filter(m=>m.disponivel); if(!l.length) return out.innerHTML = `<p class="vazio">Nenhuma modalidade disponível para sua conta.</p>`;
+    const melhor = Math.min(...l.map(m=>m.frete));
+    out.innerHTML = `<table class="tabela" style="max-width:620px;margin-top:10px"><tr><th>Modalidade</th><th style="text-align:right">Frete por venda</th></tr>${l.map(m=>`<tr><td>${esc(m.nome)}${m.frete===melhor?' <span class="pill ok">mais barata</span>':""}</td><td style="text-align:right">${brl(m.frete)}</td></tr>`).join("")}</table><p class="pzTxt">Preço usado: ${brl(sim.ideal)}. No Full o ML também cobra armazenagem, que não entra aqui.</p>`;
+  };
+  textoAds(); chips(); desenha(); simula();
 }
 
 // ── Fale com a IA ──
@@ -2847,7 +3144,7 @@ async function enviarChat(){
   const inp = document.getElementById("chatIn"), box = document.getElementById("chatMsgs");
   const txt = (inp.value||"").trim(); if(!txt) return;
   inp.value = ""; HIST.push({role:"user",content:txt});
-  box.innerHTML = bolhas(`<div class="bub ai" style="opacity:.7">⚙ trabalhando na sua loja…</div>`);
+  box.innerHTML = bolhas(`<div class="bub ai" style="opacity:.7">Trabalhando na sua loja…</div>`);
   box.scrollTop = box.scrollHeight;
   const { data:{ session } } = await sb.auth.getSession();
   let resp;
@@ -2858,8 +3155,8 @@ async function enviarChat(){
       body: JSON.stringify({ mensagens: HIST })
     });
     let d; try { d = await r.json(); } catch(_) { d = null; }
-    resp = (d && d.success) ? d.resposta : "Ops: " + msgErro(d, r);
-  }catch(_){ resp = "Ops, falha de conexão — tenta de novo?"; }
+    resp = (d && d.success) ? d.resposta : "Não deu certo: " + msgErro(d, r);
+  }catch(_){ resp = "Falha de conexão. Tente de novo."; }
   HIST.push({role:"assistant",content:resp});
   const box2 = document.getElementById("chatMsgs");
   if(box2){ box2.innerHTML = bolhas(); box2.scrollTop = box2.scrollHeight; }
@@ -2869,10 +3166,10 @@ function viewAds(c){
   c.innerHTML = `
     <div class="cabRel">
       <div style="flex:1 1 300px">
-        <h1 style="margin:0">Anúncio pago</h1>
-        <div class="sub-h1">A pergunta é uma só: o anúncio está pagando ou comendo a margem?</div>
+        <h1 style="margin:0">Ads</h1>
+        <div class="sub-h1">O dinheiro que você põe em anúncio está voltando?</div>
       </div>
-      <button class="mini" id="adsIA" style="background:var(--acc);border-color:var(--acc);color:#FBFAF7">Análise da IA — o que pausar, o que escalar</button>
+      <button class="mini" id="adsIA" style="background:var(--acc);border-color:var(--acc);color:#FBFAF7">Pedir análise da IA</button>
     </div>
     <div class="grid4" id="adskpi" style="margin-top:16px"><div class="card kpi"><p class="vazio">carregando…</p></div></div>
     <div id="adsNotas"></div>
@@ -2991,17 +3288,19 @@ function viewAds(c){
 
     t.querySelectorAll(".mlCamp").forEach(b=>b.onclick = async()=>{
       const liga = b.dataset.alvo==="active";
-      if(!confirm(liga?"Reativar esta campanha no Mercado Livre?":"Pausar derruba a exibição na hora. Voltar é imediato, mas o aprendizado do leilão não volta igual. Pausar?")) return;
+      if(!await pedeConfirmacao(liga?"Reativar esta campanha no Mercado Livre?":"Pausar derruba a exibição na hora. Voltar é imediato, mas o aprendizado do leilão não volta igual. Pausar?")) return;
       b.disabled=true;
       const r=await acaoApi("campanha_ajustar",{ id:b.dataset.id, status:b.dataset.alvo, confirmar:true });
       b.disabled=false;
-      r.success? viewAds(document.getElementById("conteudo")) : alert(humano(r.error));
+      r.success? viewAds(document.getElementById("conteudo")) : toast(humano(r.error));
     });
     t.querySelectorAll(".mlOrc").forEach(b=>b.onclick = async()=>{
-      const v = prompt("Novo orçamento diário (R$) — é quanto você aceita gastar POR DIA:");
-      if(!v) return;
-      const r=await acaoApi("campanha_ajustar",{ id:b.dataset.id, orcamento:+String(v).replace(",","."), confirmar:true });
-      r.success? viewAds(document.getElementById("conteudo")) : alert(humano(r.error));
+      formulario("Orçamento da campanha",[{ id:"valor", rot:"Quanto gastar por dia, no máximo (R$)", req:true, largo:true, exemplo:"20,00" }],null,async dados=>{
+        const v = numeroBR(dados.valor); if(!(v>0)) return { erro:"Digite um valor, por exemplo 20,00." };
+        const r = await acaoApi("campanha_ajustar",{ id:b.dataset.id, orcamento:v, confirmar:true });
+        if(!r.success) return { erro:humano(r.error) };
+        toast("Orçamento mudado.","ok"); viewAds(document.getElementById("conteudo"));
+      });
     });
   });
   document.getElementById("adsIA").onclick = async()=>{
@@ -3017,33 +3316,33 @@ function viewAds(c){
       const d = await r.json();
       area.innerHTML = `<div class="card" style="margin-bottom:12px"><b class="tit">Análise da IA</b><div class="bub ai" style="max-width:100%;margin-top:10px">${d.success?fmt(d.resposta):"Ops: "+esc(d.error)}</div></div>`;
     }catch(_){ area.innerHTML=`<div class="card"><p class="vazio">falha de conexão — tenta de novo</p></div>`; }
-    b.disabled=false; b.textContent="Análise da IA — ROAS, o que pausar, o que escalar";
+    b.disabled=false; b.textContent="Pedir análise da IA";
   };
 }
 
 // ── Integrações (formato ERPCB: sidebar, autenticação, sincronizar/reconectar/desconectar, regras) ──
 const REGRAS_CANAL = {
   mercado_livre: [
-    ["Importação automática de pedidos (últimos 30 dias, seg·qua·sex + botão)", "ok"],
+    ["Pedidos chegam sozinhos, 5 vezes por dia", "ok"],
     ["Importar taxas do marketplace por pedido", "ok"],
     ["Importar valor do frete", "ok"],
     ["Cliente real do pedido (nome do comprador)", "ok"],
     ["Etapa pelo status real (importado → concluído / cancelado)", "ok"],
     ["Etiqueta de transporte em ZPL (impressão em lote)", "ok"],
-    ["Tokens renovados automaticamente (conexão não expira)", "ok"],
+    ["Conexão renovada sozinha", "ok"],
     ["Faturamento NF-e direto da fila", "breve"],
   ],
   shopee: [
     ["Importação automática de pedidos", "ok"],
     ["Avaliações respondidas no tom da marca (nota baixa vira alerta)", "ok"],
-    ["Sentinela de saldo de Ads", "ok"],
-    ["Tokens renovados automaticamente", "ok"],
+    ["Aviso de saldo de Ads acabando", "ok"],
+    ["Conexão renovada sozinha", "ok"],
     ["Faturamento NF-e direto da fila", "breve"],
   ],
   tiktok: [
     ["Importação automática de pedidos", "ok"],
     ["Oferta relâmpago sempre no ar (renova 3 dias, mesmos preços)", "ok"],
-    ["Tokens renovados automaticamente", "ok"],
+    ["Conexão renovada sozinha", "ok"],
     ["Faturamento NF-e direto da fila", "breve"],
   ],
 };
@@ -3052,9 +3351,9 @@ function viewCanais(c){
   const cx = Object.fromEntries((d.conexoes||[]).map(x=>[x.plataforma,x]));
   // O que cada canal tem de único — é o argumento pra conectar, não decoração.
   const PITCH = {
-    mercado_livre: "Etiqueta pela API, disputa de catálogo e controle de campanha — só ele tem os três.",
-    shopee: "A única das três com cupom de loja e resposta de avaliação pela API.",
-    tiktok: "A única com promoção relâmpago que se renova sozinha. Quase nenhum sistema fala com ela no Brasil.",
+    mercado_livre: "Traz pedidos, etiquetas, perguntas de clientes, campanhas e a disputa de catálogo.",
+    shopee: "Traz pedidos e devoluções, responde avaliações e cria cupons.",
+    tiktok: "Traz pedidos e renova a promoção relâmpago sozinha.",
   };
   const desenha = ()=>{
     const linha = (k)=>{
@@ -3073,7 +3372,7 @@ function viewCanais(c){
               ${caiu?`<span class="pill ruim">conexão caiu</span>`:`<span class="pill ${on?"ok":"ruim"}" style="background:${on?"var(--nd)":"var(--p2)"};color:${on?"var(--n)":"var(--t2)"}">${on?"conectada":"não conectada"}</span>`}
             </div>
             <div style="font-size:.82rem;color:var(--t2);margin-top:5px" id="itgSub-${k}">
-              ${on?`conectada em ${(conn.conectada_em||"").slice(0,10)}`:caiu?`<span style="color:var(--no)">A plataforma pediu uma nova autorização. Clique em Reconectar e autorize de novo — seus dados continuam aqui.</span>`:PITCH[k]||""}
+              ${on?`conectada em ${dataBR(conn.conectada_em)}`:caiu?`<span style="color:var(--no)">A plataforma pediu uma nova autorização. Clique em Reconectar e autorize de novo — seus dados continuam aqui.</span>`:PITCH[k]||""}
             </div>
           </div>
           <div style="display:flex;gap:8px;align-items:center;flex:none">
@@ -3082,21 +3381,12 @@ function viewCanais(c){
             ${on?`<button class="mini itgDesc" data-k="${k}" style="color:var(--no);border-color:#A33A2A44">Desconectar</button>`:""}
           </div>
         </div>
-        ${k==="mercado_livre"&&on?`
-        <div class="alerta" style="margin:14px 0 0">
-          <b style="color:var(--t)">Duas permissões faltando</b> — cada uma destrava uma parte inteira do sistema.
-          <div style="margin-top:7px;font-size:.83rem">
-            · <b style="color:var(--t)">Comunicações pré e pós-vendas</b> → responder perguntas de quem quer comprar<br>
-            · <b style="color:var(--t)">Faturamento de uma venda</b> → CPF e endereço do comprador, sem os quais a nota não sai
-          </div>
-          <div style="margin-top:8px;font-size:.8rem;color:var(--t3)">Depois de liberar, use Reconectar — a autorização antiga não ganha permissão nova sozinha.</div>
-        </div>`:""}
-        ${on?`<details style="margin-top:12px"><summary style="cursor:pointer;font-size:.8rem;color:var(--t2)">Regras de operação deste canal</summary><div style="margin-top:8px">${regras}</div></details>`:""}
+        ${on?`<details style="margin-top:12px"><summary style="cursor:pointer;font-size:.8rem;color:var(--t2)">O que já funciona neste canal</summary><div style="margin-top:8px">${regras}</div></details>`:""}
       </div>`;
     };
     c.innerHTML = `
       <div class="cabRel"><div>
-        <h1 style="margin:0">Suas contas</h1>
+        <h1 style="margin:0">Integrações</h1>
         <div class="sub-h1">A autorização é feita no site de cada marketplace. Sua senha nunca passa por aqui.</div>
       </div></div>
       <div style="margin-top:16px">${Object.keys(NOMES).map(linha).join("")}</div>`;
@@ -3105,21 +3395,21 @@ function viewCanais(c){
       if(cx[k]?.status!=="conectada") return;
       acaoApi("canal_info",{ plataforma:k }).then(r=>{
         const el=document.getElementById("itgSub-"+k); if(!el) return;
-        if(r.success && r.resultado.login) el.textContent = `${r.resultado.login} · conectada em ${(cx[k].conectada_em||"").slice(0,10)}`;
+        if(r.success && r.resultado.login) el.textContent = `${r.resultado.login} · conectada em ${dataBR(cx[k].conectada_em)}`;
       });
     });
     c.querySelectorAll(".itgSync").forEach(sy=>sy.onclick = async()=>{
       sy.disabled=true; sy.textContent="sincronizando…";
       const r=await acaoApi("sincronizar_pedidos");
       sy.disabled=false; sy.textContent="Sincronizar";
-      alert(r.success?`Sincronizado: ${r.resultado.sincronizados} pedido(s)`:humano(r.error));
+      toast(r.success?`Pronto: ${r.resultado.sincronizados} pedido(s) conferidos.`:humano(r.error), r.success?"ok":"");
       CACHE.dados=null;
     });
     c.querySelectorAll(".itgDesc").forEach(de=>de.onclick = async()=>{
       const k=de.dataset.k, [nome]=NOMES[k];
-      if(!confirm(`Desconectar o ${nome}? A loja para de sincronizar esse canal (dá pra reconectar quando quiser).`)) return;
+      if(!await pedeConfirmacao(`Desconectar o ${nome}? A loja para de sincronizar esse canal (dá pra reconectar quando quiser).`)) return;
       const r=await acaoApi("desconectar_canal",{ plataforma:k });
-      if(!r.success) return alert(humano(r.error));
+      if(!r.success) return toast(humano(r.error));
       const { data } = await sb.rpc("sp_painel"); CACHE.painel=data; CACHE.dados=null; shell();
     });
   };
@@ -3134,9 +3424,9 @@ const AJUDA = {
   dashboard: { t:"Dashboard", p:"Quanto você vendeu e quanto sobrou no período.", passos:[
     "A tela abre no <b>Mês atual</b>. Troque para Hoje, 7 dias, 30 dias ou <b>Mês anterior</b>, ou use <b>Personalizado</b> para escolher as datas. Todos os números seguem esse período e o canal.",
     "A faixa da conta vai do faturamento até a sobra: tira a comissão do canal, o frete que você pagou, o custo, o imposto e o Ads.",
-    "Em <b>Configurar custo e imposto</b> você informa o % de cada um. Enquanto faltar um deles, a sobra aparece como parcial.",
+    "Use <b>Preencher custos</b> e <b>Informar imposto</b>. Enquanto faltar um deles, a sobra aparece como parcial.",
     "<b>Lucro venda a venda</b> mostra cada venda. <b>Conciliado</b> é o valor que o marketplace já fechou; <b>estimado</b> usa a tabela do canal até ele fechar.",
-    "Em <b>definir meta</b> você coloca a meta de faturamento do mês e acompanha quanto falta. <b>Exportar CSV</b> baixa os pedidos pra planilha.",
+    "Em <b>Definir meta</b> você coloca quanto quer vender no mês e acompanha o ritmo. <b>Baixar planilha</b> traz as vendas por canal.",
   ]},
   pedidos: { t:"Pedidos", p:"Os pedidos de todos os canais num lugar só, com nota e etiqueta.", passos:[
     "Os pedidos chegam sozinhos várias vezes por dia. Pra puxar agora, clique em <b>Sincronizar</b>.",
@@ -3148,7 +3438,7 @@ const AJUDA = {
   ]},
   etiquetas: { t:"Etiquetas", p:"Ver e imprimir etiquetas na impressora térmica.", passos:[
     "O jeito mais rápido: marque os pedidos em <b>Pedidos</b> e gere as etiquetas de uma vez.",
-    "Se você já tem o código da etiqueta (ZPL), cole aqui ou use <b>Carregar Arquivo</b>.",
+    "Se você já tem o código da etiqueta (ZPL), cole aqui ou use <b>Abrir arquivo</b>.",
     "Escolha o tamanho da etiqueta e a resolução da sua impressora, confira a pré-visualização e clique em <b>Imprimir</b>.",
   ]},
   ia: { t:"Gestão IA", p:"Onde você conversa com a IA e decide o que ela faz sozinha.", passos:[
@@ -3158,11 +3448,12 @@ const AJUDA = {
     "<b>Trabalhando sozinha</b>: ligue o que a IA deve fazer sem você pedir. Tudo começa desligado. As que agem só repõem o que já existia (ex.: renovar uma promoção que venceu); as outras só avisam.",
     "<b>O que a IA fez</b>: o histórico de tudo que ela executou na sua loja.",
   ]},
-  precos: { t:"Precificação", p:"Por quanto vender sem perder dinheiro, e a trava de preço.", passos:[
-    "<b>Calcular preço de venda</b>: informe o custo, o canal e a margem que você quer. A comissão e a embalagem já vêm dos seus pedidos.",
-    "Depois do cálculo aparece <b>Comparar envio no Mercado Livre</b>: com o peso e as medidas da embalagem, ele mostra quanto sobra em cada modalidade e marca a melhor.",
-    "<b>Regras de piso e teto</b>: digite o menor e o maior preço de cada anúncio. A IA não vende abaixo do piso nem acima do teto, nem se você pedir no chat.",
-    "A coluna <b>Situação</b> mostra quem está fora da faixa. O botão embaixo do preço sugerido aplica o preço novo no canal.",
+  precos: { t:"Precificação", p:"Quanto sobra de cada venda e por quanto vender.", passos:[
+    "Em <b>Custos da sua loja</b>, informe a margem que você quer, o imposto, a embalagem e o gasto com Ads da Shopee. O gasto do Mercado Livre vem sozinho.",
+    "Digite o <b>custo</b> de cada produto. Na hora aparecem quanto o canal fica, quanto sobra, o preço <b>mínimo</b> (não ganha nem perde) e o <b>ideal</b> (deixa a margem que você quer).",
+    "<b>Ver a conta</b> mostra cada desconto, linha por linha, e deixa testar outro preço antes de aplicar. Às vezes um preço menor rende mais, porque a taxa cai de faixa: a tela avisa.",
+    "A comissão e o frete do Mercado Livre são os do seu anúncio. Na Shopee é a tabela oficial por faixa de preço, conferida com as suas vendas.",
+    "Em <b>Travar o preço para a IA</b> você define o menor e o maior preço. A IA não passa deles, nem se você pedir no chat.",
   ]},
   ads: { t:"Ads", p:"Se o anúncio pago está dando lucro ou comendo a margem.", passos:[
     "Mostra o que você gastou, quanto vendeu por causa do anúncio, o retorno e quanto do faturamento foi pro Ads, nos últimos 30 dias.",
@@ -3171,9 +3462,9 @@ const AJUDA = {
     "O SmartPlace não mexe em lance nem em verba. A decisão é sua.",
   ]},
   produtos: { t:"Produtos", p:"Seus anúncios nos canais e o cadastro de cada produto.", passos:[
-    "<b>Anúncios nos canais</b>: tudo que está à venda, com preço, estoque e em quais outros canais o produto já está.",
+    "<b>Anúncios em cada canal</b>: tudo que está à venda, com preço, estoque e em quais outros canais o produto já está.",
     "<b>Só os que faltam em outro canal</b> filtra o que dá pra levar adiante. <b>Copiar para</b> monta o anúncio no outro canal; o canal confere e você clica em publicar.",
-    "<b>Cadastro por SKU</b>: um cadastro por produto (não por anúncio), com custo, peso e NCM. O custo entra no cálculo do lucro; o NCM, na nota.",
+    "<b>Seus produtos</b>: um cadastro por produto (não por anúncio), com custo, peso e NCM. O custo entra no cálculo do lucro; o NCM, na nota.",
     "<b>Juntar repetidos</b> encontra o mesmo produto cadastrado uma vez por canal e deixa um só. <b>Importar produtos</b> traz o catálogo da Shopee, do Mercado Livre, do TikTok, do Tiny ou do Bling. Custo e NCM não vêm do marketplace: preencha depois. Anúncio sem SKU recebe um número em sequência (P0001, P0002…) e já fica ligado. <b>Enviar p/</b> cria o anúncio em outro canal, com o mesmo SKU e já vinculado.",
   ]},
   pesquisa: { t:"Pesquisa", p:"O que vende e por quanto, antes de você anunciar.", passos:[
@@ -3201,8 +3492,8 @@ const AJUDA = {
 };
 const AJUDA_INICIO = [
   ["canais","Conecte seus canais","Em Integrações, clique em Conectar e autorize no site do marketplace."],
-  ["produtos","Diga quanto custa cada produto","Em Produtos, no Cadastro por SKU, ou importe do Tiny ou do Bling."],
-  ["dashboard","Informe o seu imposto","No Dashboard, em Configurar custo e imposto. Com custo e imposto, a sobra é a de verdade."],
+  ["produtos","Diga quanto custa cada produto","Em Produtos, importe seus anúncios e digite o custo direto na tabela."],
+  ["dashboard","Informe o seu imposto","No Dashboard, em Informar imposto. Com custo e imposto, a sobra é a de verdade."],
   ["ia","Ligue o que a IA faz sozinha","Na Gestão IA, em Trabalhando sozinha. Tudo começa desligado."],
   ["ia","Peça em português","Na Gestão IA, escreva o que precisa no chat."],
 ];
