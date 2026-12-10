@@ -293,6 +293,28 @@ button:disabled{cursor:not-allowed}
 .pzTesta{display:flex;align-items:center;gap:7px;font-size:1.1rem;color:var(--t)}.pzTesta input{width:130px;font-size:1.2rem;font-weight:600;padding:8px 11px}
 .pzLado .btn{width:100%}.pzLado details{margin-top:16px;border-top:1px solid var(--l);padding-top:12px}.pzLado summary,.pzSim summary{cursor:pointer;font-size:.85rem}
 .pzSim{margin-top:16px;padding:16px 20px}.pzSimGrade{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:14px}.pzSimNum{grid-template-columns:1fr 1fr}
+/* Gestão IA */
+.iaAbas{display:flex;gap:4px;border-bottom:1px solid var(--l2);margin-top:14px}
+.iaAbas button{background:none;border:0;padding:12px 16px;font:500 .95rem var(--sans);color:var(--t2);cursor:pointer;box-shadow:inset 0 -3px 0 transparent}
+.iaAbas button[aria-selected=true]{color:var(--t);font-weight:600;box-shadow:inset 0 -3px 0 var(--n)}
+.iaAbas span{font-size:.76rem;font-weight:600;background:var(--p2);color:var(--t2);padding:2px 8px;border-radius:99px;margin-left:4px}
+.iaPend:not(:empty){margin-top:16px}.iaPend h3,.iaChat h3,.iaTarefas h3,.iaBloco h3{font-size:1rem;font-weight:600;margin-bottom:10px}
+.iaAviso{display:flex;gap:16px;align-items:center;justify-content:space-between;background:var(--p);border:1px solid var(--l2);border-left:4px solid #C08A2A;padding:13px 16px;margin-bottom:8px}
+.iaAviso.urg{border-left-color:var(--no)}.iaAviso.info{border-left-color:var(--l2)}.iaAviso p{font-size:.92rem;line-height:1.45;max-width:80ch}.iaAviso small{font-size:.76rem;color:var(--t3)}.iaAviso .bts{display:flex;gap:8px;flex:none}
+.iaDuas{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}.iaDuas.iguais{grid-template-columns:repeat(2,minmax(0,1fr))}
+.iaDuas .card{padding:18px 20px}
+.iaChat{display:flex;flex-direction:column;min-height:430px}.iaChat #chatMsgs{flex:1;max-height:52vh;overflow-y:auto;margin-bottom:12px}.iaChat .bub{font-size:.92rem}.iaChat .sugs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.iaChat .inpt input{flex:1;min-width:0;background:none;border:0;padding:6px 0;font-size:.95rem}.iaChat .inpt .btn{padding:10px 18px;font-size:.88rem}
+.acx{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--fina);padding:12px 4px;cursor:pointer;font-family:var(--sans);color:var(--t)}
+.acx:hover{background:var(--p2)}.acx span{flex:1;min-width:0}.acx b{display:block;font-size:.9rem;font-weight:600}.acx small{display:block;font-size:.78rem;color:var(--t3);margin-top:2px;line-height:1.35}.acx i{font-style:normal;font-size:1.3rem;color:var(--t3)}
+.acx.rodando i{width:14px;height:14px;font-size:0;border:2px solid var(--l2);border-top-color:var(--n);border-radius:50%;animation:gira .8s linear infinite}
+.iaRes{position:relative;background:var(--g);border:1px solid var(--l2);padding:14px 16px;margin-bottom:12px}.iaRes>.link{position:absolute;top:4px;right:4px;font-size:1.2rem;padding:6px 10px}
+.iaAuto{display:flex;gap:14px;align-items:flex-start;border-top:1px solid var(--fina);padding:13px 0}.iaAuto .tgl{margin:1px 0 0}.iaAuto>div{flex:1;min-width:0}.iaAuto b{font-size:.92rem;font-weight:600;color:var(--t2)}.iaAuto.lig b{color:var(--t)}.iaAuto p{font-size:.82rem;color:var(--t2);line-height:1.4;margin-top:2px}.iaAuto .st{display:block;font-size:.78rem;color:var(--n);margin-top:5px}.iaAuto .st.falhou{color:var(--gold)}
+.iaAuto .modo{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;margin-top:9px;font-size:.82rem;color:var(--t2)}.iaAuto .modo select{background:var(--p);border:1px solid var(--l2);padding:6px 8px;font-family:var(--sans)}
+#iaHist{margin-top:16px}.iaHist{padding:4px 20px 14px}.iaHist h3{font-size:.95rem;font-weight:600;margin:16px 0 4px}.iaHist .ln{display:flex;gap:12px;align-items:baseline;border-top:1px solid var(--fina);padding:10px 0;font-size:.88rem}.iaHist time{flex:none;width:44px;font-size:.78rem;color:var(--t3);font-variant-numeric:tabular-nums}.iaHist .quem{flex:none;width:44px;font-size:.76rem;font-weight:600;color:var(--t2)}.iaHist .quem.ia{color:var(--n)}.iaHist .quieto p{color:var(--t3)}
+@media(max-width:980px){.iaDuas,.iaDuas.iguais{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.iaAbas button{flex:1;padding:13px 6px}.iaAviso{flex-direction:column;align-items:stretch;gap:10px}.iaAviso .bts .mini{flex:1}.iaChat{min-height:0}.iaChat .sugs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.iaDuas .card{padding:16px 14px}}
+
 /* cadastro de produto */
 .pf .card{margin-top:14px;padding:18px 20px}.pf h3{font-size:1rem;font-weight:600;margin-bottom:12px}.pfS{font-size:.82rem;color:var(--t2);line-height:1.45;margin:-6px 0 12px}
 .pfG{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}.pfG.quatro{grid-template-columns:repeat(4,minmax(0,1fr))}.pfG .larga{grid-column:1/-1}
@@ -689,7 +711,7 @@ function shell(){
   const at = document.getElementById("ajudaTela");
   if(at) at.onclick = ()=>{ AJUDA_ALVO = VIEW; VIEW="ajuda"; location.hash=VIEW; shell(); };
   const va = document.getElementById("verAvisos");
-  if(va) va.onclick = ()=>{ VIEW="ia"; location.hash=VIEW; shell(); };
+  if(va) va.onclick = ()=>{ IA_ABA = "hoje"; irPara("ia"); };
   (views[VIEW]||viewDashboard)(document.getElementById("conteudo"));
 }
 
@@ -782,7 +804,7 @@ async function primeirosPassos(d){
     [total>0,"Traga seus produtos","O sistema puxa os anúncios que você já tem.","Importar",()=>{ PROD_ABA="cadastro"; ABRE_IMPORTAR=true; irPara("produtos"); }],
     [temCusto,"Diga quanto custa cada produto",total?`Faltam ${faltam} de ${total}. É o que mostra se você está ganhando ou perdendo.`:"É o que mostra se você está ganhando ou perdendo.","Preencher",()=>{ PROD_ABA="cadastro"; ABRE_FILTRO="semcusto"; irPara("produtos"); }],
     [temImposto,"Informe seu imposto","O percentual que você paga sobre cada venda.","Informar",()=>configuraCustos(cfg)],
-    [(d.automacoes||[]).some(a=>a.ligada),"Escolha o que a IA faz sozinha","Avisos de estoque, devolução e promoção vencendo.","Escolher",()=>irPara("ia")],
+    [(d.automacoes||[]).some(a=>a.ligada),"Escolha o que a IA faz sozinha","Avisos de estoque, devolução e promoção vencendo.","Escolher",()=>{ IA_ABA = "automacoes"; irPara("ia"); }],
   ];
   const feitos = passos.filter(x=>x[0]).length, atual = passos.findIndex(x=>!x[0]);
   if(atual<0) return;
@@ -2329,6 +2351,53 @@ async function testarIA(){
   };
 }
 
+let IA_ABA = "hoje";
+const AUTO_CURTO = {
+  promocao_nunca_vence:"Quando um desconto some ou vai vencer, coloca o mesmo desconto de volta.", relampago:"Quando a relâmpago vence, cria outra com os mesmos preços.",
+  responder_perguntas:"Lê o anúncio e escreve a resposta. Defeito, troca e atraso ficam sempre com você.", avaliacoes:"Responde as avaliações da Shopee. Nota baixa com texto fica para você.",
+  buy_box:"Avisa quando outro vendedor passa à sua frente no catálogo.", perguntas:"Avisa quando tem cliente esperando resposta.", devolucoes:"Avisa antes que acabe o prazo para você responder.",
+  fora_do_ar:"Avisa quando o canal tira um anúncio do ar ou manda para análise.", estoque_baixo:"Avisa quando um anúncio ativo fica com 3 unidades ou menos.", anuncio_100:"Mostra anúncios com poucas fotos, descrição curta ou ficha incompleta.",
+  saldo_ads:"Avisa quando o saldo do Shopee Ads dá para menos de 2 dias.", reputacao:"Avisa quando um indicador chega perto do limite, antes de cair de nível.", resumo:"Junta os números da semana num aviso só.",
+};
+// "50 avaliação(ões) respondida(s)" → "50 avaliações respondidas"
+function plural(t){
+  let um = false;
+  return String(t||"").replace(/(\d[\d.]*)|([\p{L}]+)\((s|ões|es)\)/gu,(m,num,pal,suf)=>{ if(num){ um = num==="1"; return m; } return um ? pal : suf==="ões" ? pal.replace(/ão$/,"ões") : pal+suf; });
+}
+const limpaAviso = t => plural(String(t||"").replace(/\s*\((?:MLB|SH|\d{6,})[^)]*\)/g,"").replace(/\bML:/g,"Mercado Livre:"));
+// O resultado cru lista tudo que deu zero; aqui fica só o que aconteceu.
+function resultadoCurto(t){
+  t = String(t||""); if(/^falhou/i.test(t)) return { falhou:true, texto:"não conseguiu agora, tenta de novo na próxima rodada" };
+  const partes = t.split(" · ").map(p=>{ const m = p.match(/^([^:]{2,20}): (.*)$/), canal = m ? m[1].replace(/^ML$/,"Mercado Livre")+": " : "", l = (m?m[2]:p).split(", ").filter(x=>!/^(0 |nenhum)/i.test(x)); return l.length ? canal+l.join(", ").replace(/não li$/,"não respondeu") : ""; }).filter(Boolean);
+  return { vazio:!partes.length, falhou:partes.length>0 && partes.every(p=>/não respondeu$/.test(p)), texto:plural(partes.join(" · ")).replace("sem registro","sem desconto definido") || "tudo certo, nada a fazer" };
+}
+// aviso → botão que resolve
+function acaoDoAviso(m){
+  const l = [[/sem desconto|sem promoção/i,"Escolher desconto","promocao_geral"],[/conexão .*caiu|reconect/i,"Reconectar","tela:canais"],[/pergunta/i,"Ver perguntas","perguntas_listar"],[/catálogo|piso|prejuízo/i,"Ver preços","tela:precos"],[/unidades ou menos|estoque/i,"Ver produtos","tela:produtos"],[/ads|campanha/i,"Ver Ads","tela:ads"]].find(x=>x[0].test(m||""));
+  return l ? l.slice(1) : null;
+}
+let HIST_FILTRO = "tudo";
+async function historicoIA(loja){
+  const { data, error } = await sb.schema("smartplace").from("acoes_log").select("tipo,descricao,resultado,executada_em").eq("loja_id",loja).order("executada_em",{ ascending:false }).limit(200);
+  const el = document.getElementById("iaHist"); if(!el) return;
+  if(error) return el.innerHTML = `<p class="vazio">Não consegui carregar o histórico: ${esc(humano(error.message))}</p>`;
+  const linhas = data.map(a=>{ const ia = a.tipo==="automacao", [nome,...resto] = a.descricao.split(": "); let t = a.descricao.replace(/^Você pediu: /,""), quieto = false;
+    if(ia && /^(ligada|desligada)/.test(resto.join(": "))) return { ...a, ia:false, t:`Automação ${resto[0].split(" ")[0]}: ${nome}` };
+    if(ia){ const r = resultadoCurto(resto.join(": ")); t = `${nome}: ${r.texto}`; quieto = r.vazio||/estável|em dia$|nada a fazer/.test(r.texto); }
+    else if(a.tipo==="chat") t = t.replace(/^Chat: "(.*)" →.*$/,'Pergunta no chat: "$1"');
+    if(/^0 produto/.test(t)) quieto = true;
+    return { ...a, ia, quieto, t:limpaAviso(t).replace("mercado_livre","Mercado Livre").replace(/\bshopee conectado/,"Shopee conectado").replace(/\btiktok conectado/,"TikTok conectado").replace(/^./,x=>x.toUpperCase()) }; });
+  // registro antigo em dobro: a automação de avaliações também gravava "Você pediu"
+  const dobro = x => !x.ia && /avaliaç(ão|ões) respondid/.test(x.t) && linhas.some(y=>y.ia && /^Responder avaliações/.test(y.t) && Math.abs(new Date(y.executada_em)-new Date(x.executada_em))<60000);
+  const desenha = ()=>{
+    const v = linhas.filter(x=>!dobro(x)).filter(x=>HIST_FILTRO==="tudo" ? !x.quieto : HIST_FILTRO==="ia" ? x.ia : !x.ia), dias = new Map();
+    v.forEach(x=>{ const k = quandoTxt(x.executada_em).split(" ")[0]; if(!dias.has(k)) dias.set(k,[]); dias.get(k).push(x); });
+    el.innerHTML = `<div class="chips" style="margin:0 0 12px">${[["tudo","O que mudou"],["ia","Feito pela IA"],["voce","Feito por você"]].map(([k,t])=>`<button class="chip ${HIST_FILTRO===k?"atv":""}" aria-pressed="${HIST_FILTRO===k}" data-h="${k}">${t}</button>`).join("")}</div>
+      <section class="card iaHist">${[...dias].map(([dia,l])=>`<h3>${dia.replace(/^./,x=>x.toUpperCase())}</h3>${l.map(x=>`<div class="ln ${x.quieto?"quieto":""}"><time>${new Date(x.executada_em).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}</time><span class="quem ${x.ia?"ia":""}">${x.ia?"IA":"Você"}</span><p>${esc(x.t)}${x.resultado==="ok"?"":' <b style="color:var(--no)">não deu certo</b>'}</p></div>`).join("")}`).join("") || `<p class="vazio">Nada aqui ainda.</p>`}</section>`;
+    el.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{ HIST_FILTRO = b.dataset.h; desenha(); });
+  };
+  desenha();
+}
 function viewIA(c){
   const d = CACHE.painel;
   const on = new Set((d.conexoes||[]).filter(x=>x.status==="conectada").map(x=>x.plataforma));
@@ -2353,53 +2422,39 @@ function viewIA(c){
     { acao:"canibalizacao", tit:"Anúncios repetidos", sub:"anúncio seu competindo com anúncio seu", pode:on.size>0 },
   ].filter(a=>a.pode);
 
-  const pendentes = avisosAbertos(d);
-  const selo = a => (a.severidade==="critico"||a.severidade==="urgente")
-    ? `<span class="pill ruim">Urgente</span>` : a.severidade==="info"
-    ? `<span class="pill" style="color:var(--t2);background:var(--p2)">Dica</span>`
-    : `<span class="pill" style="color:var(--gold);background:var(--p2)">Atenção</span>`;
-  const linhaPend = a => `<div class="ev" data-al="${a.id}" style="align-items:flex-start">
-      <span style="flex:none;min-width:62px">${selo(a)}</span>
-      <span style="flex:1;color:var(--t)">${esc(a.mensagem)}<br><small style="color:var(--t3)">${quandoTxt(a.quando)}</small></span>
-      <button class="mini feito" data-id="${a.id}" style="flex:none">Feito</button></div>`;
-  const feed = (d.acoes||[]).filter(a=>!/nada a fazer|não conectad/i.test(a.descricao||"")).slice(0,10).map(a=>`<div class="ev"><span class="t" style="min-width:86px">${quandoTxt(a.quando)}</span><span>${esc(a.descricao)} ${a.resultado==="ok"?"<b style='color:var(--n)'>✓</b>":"⚠"}</span></div>`).join("")
-    || "<p class='vazio'>Quando a IA fizer algo na sua loja, aparece aqui.</p>";
+  const pendentes = avisosAbertos(d).sort((a,b)=>avisoUrgente(b)-avisoUrgente(a));
+  const linhaPend = a => { const faz = acaoDoAviso(a.mensagem), urg = avisoUrgente(a);
+    return `<div class="iaAviso ${urg?"urg":a.severidade==="info"?"info":""}" data-al="${a.id}"><div><p>${urg?"<b>Urgente.</b> ":""}${esc(limpaAviso(a.mensagem))}</p><small>${quandoTxt(a.quando)}</small></div>
+      <div class="bts">${faz?`<button class="mini prim fazAviso" data-faz="${faz[1]}">${faz[0]}</button>`:""}<button class="mini feito" data-id="${a.id}">Já resolvi</button></div></div>`; };
+  const ligadas = (d.automacoes||[]).filter(a=>a.ligada && a.tipo!=="pedidos").length;
 
   c.innerHTML = `
     <div class="cabRel"><div>
       <h1 style="margin:0">Gestão IA</h1>
-      <div class="sub-h1">Peça em português. A IA mostra o que vai fazer e espera seu sim — nada de preço muda sozinho.</div>
+      <div class="sub-h1">Peça em português. Antes de mudar qualquer coisa, a IA mostra o que vai fazer e espera o seu sim.</div>
     </div></div>
     ${on.size?"":`<div class="alerta" style="margin-top:16px">Conecte um canal em <b>Integrações</b> para a IA começar a trabalhar na sua loja.</div>`}
-    <div class="colunas" style="margin-top:4px;grid-template-columns:1.35fr 1fr">
-    <div>
-      <h2>Converse com a IA</h2>
-      <div class="card chat">
-        <div class="chat" id="chatMsgs" style="max-height:42vh;overflow-y:auto">${bolhas()}</div>
-        <div class="inpt"><input id="chatIn" placeholder="Peça o que precisar da sua loja" aria-label="Mensagem para a IA" style="flex:1;background:none;border:0;padding:4px 0;font-size:.86rem">
-          <button class="btn" id="chatSend" style="padding:8px 16px;font-size:.85rem">Enviar</button></div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap">${sugestoes.map(s=>`<button class="chip sug" style="font-size:.74rem;padding:5px 10px">${esc(s)}</button>`).join("")}</div>
-      </div>
+    <div class="iaAbas" role="tablist">${[["hoje","Hoje",pendentes.length],["automacoes","Automações",ligadas],["historico","Histórico",0]].map(([k,t,n])=>`<button role="tab" id="aba-${k}" aria-controls="ia-${k}" data-aba="${k}">${t}${n?` <span id="n-${k}">${n}${k==="automacoes"?" ligadas":""}</span>`:""}</button>`).join("")}</div>
 
-      <h2>Precisa de você${pendentes.length?` · ${pendentes.length}`:""}</h2>
-      <div class="card feed" id="iaPend">${pendentes.length ? pendentes.map(linhaPend).join("") : "<p class='vazio'>Nada esperando você agora.</p>"}</div>
+    <div role="tabpanel" id="ia-hoje" aria-labelledby="aba-hoje">
+      <section id="iaPend" class="iaPend">${pendentes.length ? `<h3>Precisa de você</h3>`+pendentes.map(linhaPend).join("") : ""}</section>
       <div id="iaPerg"></div>
+      <div class="iaDuas">
+        <section class="card iaChat"><h3>Converse com a IA</h3>
+          <div class="chat" id="chatMsgs">${bolhas()}</div>
+          <div class="sugs">${sugestoes.map(s=>`<button class="chip sug">${esc(s)}</button>`).join("")}</div>
+          <div class="inpt"><input id="chatIn" placeholder="Peça o que precisar da sua loja" aria-label="Mensagem para a IA"><button class="btn" id="chatSend">Enviar</button></div></section>
+        ${acoes.length?`<section class="card iaTarefas"><h3>Tarefas de um clique</h3><div id="acxSaida"></div>
+          ${acoes.map(a=>`<button class="acx" data-acao="${a.acao}"><span><b>${esc(a.tit)}</b><small>${esc(a.sub)}</small></span><i aria-hidden="true">›</i></button>`).join("")}</section>`:""}
+      </div></div>
 
-      ${acoes.length?`<h2>Faça agora</h2>
-      <div class="card" style="padding:4px 18px">${acoes.map(a=>`<div style="display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--fina)">
-          <div style="flex:1;min-width:0"><b style="font-size:.86rem">${esc(a.tit)}</b><div style="font-size:.75rem;color:var(--t3)">${esc(a.sub)}</div></div>
-          <button class="mini acx" data-acao="${a.acao}" style="flex:none">${a.acao==="copiar"?"Abrir":"Fazer"}</button></div>`).join("")}</div>
-      <div id="acxSaida"></div>`:""}
-    </div>
+    <div role="tabpanel" id="ia-automacoes" aria-labelledby="aba-automacoes" hidden><div id="autoLista"><p class="vazio carregando">Carregando as automações…</p></div></div>
+    <div role="tabpanel" id="ia-historico" aria-labelledby="aba-historico" hidden><div id="iaHist"><p class="vazio carregando">Carregando o histórico…</p></div></div>`;
 
-    <div>
-      <h2>Trabalhando sozinha</h2>
-      <div style="font-size:.8rem;color:var(--t2);margin:-4px 0 10px">Ligue o que a IA deve fazer sem você pedir. As que <b>agem</b> só repõem o que já existia; as outras só avisam.</div>
-      <div class="card" style="padding:4px 20px" id="autoLista"><p class="vazio">carregando automações…</p></div>
-      <h2>O que a IA fez</h2>
-      <div class="card feed">${feed}</div>
-    </div>
-    </div>`;
+  const abre = k => { IA_ABA = k; c.querySelectorAll("[role=tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.aba===k)); c.querySelectorAll("[role=tabpanel]").forEach(p=>p.hidden = p.id!=="ia-"+k); if(k==="historico") historicoIA(d.loja.id); };
+  c.querySelectorAll("[role=tab]").forEach(b=>b.onclick=()=>abre(b.dataset.aba));
+  abre(IA_AUTO ? "hoje" : IA_ABA);
+  c.querySelectorAll(".fazAviso").forEach(b=>b.onclick=()=>{ const f = b.dataset.faz; if(f.startsWith("tela:")) return irPara(f.slice(5)); const t = c.querySelector(`.acx[data-acao="${f}"]`); if(t) t.click(); });
 
   document.getElementById("chatSend").onclick = enviarChat;
   document.getElementById("chatIn").onkeydown = e=>{ if(e.key==="Enter") enviarChat(); };
@@ -2411,11 +2466,13 @@ function viewIA(c){
     d.alertas = (d.alertas||[]).filter(a=>String(a.id)!==b.dataset.id);
     b.closest("[data-al]").remove();
     marcaAvisos();
-    if(!document.querySelector("#iaPend [data-al]")) document.getElementById("iaPend").innerHTML = "<p class='vazio'>Nada esperando você agora.</p>";
+    const sobram = document.querySelectorAll("#iaPend [data-al]").length, n = document.getElementById("n-hoje");
+    if(n) sobram ? n.textContent = sobram : n.remove();
+    if(!sobram) document.getElementById("iaPend").innerHTML = "";
   });
 
   const saida = document.getElementById("acxSaida");
-  const mostra = (titulo, html) => { if(saida){ saida.innerHTML = `<div class="card" style="margin:12px 0 4px"><b class="tit">${titulo}</b><div style="margin-top:10px">${html}</div></div>`; saida.scrollIntoView({behavior:"smooth",block:"nearest"}); } };
+  const mostra = (titulo, html) => { if(saida){ saida.innerHTML = `<div class="iaRes"><button class="link" aria-label="Fechar resultado">×</button><b class="tit">${titulo}</b><div style="margin-top:10px">${html}</div></div>`; saida.querySelector(".iaRes > .link").onclick = ()=>{ saida.innerHTML = ""; }; saida.scrollIntoView({ block:"nearest", behavior:"smooth" }); saida.scrollIntoView({behavior:"smooth",block:"nearest"}); } };
   const falha = erro => mostra("Não deu certo", `<p style="font-size:.88rem;color:var(--no);margin:0">${esc(humano(erro))}</p>`);
   const dinheiro = v => v==null ? "—" : "R$ " + Number(v).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
   const lin = (rot, val, ruim) => `<div class="ev"><span style="flex:1">${rot}</span><b style="color:${ruim?"var(--no)":"var(--t)"}">${val}</b></div>`;
@@ -2423,8 +2480,7 @@ function viewIA(c){
   c.querySelectorAll(".acx").forEach(b=>b.onclick = async()=>{
     const acao = b.dataset.acao;
     if(acao==="copiar"){ PROD_ABA="anuncios"; VIEW="produtos"; location.hash=VIEW; return shell(); }
-    const antes = b.textContent;
-    const chama = async (params)=>{ b.disabled=true; b.textContent="…"; try{ return await acaoApi(acao, params); } finally { b.disabled=false; b.textContent=antes; } };
+    const chama = async (params)=>{ b.disabled=true; b.classList.add("rodando"); try{ return await acaoApi(acao, params); } finally { b.disabled=false; b.classList.remove("rodando"); } };
 
     if(acao==="saude_loja"){
       mostra("Saúde da loja", "<p class='vazio' style='margin:0'>Conferindo canal por canal — pode levar até 1 minuto…</p>");
@@ -2541,40 +2597,25 @@ function viewIA(c){
     const el = document.getElementById("autoLista"); if(!el) return;
     const r = await acaoApi("automacoes_listar", {});
     if(!r.success){ el.innerHTML = `<p class="vazio">${esc(humano(r.error))}</p>`; return; }
-    const FREQ = { "15min":"a cada 15 min", "6h":"a cada 6h", diaria:"todo dia", semanal:"toda semana" };
-    const grupos = ["Preço e promoções","Atendimento","Anúncios e estoque","Relatórios"];
+    const FREQ = { "15min":"a cada 15 minutos", "6h":"a cada 6 horas", diaria:"todo dia", semanal:"toda semana" };
     // automação de canal que a loja não tem só confunde: some até conectar
     const DE_CANAL = { relampago:["tiktok"], buy_box:["mercado_livre"], responder_perguntas:["mercado_livre"], perguntas:["mercado_livre","shopee"], avaliacoes:["shopee"], devolucoes:["shopee","mercado_livre"], promocao_nunca_vence:["shopee","mercado_livre"], saldo_ads:["shopee"] };
-    const lista = (r.resultado.automacoes||[]).filter(a=>a.ligada || !DE_CANAL[a.tipo] || DE_CANAL[a.tipo].some(k=>on.has(k)));
-    el.innerHTML = grupos.map(g=>{
-      const itens = lista.filter(a=>(a.grupo||"Relatórios")===g);
-      if(!itens.length) return "";
-      return `<div style="font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);padding:14px 0 2px">${esc(g)}</div>` + itens.map(a=>`
-      <div style="display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--fina);align-items:flex-start">
-        <button class="tgl ${a.ligada?"on2":"off2"}" data-tipo="${esc(a.tipo)}" data-ligada="${a.ligada}" aria-label="${a.ligada?"Desligar":"Ligar"} ${esc(a.nome)}" style="margin:2px 0 0"></button>
-        <div style="flex:1;min-width:0">
-          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-            <b style="font-size:.86rem;color:${a.ligada?"var(--t)":"var(--t2)"}">${esc(a.nome)}</b>
-            ${a.so_avisa?`<span class="pill" style="color:var(--t2);background:var(--p2)">Só avisa</span>`:`<span class="pill ok">Age sozinha</span>`}
-          </div>
-          <div style="font-size:.76rem;color:var(--t3);line-height:1.4;margin-top:2px">${esc(a.explica)}</div>
-          ${a.ligada?`<div style="font-size:.72rem;color:var(--t2);margin-top:4px">${FREQ[a.frequencia]||esc(a.frequencia)}${a.ultima_execucao?` · última: ${quandoTxt(a.ultima_execucao)}${a.ultimo_resultado?" — "+esc(String(a.ultimo_resultado).slice(0,90)):""}`:" · roda na próxima rodada"}</div>`:""}
-          ${a.tipo==="responder_perguntas"?`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:.78rem">
-            <span style="color:var(--t2)">Antes de publicar:</span>
-            <select class="modoPerg" style="background:var(--p2);border:1px solid var(--l);padding:4px 8px;font-size:.78rem;font-family:var(--sans)">
-              <option value="aprovar"${(a.config?.modo||"aprovar")==="aprovar"?" selected":""}>eu aprovo cada resposta</option>
-              <option value="automatico"${a.config?.modo==="automatico"?" selected":""}>a IA publica sozinha</option>
-            </select>
-            <button class="mini" id="testarIA">Testar a IA</button></div>`:""}
-        </div>
-      </div>`).join("");
-    }).join("");
+    // "pedidos" fica de fora: a busca de pedidos já roda para toda loja
+    const lista = (r.resultado.automacoes||[]).filter(a=>a.tipo!=="pedidos" && (a.ligada || !DE_CANAL[a.tipo] || DE_CANAL[a.tipo].some(k=>on.has(k))));
+    const estado = a => { if(!a.ligada) return ""; const q = FREQ[a.frequencia]||a.frequencia; if(!a.ultima_execucao) return `<small class="st">Roda ${q}. A primeira vez é na próxima rodada.</small>`;
+      const t = resultadoCurto(a.ultimo_resultado); return `<small class="st ${t.falhou?"falhou":""}" title="Roda ${q}">${quandoTxt(a.ultima_execucao)}: ${esc(t.texto)}</small>`; };
+    const item = a => `<div class="iaAuto ${a.ligada?"lig":""}">
+        <button class="tgl ${a.ligada?"on2":"off2"}" role="switch" aria-checked="${!!a.ligada}" data-tipo="${esc(a.tipo)}" data-ligada="${a.ligada}" aria-label="${esc(a.nome)}"></button>
+        <div><b>${esc(a.nome.replace("do ML","do Mercado Livre"))}</b><p>${esc(AUTO_CURTO[a.tipo]||a.explica)}</p>${estado(a)}
+          ${a.tipo==="responder_perguntas"?`<div class="modo"><label>Antes de publicar: <select class="modoPerg"><option value="aprovar"${(a.config?.modo||"aprovar")==="aprovar"?" selected":""}>eu aprovo cada resposta</option><option value="automatico"${a.config?.modo==="automatico"?" selected":""}>a IA publica sozinha</option></select></label><button class="mini" id="testarIA">Testar a IA</button></div>`:""}</div></div>`;
+    const bloco = (tit,sub,l)=> l.length ? `<section class="card iaBloco"><h3>${tit}</h3><p class="pfS">${sub}</p>${l.sort((x,y)=>y.ligada-x.ligada).map(item).join("")}</section>` : "";
+    el.innerHTML = `<div class="iaDuas iguais">${bloco("Resolve por você","Ela age sem perguntar, mas nunca inventa preço: só repõe o que já existia e responde clientes.",lista.filter(a=>!a.so_avisa&&a.tipo!=="resumo"))}${bloco("Só avisa","Ela fica de olho e coloca o aviso em Hoje. Quem decide é você.",lista.filter(a=>a.so_avisa||a.tipo==="resumo"))}</div>`;
     const modo = el.querySelector(".modoPerg");
     if(modo) modo.onchange = async()=>{
       if(modo.value==="automatico" && !await pedeConfirmacao("A IA vai publicar sozinha as respostas de que tiver certeza.\n\nAssunto delicado (defeito, troca, atraso) e pergunta sem informação no anúncio continuam vindo para você. Resposta no anúncio é pública e não dá pra apagar.\n\nConfirmar?")){ modo.value = "aprovar"; return; }
       const a = lista.find(x=>x.tipo==="responder_perguntas");
       const rr = await acaoApi("automacao_definir", { tipo:"responder_perguntas", ligada: !!a?.ligada, config:{ modo: modo.value } });
-      if(!rr.success) return mostra("Não deu certo", `<p style="font-size:.88rem;color:var(--no);margin:0">${esc(humano(rr.error))}</p>`);
+      if(!rr.success) return toast(humano(rr.error));
       desenhaAutos();
     };
     const bt = el.querySelector("#testarIA");
@@ -2583,10 +2624,11 @@ function viewIA(c){
       const liga = b.dataset.ligada!=="true";
       b.disabled = true;
       const rr = await acaoApi("automacao_definir", { tipo:b.dataset.tipo, ligada:liga });
-      if(!rr.success){ b.disabled = false; return mostra("Não deu certo", `<p style="font-size:.88rem;color:var(--no);margin:0">${esc(humano(rr.error))}</p>`); }
+      if(!rr.success){ b.disabled = false; return toast(humano(rr.error)); }
       const a = (CACHE.painel.automacoes||[]).find(x=>x.tipo===b.dataset.tipo);
       if(a) a.ligada = liga; else (CACHE.painel.automacoes = CACHE.painel.automacoes||[]).push({ tipo:b.dataset.tipo, ligada:liga });
       const aa = document.getElementById("autosAtivas");
+      const nl = document.getElementById("n-automacoes"); if(nl) nl.textContent = CACHE.painel.automacoes.filter(x=>x.ligada&&x.tipo!=="pedidos").length+" ligadas";
       if(aa){ const n = CACHE.painel.automacoes.filter(x=>x.ligada).length; aa.textContent = n ? `${n} automaç${n>1?"ões":"ão"} ativa${n>1?"s":""}` : "nenhuma automação ligada"; }
       desenhaAutos();
     });
@@ -3353,7 +3395,7 @@ function viewAds(c){
     <div style="border:1px solid var(--l2);background:var(--p);margin-top:14px;padding:14px 20px;display:flex;gap:13px;align-items:center">
       <div style="flex:1;min-width:0">
         <b style="font-size:.86rem">Avisar quando o saldo estiver acabando</b>
-        <div style="font-size:.78rem;color:var(--t3)">Campanha que para por falta de saldo perde o aprendizado do leilão e não volta igual. Liga e desliga na aba Gestão IA.</div>
+        <div style="font-size:.78rem;color:var(--t3)">Campanha que para por falta de saldo perde o aprendizado do leilão e não volta igual. Liga e desliga em Gestão IA, Automações.</div>
       </div>
       <span style="font-size:.7rem;font-weight:600;color:var(--no);flex:none">só avisa</span>
     </div>`;
@@ -3615,11 +3657,11 @@ const AJUDA = {
     "Escolha o tamanho da etiqueta e a resolução da sua impressora, confira a pré-visualização e clique em <b>Imprimir</b>.",
   ]},
   ia: { t:"Gestão IA", p:"Onde você conversa com a IA e decide o que ela faz sozinha.", passos:[
-    "<b>Converse com a IA</b>: peça em português, do jeito que você falaria. Ex.: \"quanto vendi esta semana?\". Antes de mudar qualquer coisa, ela mostra o que vai fazer e espera seu sim.",
-    "<b>Precisa de você</b>: avisos que pedem atenção, como estoque acabando ou anúncio fora do ar. Resolveu? Clique em <b>Feito</b>.",
-    "<b>Faça agora</b>: tarefas de um clique, como checar a saúde da loja, responder avaliações ou igualar o estoque entre canais.",
-    "<b>Trabalhando sozinha</b>: ligue o que a IA deve fazer sem você pedir. Tudo começa desligado. As que agem só repõem o que já existia (ex.: renovar uma promoção que venceu); as outras só avisam.",
-    "<b>O que a IA fez</b>: o histórico de tudo que ela executou na sua loja.",
+    "<b>Hoje</b> começa pelo que precisa de você, com o botão que resolve. Depois de tratar, clique em <b>Já resolvi</b>.",
+    "<b>Converse com a IA</b>: peça em português, do jeito que você falaria. Antes de mudar qualquer coisa, ela mostra o que vai fazer e espera o seu sim.",
+    "<b>Tarefas de um clique</b>: checar a saúde da loja, responder avaliações, igualar o estoque entre canais e outras.",
+    "<b>Automações</b>: o que ela resolve por você e o que ela só avisa. Embaixo de cada uma ligada aparece o último resultado.",
+    "<b>Histórico</b>: tudo que a IA fez e tudo que você fez, por dia.",
   ]},
   precos: { t:"Precificação", p:"Quanto sobra de cada venda e por quanto vender.", passos:[
     "Em <b>Custos da sua loja</b>, informe a margem que você quer, o imposto, a embalagem e o gasto com Ads da Shopee. O gasto do Mercado Livre vem sozinho.",
@@ -3669,7 +3711,7 @@ const AJUDA_INICIO = [
   ["canais","Conecte seus canais","Em Integrações, clique em Conectar e autorize no site do marketplace."],
   ["produtos","Diga quanto custa cada produto","Em Produtos, importe seus anúncios e digite o custo direto na tabela."],
   ["dashboard","Informe o seu imposto","No Dashboard, em Informar imposto. Com custo e imposto, a sobra é a de verdade."],
-  ["ia","Ligue o que a IA faz sozinha","Na Gestão IA, em Trabalhando sozinha. Tudo começa desligado."],
+  ["ia","Ligue o que a IA faz sozinha","Na Gestão IA, em Automações. Tudo começa desligado."],
   ["ia","Peça em português","Na Gestão IA, escreva o que precisa no chat."],
 ];
 const AJUDA_DUVIDAS = [
