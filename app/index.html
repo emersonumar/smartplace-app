@@ -1260,7 +1260,8 @@ async function viewAnuncios(c){
 
   const linha = a => {
     const em = a.tambem_em||[];
-    const copiar = outros.map(o=>`<button class="mini cp" data-id="${esc(a.id)}" data-dest="${o}" style="white-space:nowrap;${em.includes(o)?"":"border-color:var(--acc)"}">Copiar p/ ${esc(nome(o))}</button>`).join(" ");
+    // já está lá: copiar de novo criaria anúncio repetido
+    const copiar = outros.filter(o=>!em.includes(o)).map(o=>`<button class="mini cp" data-id="${esc(a.id)}" data-dest="${o}" style="white-space:nowrap;border-color:var(--acc)">Copiar p/ ${esc(nome(o))}</button>`).join(" ");
     return `<tr>
       <td style="width:46px">${a.foto?`<img src="${esc(a.foto)}" alt="" style="width:40px;height:40px;object-fit:cover;display:block">`:""}</td>
       <td><b style="font-size:.84rem">${esc(String(a.titulo||"").slice(0,70))}</b>
@@ -1423,6 +1424,43 @@ function copiarAnuncio(origem, anuncio, destino, depois){
 
 // Produtos: um cadastro por SKU. É daqui que sai o custo (para a margem) e o
 // NCM (para a nota). Sem ele o cliente precisaria de um ERP só para isso.
+// O mesmo produto com um cadastro por canal: a IA sugere os pares, a pessoa
+// desmarca o que não for igual e só então junta.
+async function juntarRepetidos(depois){
+  const fundo = document.createElement("div");
+  fundo.style.cssText = "position:fixed;inset:0;background:#050B14CC;backdrop-filter:blur(3px);z-index:100;display:flex;align-items:flex-start;justify-content:center;padding:36px 16px;overflow-y:auto";
+  fundo.innerHTML = `<div class="card" role="dialog" aria-label="Juntar repetidos" style="max-width:820px;width:100%;padding:24px 22px"></div>`;
+  document.body.appendChild(fundo);
+  const caixa = fundo.firstElementChild, topo = `<b class="tit" style="font-size:1.05rem">Juntar repetidos</b>`;
+  const avisa = t => { caixa.innerHTML = topo + `<p style="font-size:.9rem;color:var(--t2);margin:16px 0">${esc(t)}</p><div style="text-align:right"><button class="chip" id="jrFecha">Fechar</button></div>`;
+    document.getElementById("jrFecha").onclick = ()=>fundo.remove(); };
+  caixa.innerHTML = topo + `<p class="vazio" style="margin:18px 0 0">Comparando os produtos dos seus canais… pode levar até 1 minuto.</p>`;
+  const r = await acaoApi("produtos_iguais", {});
+  if(!r.success) return avisa(humano(r.error));
+  const pares = r.resultado.pares||[];
+  if(!pares.length) return avisa(r.resultado.aviso || "Não encontrei produto repetido entre os canais.");
+  const canais = p => p.canais.map(k=>NOMES[k]?NOMES[k][0]:k).join(", ");
+  const lado = p => `<div style="flex:1 1 260px"><div style="font-size:.72rem;color:var(--t3)">${esc(canais(p))} · ${esc(p.sku)}</div><div style="font-size:.86rem;line-height:1.35">${esc(p.nome)}</div></div>`;
+  caixa.innerHTML = topo + `<p style="font-size:.86rem;color:var(--t2);margin:8px 0 14px">Confira cada par e desmarque o que não for o mesmo produto. Depois de juntar, os dois anúncios usam o mesmo custo e o mesmo NCM.</p>
+    ${pares.map((x,i)=>`<label style="display:flex;gap:12px;align-items:flex-start;border-top:1px solid var(--l2);padding:12px 0;cursor:pointer">
+      <input type="checkbox" class="jrPar" value="${i}" ${x.certeza==="alta"?"checked":""} style="margin-top:4px">
+      <div style="flex:1;display:flex;gap:8px 18px;flex-wrap:wrap">${lado(x.manter)}${lado(x.remover)}${x.certeza==="alta"?"":`<div style="flex-basis:100%;font-size:.76rem;color:var(--no)">Confira com atenção: falta informação em um dos lados</div>`}</div></label>`).join("")}
+    ${r.resultado.aviso?`<p style="font-size:.8rem;color:var(--t2)">${esc(r.resultado.aviso)}</p>`:""}
+    <p id="jrErro" role="alert" style="color:#A33A2A;font-size:.85rem;margin:8px 0 0" hidden></p>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px"><button class="chip" id="jrCancela">Cancelar</button>
+      <button class="chip" id="jrOk" style="background:var(--acc);color:#FBFAF7;border-color:var(--acc);font-weight:700"></button></div>`;
+  const ok = document.getElementById("jrOk"), marcados = ()=>[...caixa.querySelectorAll(".jrPar:checked")].map(x=>pares[+x.value]);
+  const conta = ()=>{ const n = marcados().length; ok.disabled = !n; ok.textContent = `Juntar ${n}`; };
+  caixa.querySelectorAll(".jrPar").forEach(x=>x.onchange = conta); conta();
+  document.getElementById("jrCancela").onclick = ()=>fundo.remove();
+  ok.onclick = async()=>{
+    ok.disabled = true; ok.textContent = "Juntando…";
+    const u = await acaoApi("produtos_unir", { pares: marcados().map(x=>({ manter:x.manter.id, remover:x.remover.id })) });
+    if(!u.success){ const e = document.getElementById("jrErro"); e.textContent = humano(u.error); e.hidden = false; conta(); return; }
+    fundo.remove(); depois();
+  };
+}
+
 async function viewCadastroSku(c){
   c.innerHTML = `<h1>Produtos</h1><div class="sub-h1">Um cadastro por SKU — o custo alimenta a margem, o NCM alimenta a nota</div><p class="vazio">Carregando…</p>`;
   const r = await acaoApi("produtos_cadastro", {});
@@ -1460,6 +1498,7 @@ async function viewCadastroSku(c){
       </div>
       <div style="display:flex;gap:8px;align-items:center">
         <button class="mini" id="impCat">Importar produtos</button>
+        <button class="mini" id="juntarRep">Juntar repetidos</button>
         <button class="mini" id="casarSku">Ligar anúncios pelo SKU</button>
         <button class="mini" id="novoProd" style="background:var(--acc);color:#FBFAF7;border-color:var(--acc)">Novo produto</button>
       </div>
@@ -1525,6 +1564,7 @@ async function viewCadastroSku(c){
   });
 
   document.getElementById("novoProd").onclick = ()=>abrirProduto(null);
+  document.getElementById("juntarRep").onclick = ()=>juntarRepetidos(()=>viewCadastroSku(c));
   const bImp = document.getElementById("impCat");
   const origens = [...(conectados.length>1?[["canais","Todos os canais conectados"]]:[]), ...conectados.map(k=>[k,NOMES[k][0]]), ["bling","Bling"], ["tiny","Tiny"]];
   const pedeToken = origem => ["bling","tiny"].includes(origem);
@@ -3134,7 +3174,7 @@ const AJUDA = {
     "<b>Anúncios nos canais</b>: tudo que está à venda, com preço, estoque e em quais outros canais o produto já está.",
     "<b>Só os que faltam em outro canal</b> filtra o que dá pra levar adiante. <b>Copiar para</b> monta o anúncio no outro canal; o canal confere e você clica em publicar.",
     "<b>Cadastro por SKU</b>: um cadastro por produto (não por anúncio), com custo, peso e NCM. O custo entra no cálculo do lucro; o NCM, na nota.",
-    "<b>Importar produtos</b> traz o catálogo da Shopee, do Mercado Livre, do TikTok, do Tiny ou do Bling. Custo e NCM não vêm do marketplace: preencha depois. Anúncio sem SKU recebe um número em sequência (P0001, P0002…) e já fica ligado. <b>Enviar p/</b> cria o anúncio em outro canal, com o mesmo SKU e já vinculado.",
+    "<b>Juntar repetidos</b> encontra o mesmo produto cadastrado uma vez por canal e deixa um só. <b>Importar produtos</b> traz o catálogo da Shopee, do Mercado Livre, do TikTok, do Tiny ou do Bling. Custo e NCM não vêm do marketplace: preencha depois. Anúncio sem SKU recebe um número em sequência (P0001, P0002…) e já fica ligado. <b>Enviar p/</b> cria o anúncio em outro canal, com o mesmo SKU e já vinculado.",
   ]},
   pesquisa: { t:"Pesquisa", p:"O que vende e por quanto, antes de você anunciar.", passos:[
     "Digite o produto (ex.: \"cinta modeladora\") e clique em <b>Pesquisar</b>.",
