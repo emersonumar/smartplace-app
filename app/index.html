@@ -1429,17 +1429,22 @@ async function viewCadastroSku(c){
   if(!r.success){ c.innerHTML = `<h1>Produtos</h1><p class="vazio">${esc(r.error)}</p>`; return; }
   const d = r.resultado, ps = d.produtos||[];
 
+  // Já anunciado num canal e faltando em outro conectado: dá para mandar daqui.
+  const conectados = (CACHE.painel?.conexoes||[]).filter(x=>x.status==="conectada" && NOMES[x.plataforma]).map(x=>x.plataforma);
+  const origemDe = p => (p.anuncios||[]).find(a=>conectados.includes(a.canal));
+  const enviaPara = p => origemDe(p) ? conectados.filter(k=>!(p.canais||[]).includes(k)) : [];
+
   // Linha com problema ganha fundo — o olho encontra o que falta sem ler tudo.
   const linha = p => {
     const pende = p.custo==null || !p.ncm || !(p.canais||[]).length;
     return `<tr${pende?' style="background:#FDF9F8"':""}>
     <td><b>${esc(p.sku)}</b></td>
-    <td>${esc(String(p.nome||"").slice(0,52))}</td>
+    <td style="min-width:260px;line-height:1.35">${esc(p.nome||"")}</td>
     <td style="text-align:right">${p.custo==null?`<span style="color:var(--no);font-size:.8rem;font-weight:600">falta cadastrar</span>`:brl(p.custo)}</td>
     <td style="text-align:right">${p.ncm||`<span style="color:var(--no);font-size:.8rem;font-weight:600">falta o NCM</span>`}</td>
     <td style="text-align:right">${p.peso==null?"—":String(p.peso).replace(".",",")+" kg"}</td>
     <td>${(p.canais||[]).length?(p.canais||[]).map(x=>NOMES[x]?NOMES[x][0]:x).join(" · "):`<span style="color:var(--no);font-size:.78rem">nenhum ligado</span>`}</td>
-    <td style="text-align:right"><button class="mini ed" data-sku="${esc(p.sku)}">Editar</button></td>
+    <td style="text-align:right;white-space:nowrap">${enviaPara(p).map(k=>`<button class="mini envia" data-sku="${esc(p.sku)}" data-destino="${k}">Enviar p/ ${NOMES[k][0]}</button> `).join("")}<button class="mini ed" data-sku="${esc(p.sku)}">Editar</button></td>
   </tr>`;};
 
   let FILTRO = "todos", BUSCA = "";
@@ -1477,7 +1482,7 @@ async function viewCadastroSku(c){
       </tr></thead><tbody id="pCorpo"></tbody></table></div>
       <div style="border-top:1px solid var(--l2);margin-top:12px;padding-top:11px;display:flex;gap:14px;align-items:center;font-size:.8rem;color:var(--t2)">
         <span id="pConta"></span>
-        <span style="margin-left:auto">O SKU é o que amarra o produto ao anúncio. Sem ele, o custo não chega na margem.</span>
+        <span style="margin-left:auto">Cada produto fica ligado aos anúncios dele. É assim que o custo chega na margem.</span>
       </div>
     </div>`;
 
@@ -1489,6 +1494,10 @@ async function viewCadastroSku(c){
     c.querySelectorAll(".ed").forEach(b=>b.onclick = ()=>{
       const p = ps.find(x=>String(x.sku)===b.dataset.sku); if(p) abrirProduto(p);
     });
+    c.querySelectorAll(".envia").forEach(b=>b.onclick = ()=>{
+      const p = ps.find(x=>String(x.sku)===b.dataset.sku), a = p && origemDe(p);
+      if(a) copiarAnuncio(a.canal, { id:a.anuncio_id, titulo:p.nome }, b.dataset.destino, ()=>viewCadastroSku(c));
+    });
   };
   c.querySelectorAll(".chip[data-f]").forEach(b=>b.onclick=()=>{
     FILTRO=b.dataset.f;
@@ -1498,7 +1507,7 @@ async function viewCadastroSku(c){
   document.getElementById("pBusca").oninput = e=>{ BUSCA=e.target.value.trim().toLowerCase(); desenhar(); };
 
   const CAMPOS_PROD = [
-    { id:"sku",  rot:"SKU",   req:true, exemplo:"2851-PRETO-M", dica:"É ele que amarra o produto aos anúncios dos canais" },
+    { id:"sku",  rot:"SKU", exemplo:"automático", dica:"Deixe vazio: o sistema cria o próximo número (P0001, P0002…)" },
     { id:"nome", rot:"Nome do produto", req:true, exemplo:"Cinta Modeladora Pós-Cirúrgica" },
     { id:"custo", rot:"Custo", tipo:"number", passo:"0.01", exemplo:"28.50", dica:"Quanto você paga por unidade — sem isso não existe margem" },
     { id:"peso", rot:"Peso (kg)", tipo:"number", passo:"0.001", exemplo:"0.300" },
@@ -1510,14 +1519,13 @@ async function viewCadastroSku(c){
     { id:"csosn", rot:"CSOSN", padrao:"102", exemplo:"102", dica:"Situação do ICMS no Simples Nacional" },
   ];
   const abrirProduto = p => formulario(p?`Editar ${p.sku}`:"Novo produto", CAMPOS_PROD, p, async dados=>{
-    const rr = await acaoApi("produto_salvar", dados);
+    const rr = await acaoApi("produto_salvar", { ...dados, id:p?.id });
     if(!rr.success) return { erro: rr.error };
     viewCadastroSku(c);
   });
 
   document.getElementById("novoProd").onclick = ()=>abrirProduto(null);
   const bImp = document.getElementById("impCat");
-  const conectados = (CACHE.painel?.conexoes||[]).filter(x=>x.status==="conectada" && NOMES[x.plataforma]).map(x=>x.plataforma);
   const origens = [...(conectados.length>1?[["canais","Todos os canais conectados"]]:[]), ...conectados.map(k=>[k,NOMES[k][0]]), ["bling","Bling"], ["tiny","Tiny"]];
   const pedeToken = origem => ["bling","tiny"].includes(origem);
   if(bImp) bImp.onclick = ()=>formulario("Importar produtos", [
@@ -1531,7 +1539,7 @@ async function viewCadastroSku(c){
         const x = previa.resultado||{}, falhas = x.falhas?.length ? `\n\nNão consegui ler: ${humano(x.falhas.join(" · "))}` : "";
         if(!x.novos) return { erro: `Nada novo: ${x.ja_cadastrados||0} produto(s) já estão no cadastro.${falhas}` };
         if(!confirm(`${x.novos} produto(s) novos para importar.\n${x.ja_cadastrados||0} já estão no cadastro e não mudam.`
-          + (x.codigos_gerados ? `\n\n${x.codigos_gerados} não têm SKU no anúncio: vão entrar com um código criado aqui. Não troque esse código, é ele que liga a venda ao custo.` : "")
+          + (x.numerados ? `\n\n${x.numerados} não têm SKU no anúncio e vão receber um número em sequência (P0001, P0002…).` : "")
           + `${falhas}\n\nCusto e NCM não vêm do marketplace: preencha depois. Importar?`)) return { erro:"Nada foi importado." };
         const feito = await acaoApi("importar_catalogo", { origem:dados.origem, confirmar:true });
         if(!feito.success) return { erro: humano(feito.error) };
@@ -3126,7 +3134,7 @@ const AJUDA = {
     "<b>Anúncios nos canais</b>: tudo que está à venda, com preço, estoque e em quais outros canais o produto já está.",
     "<b>Só os que faltam em outro canal</b> filtra o que dá pra levar adiante. <b>Copiar para</b> monta o anúncio no outro canal; o canal confere e você clica em publicar.",
     "<b>Cadastro por SKU</b>: um cadastro por produto (não por anúncio), com custo, peso e NCM. O custo entra no cálculo do lucro; o NCM, na nota.",
-    "<b>Importar produtos</b> traz o catálogo da Shopee, do Mercado Livre, do TikTok, do Tiny ou do Bling. Custo e NCM não vêm do marketplace: preencha depois. <b>Ligar anúncios pelo SKU</b> junta cada anúncio ao produto dele.",
+    "<b>Importar produtos</b> traz o catálogo da Shopee, do Mercado Livre, do TikTok, do Tiny ou do Bling. Custo e NCM não vêm do marketplace: preencha depois. Anúncio sem SKU recebe um número em sequência (P0001, P0002…) e já fica ligado. <b>Enviar p/</b> cria o anúncio em outro canal, com o mesmo SKU e já vinculado.",
   ]},
   pesquisa: { t:"Pesquisa", p:"O que vende e por quanto, antes de você anunciar.", passos:[
     "Digite o produto (ex.: \"cinta modeladora\") e clique em <b>Pesquisar</b>.",
