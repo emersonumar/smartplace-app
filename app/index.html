@@ -1438,7 +1438,7 @@ async function viewCadastroSku(c){
   const linha = p => {
     const pende = p.custo==null || !p.ncm || !(p.canais||[]).length;
     return `<tr${pende?' style="background:#FDF9F8"':""}>
-    <td><b>${esc(p.sku)}</b></td>
+    <td style="white-space:nowrap"><b>${esc(p.sku)}</b></td>
     <td style="min-width:260px;line-height:1.35">${esc(p.nome||"")}</td>
     <td style="text-align:right">${p.custo==null?`<span style="color:var(--no);font-size:.8rem;font-weight:600">falta cadastrar</span>`:brl(p.custo)}</td>
     <td style="text-align:right">${p.ncm||`<span style="color:var(--no);font-size:.8rem;font-weight:600">falta o NCM</span>`}</td>
