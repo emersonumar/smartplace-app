@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#FBFAF7">
 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
 <style>
 /* Livro-caixa: papel quente, tinta preta, régua no lugar do cartão flutuante.
    Os nomes de token e de classe são os mesmos de antes de propósito — o JS que
@@ -16,7 +16,7 @@
 :root{--g:#FBFAF7;--p:#FFFFFF;--p2:#F5F3EE;--l:#DCD7CC;--l2:#C9C3B6;--fina:#EFECE5;
 --n:#1F6B4A;--nd:#EDF3EE;--no:#A33A2A;--nof:#FBEEEA;--acc:#1A1815;--gold:#C08A2A;
 --t:#1A1815;--t2:#5C574E;--t3:#8A8378;
---sans:'Public Sans',system-ui,sans-serif;--disp:'Instrument Serif',Georgia,serif;--mono:var(--sans)}
+--sans:'Geist',system-ui,sans-serif;--disp:var(--sans);--mono:var(--sans)}
 *{margin:0;box-sizing:border-box}
 body{background:var(--g);color:var(--t);font-family:var(--sans);min-height:100vh;-webkit-font-smoothing:antialiased}
 .num,.kpi .val,.t,.rank,.edt,.tabela td{font-variant-numeric:tabular-nums lining-nums}
@@ -415,6 +415,30 @@ h2{font-size:1rem;letter-spacing:0;text-transform:none;color:var(--t);margin:30p
 #conteudo [style*="border:1px solid"]:not(.card){border-radius:var(--r2)}#conteudo div.itg-grid[style*="border:1px solid"]{border-radius:var(--r)}
 /* a conta em duas linhas quando sete colunas não cabem: entrou e sobrou em cima, descontos embaixo */
 @media(max-width:1330px) and (min-width:901px){.conta{grid-template-columns:repeat(5,minmax(0,1fr))}.conta>div{order:2;border-top:1px solid var(--l)}.conta>div:nth-child(2){border-left:0}.conta>div:first-child{order:0;grid-column:span 3;border-top:0}.conta .fim{order:1;grid-column:span 2;border-top:0}.conta .acoes{order:3}}
+/* Dashboard 2: comparação, previsão e canal completo */
+.dl{font-weight:600;white-space:nowrap}.dl.sobe{color:var(--n)}.dl.cai{color:var(--no)}
+.numeros.cinco{grid-template-columns:1.15fr .8fr .8fr 1fr 1.35fr}.numeros.cinco .val{font-size:1.6rem;white-space:nowrap}.numeros.cinco>div{padding:16px 18px}.numeros .sub .dl{margin-right:3px}
+.mt{display:grid;grid-template-columns:40px 1fr 36px;gap:8px;align-items:center;font-size:.78rem;color:var(--t2);margin-top:8px}.mt .barra{margin:0!important}.mt b{text-align:right;color:var(--t)}#metacard .link{float:right;padding:0;text-decoration:underline;min-height:0}#metacard .sub{margin-top:8px}
+.prev{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,1.9fr);gap:8px 30px;margin-top:14px}.prev[hidden]{display:none}
+.prevN .grande{font-size:2.3rem;font-weight:600;letter-spacing:-.03em;margin:6px 0 4px}.prevN p{font-size:.88rem;color:var(--t2);line-height:1.5}.prevN p b{color:var(--t);font-weight:600;white-space:nowrap}
+.prevN dl{margin-top:12px}.prevN dl>div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--fina);font-size:.86rem}.prevN dl>div[hidden]{display:none}.prevN dt{color:var(--t2)}.prevN dd{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}.prevN small{font-weight:400;color:var(--t2)}
+.prevG{align-self:center}.prevIA{grid-column:1/-1;border-top:1px solid var(--l);padding-top:14px;margin-top:6px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;font-size:.88rem;color:var(--t2)}.prevIA .btn{padding:10px 18px;font-size:.88rem}
+.prevIA .lei{flex:1 1 100%;color:var(--t);font-size:.95rem;line-height:1.6;max-width:92ch}.prevIA ol{flex:1 1 100%;list-style:none;padding:0}.prevIA li{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:9px 0;border-top:1px solid var(--fina);color:var(--t)}.prevIA li .mini{flex:none}.prevIA small .link{text-decoration:underline;padding:0;min-height:0}
+.dashDois{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}.cabG{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}.leg{display:flex;align-items:center;gap:6px;font-size:.76rem;color:var(--t2)}.leg i{width:11px;height:11px;border-radius:3px;background:var(--n)}.leg i+i,.leg i:not(:first-child){margin-left:8px}.leg i.an{background:#B3BCB6}.leg i.tr{height:0;width:18px;border-radius:0;background:none;border-top:2px dashed #7B8781}
+#situacao{font-size:.8rem;color:var(--t2);margin-top:8px}
+.canais td:not(:first-child),.canais th:not(:first-child){text-align:right;white-space:nowrap}.canais small{color:var(--t2);font-size:.76rem}.canais .dl{font-size:.78rem}.canais .tot td{font-weight:600;border-top:1px solid var(--l2)}.canais .tot small{font-weight:400}.canais .falta{color:var(--no);font-size:.8rem}.canais td{vertical-align:top}
+#dica{position:fixed;z-index:300;pointer-events:none;background:#16201B;color:#FFF;border-radius:8px;padding:8px 11px;font-size:.8rem;line-height:1.45}#dica[hidden]{display:none}#dica b,#dica small{display:block;white-space:nowrap}#dica small{color:#C3D2C9}
+@media(max-width:1100px){.prev{grid-template-columns:minmax(0,1fr)}.numeros.cinco{grid-template-columns:repeat(4,minmax(0,1fr))}.numeros.cinco>#metacard{grid-column:1/-1;border-left:0;border-top:1px solid var(--l)}}
+@media(max-width:720px){.dashDois{grid-template-columns:minmax(0,1fr)}.numeros.cinco{grid-template-columns:1fr 1fr}.numeros.cinco>div{border-top:1px solid var(--l);padding:13px 15px}.numeros.cinco>div:nth-child(-n+2){border-top:0}.numeros.cinco>div:nth-child(odd){border-left:0}.numeros.cinco .val{font-size:1.25rem}.prevN .grande{font-size:2rem}.prevIA li{flex-direction:column;align-items:stretch}.prevIA .btn{width:100%}}
+/* Letra: uma família só (Geist). Título pesa pelo tamanho e pelo peso, não por outra fonte */
+body{text-rendering:geometricPrecision}button,input,select,textarea{font-family:var(--sans)}
+h2{font-size:1.1rem!important;font-weight:600;letter-spacing:-.015em!important}
+h1{font-weight:600;font-size:1.7rem;letter-spacing:-.03em;line-height:1.2}
+.logo{font-weight:600;font-size:1.12rem;letter-spacing:-.03em}
+@media(min-width:721px){.logo{font-size:1.22rem}}
+@media(max-width:720px){h1{font-size:1.45rem}}
+@media(max-width:720px){#porcanal .tabela.ficha td{padding:4px 0}#porcanal .tabela.ficha td.nomeF{padding-bottom:8px}.canais .tot td{border-top:0}}
+@media(min-width:721px) and (max-width:1250px){#porcanal .tabela td,#porcanal .tabela th{padding:11px 7px;font-size:.8rem}}
 </style></head><body>
 <div class="topo" id="topo" style="display:none"><div class="topo-in">
   <div class="logo">Smart<em>Place</em> AI</div><button id="recolhe" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 7l-5 5 5 5"/></svg></button>
@@ -795,14 +819,49 @@ async function dados(force){
 }
 
 // ── Dashboard ──
-function grafBarras(dias){
-  const max = Math.max(...dias.map(d=>d.total), 1), W=560, H=170, bw=W/dias.length, cada = Math.ceil(dias.length/8), curto = v => v>=1000 ? (v/1000).toFixed(1).replace(".",",")+" mil" : Math.round(v);
+// "+12%" com a seta; bom = subir é bom (custo e comissão ficam neutros)
+const varia = (agora, antes) => antes ? Math.round((agora/antes-1)*100) : null;
+const seta = (agora, antes) => { const v = varia(agora,antes); return v==null ? "" : `<b class="dl ${v>0?"sobe":v<0?"cai":""}">${v>0?"▲ ":v<0?"▼ ":""}${Math.abs(v)}%</b>`; };
+const diaCurto = d => { const [,m,dd] = d.split("-"); return `${dd}/${m}`; };
+const curto = v => v>=1000 ? (v/1000).toFixed(1).replace(".",",")+" mil" : String(Math.round(v));
+function grafBarras(dias, antes){
+  const ant = antes||[], max = Math.max(...dias.map(d=>d.total), ...ant.map(d=>d.total), 1), W=innerWidth<720?350:560, H=innerWidth<720?150:170, bw=W/dias.length, cada = Math.ceil(dias.length/(innerWidth<720?5:8)), y = v => H+16-v/max*(H-16);
+  const pts = ant.slice(0,dias.length).map((d,i)=>`${(i*bw+bw/2).toFixed(1)},${y(d.total).toFixed(1)}`);
   return `<svg viewBox="0 0 ${W} ${H+40}" style="width:100%;display:block" role="img" aria-label="Vendas por dia">
     <line x1="0" y1="${H+16}" x2="${W}" y2="${H+16}" stroke="#D8DCD4"/>
-    ${dias.map((d,i)=>{ const h=Math.max(Math.round(d.total/max*H), d.total?4:0), x=i*bw+bw/2, dia=d.dia.slice(8,10)+"/"+d.dia.slice(5,7);
-      return `<rect x="${(i*bw+bw*.14).toFixed(1)}" y="${H+16-h}" width="${(bw*.72).toFixed(1)}" height="${h}" fill="#1F6B4A"><title>${dia}: ${brl(d.total)}</title></rect>
-      ${dias.length<=12&&d.total?`<text x="${x}" y="${H+10-h}" fill="#16201B" font-size="11.5" font-weight="600" text-anchor="middle">${curto(d.total)}</text>`:""}
-      ${i%cada===0?`<text x="${x}" y="${H+34}" fill="#5C574E" font-size="12" text-anchor="middle">${dia}</text>`:""}`; }).join("")}</svg>`;
+    ${dias.map((d,i)=>{ const h=d.total?Math.max(H+16-y(d.total),2):0, x=i*bw+bw/2, l=Math.min(bw*.62,34), a=ant[i];
+      return `${h?`<path d="M${x-l/2} ${H+16}V${H+16-h+Math.min(4,h)}q0 -${Math.min(4,h)} ${Math.min(4,h)} -${Math.min(4,h)}h${l-2*Math.min(4,h)}q${Math.min(4,h)} 0 ${Math.min(4,h)} ${Math.min(4,h)}V${H+16}z" fill="#17704B"/>`:""}
+      ${dias.length<=12&&d.total&&!pts.length?`<text x="${x}" y="${H+10-h}" fill="#16201B" font-size="11.5" font-weight="600" text-anchor="middle">${curto(d.total)}</text>`:""}
+      ${i%cada===0?`<text x="${x}" y="${H+33}" fill="#53605A" font-size="11" text-anchor="middle">${diaCurto(d.dia)}</text>`:""}`; }).join("")}
+    ${pts.length>1?`<polyline points="${pts.join(" ")}" fill="none" stroke="#FFF" stroke-width="4.5" stroke-linejoin="round"/><polyline points="${pts.join(" ")}" fill="none" stroke="#7B8781" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>`:""}
+    ${dias.map((d,i)=>`<rect x="${i*bw}" y="0" width="${bw}" height="${H+16}" fill="transparent" data-tip="${diaCurto(d.dia)}: ${brl(d.total)}${ant[i]?`|${diaCurto(ant[i].dia)}: ${brl(ant[i].total)}`:""}"/>`).join("")}
+  </svg>`;
+}
+// Dica ao passar o mouse, a mesma para todos os gráficos
+document.addEventListener("pointermove", e=>{
+  const alvo = e.target.closest?.("[data-tip]"); let b = document.getElementById("dica");
+  if(!alvo){ if(b) b.hidden = true; return; }
+  if(!b){ b = document.createElement("div"); b.id = "dica"; document.body.appendChild(b); }
+  b.innerHTML = alvo.dataset.tip.split("|").map((x,i)=>i?`<small>${esc(x)}</small>`:`<b>${esc(x)}</b>`).join(""); b.hidden = false;
+  b.style.left = Math.min(e.clientX+14, innerWidth-b.offsetWidth-8)+"px"; b.style.top = Math.max(8, e.clientY-b.offsetHeight-12)+"px";
+});
+// Previsão: o que já vendeu (linha cheia), o que deve vir (tracejado) e a faixa provável
+function grafPrevisao(n){
+  const cel=innerWidth<720, W=cel?350:640,H=cel?170:190,E=cel?2:8,D=cel?62:72,T=14, max=Math.max(n.maximo,n.meta||0,1)*1.04, L=n.serie.length, x=i=>E+i*(W-E-D)/(L-1), y=v=>T+(1-v/max)*(H-T), h=n.dia-1;
+  let ac=0; const real=n.serie.slice(0,n.dia).map((d,i)=>{ ac+=d.real||0; return [x(i),y(ac)]; }), prev=n.serie.slice(h).map((d,i)=>[x(h+i),y(i?d.acumulado:n.ate_agora)]);
+  const faixa = lado => n.serie.slice(h).map((d,i,a)=>{ const c=i?d.acumulado:n.ate_agora, p=a.length>1?i/(a.length-1):1; return [x(h+i),y(Math.max(n.ate_agora,c+(lado-n.projecao)*Math.sqrt(p)))]; });
+  const l = p => p.map(q=>q.map(v=>v.toFixed(1)).join(",")).join(" "), fim = prev[prev.length-1]||real[real.length-1], metaPerto = n.meta && Math.abs(y(n.meta)-fim[1])<16;
+  return `<svg viewBox="0 0 ${W} ${H+24}" style="width:100%;display:block" role="img" aria-label="Vendas somadas no mês: ${brl(n.ate_agora)} até hoje, previsão de ${brl(n.projecao)}">
+    <line x1="${E}" x2="${W-D}" y1="${H}" y2="${H}" stroke="#D8DCD4"/>
+    <polygon points="${l(faixa(n.maximo))} ${l(faixa(n.minimo).reverse())}" fill="#17704B" opacity=".11"/>
+    ${n.meta?`<line x1="${E}" x2="${W-D}" y1="${y(n.meta)}" y2="${y(n.meta)}" stroke="#A8741A" stroke-width="1.5" stroke-dasharray="2 4"/><text x="${E}" y="${y(n.meta)-5}" font-size="11.5" fill="#53605A">meta ${brl(n.meta)}</text>`:""}
+    <polyline points="${l(prev)}" fill="none" stroke="#17704B" stroke-width="2" stroke-dasharray="5 5"/>
+    <polyline points="${l(real)}" fill="none" stroke="#17704B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${real[h][0]}" cy="${real[h][1]}" r="4.5" fill="#17704B" stroke="#FFF" stroke-width="2"/><circle cx="${fim[0]}" cy="${fim[1]}" r="4.5" fill="#FFF" stroke="#17704B" stroke-width="2"/>
+    <text x="${fim[0]+10}" y="${fim[1]+4}" font-size="12.5" font-weight="600" fill="#16201B">${curto(n.projecao)}</text>
+    ${[0,h,L-1].filter((v,i,a)=>a.indexOf(v)===i&&(i!==1||(v>2&&v<L-3))).map(i=>`<text x="${x(i)}" y="${H+17}" font-size="11.5" fill="#53605A" text-anchor="${i?"middle":"start"}">${i===h?"hoje":diaCurto(n.serie[i].dia)}</text>`).join("")}
+    ${n.serie.map((d,i)=>`<rect x="${x(i)-(W-E-D)/L/2}" y="0" width="${(W-E-D)/L}" height="${H}" fill="transparent" data-tip="${diaCurto(d.dia)}: ${d.real!=null?"vendeu "+brl(d.real):"deve vender perto de "+brl(d.previsto)}|${i>h?"previsto até o dia":"somado até o dia"}: ${brl(i>h?d.acumulado:n.serie.slice(0,i+1).reduce((a,q)=>a+(q.real||0),0))}"/>`).join("")}
+  </svg>`;
 }
 // Dia no fuso que o servidor usa para fechar o período (UTC-4). Em UTC puro, a
 // partir das 20h a tela já abria no dia (e no mês) seguinte.
@@ -829,18 +888,19 @@ function aplicaPeriodo(id){
   const calcula = PERIODOS.find(p=>p[0]===id)[2];
   if(calcula) [FDASH.de, FDASH.ate] = calcula();
 }
-function grafCanais(porCanal){
-  const ents = Object.keys(NOMES).map(k=>[k, porCanal[k]?porCanal[k].total:0]);
-  const max = Math.max(...ents.map(e=>e[1]), 1);
-  const soma = ents.reduce((a,e)=>a+e[1],0) || 1;
-  const W=460,H=132,bw=W/ents.length,LARG=Math.min(bw*0.42,52);
-  return `<svg viewBox="0 0 ${W} ${H+34}" style="width:100%;display:block">
-    <line x1="0" y1="${H}" x2="${W}" y2="${H}" stroke="#D8DCD4" stroke-width="1"/>
-    ${ents.map(([k,v],i)=>{ const h=v?Math.max(Math.round(v/max*(H-22)),3):2; const x=i*bw+bw/2; const [nome]=NOMES[k];
-      return `<rect x="${x-LARG/2}" y="${H-h}" width="${LARG}" height="${h}" fill="${v?"#17704B":"#E3E6E0"}"><title>${nome}: ${brl(v)}</title></rect>
-      ${v?`<text x="${x}" y="${H-h-6}" fill="#16201B" font-size="11" font-weight="600" text-anchor="middle">${Math.round(v/soma*100)}%</text>`:""}
-      <text x="${x}" y="${H+16}" fill="#5C574E" font-size="11" text-anchor="middle">${nome}</text>
-      <text x="${x}" y="${H+29}" fill="#5C574E" font-size="11" text-anchor="middle">${v?brl(v):"sem vendas"}</text>`;}).join("")}
+function grafCanais(porCanal, antes){
+  const ant = antes||{}, ligados = new Set((CACHE.painel?.conexoes||[]).filter(x=>x.status==="conectada").map(x=>x.plataforma));
+  const ents = Object.keys(NOMES).filter(k=>porCanal[k]||ant[k]||ligados.has(k)).map(k=>[k, porCanal[k]?.total||0, ant[k]?.total||0]);
+  if(!ents.length) return `<p class="vazio">Sem vendas no período.</p>`;
+  const max = Math.max(...ents.map(e=>Math.max(e[1],e[2])), 1), soma = ents.reduce((a,e)=>a+e[1],0) || 1, par = !!antes;
+  const W=innerWidth<720?340:460,H=136,bw=W/ents.length,L=Math.min(bw*(par?.26:.42),46), alt = v => v?Math.max(v/max*(H-24),3):0;
+  const barra = (x,h,cor) => h ? `<path d="M${x} ${H}V${H-h+Math.min(4,h)}q0 -${Math.min(4,h)} ${Math.min(4,h)} -${Math.min(4,h)}h${L-2*Math.min(4,h)}q${Math.min(4,h)} 0 ${Math.min(4,h)} ${Math.min(4,h)}V${H}z" fill="${cor}"/>` : "";
+  return `<svg viewBox="0 0 ${W} ${H+36}" style="width:100%;display:block" role="img" aria-label="Vendas por canal"><line x1="0" y1="${H}" x2="${W}" y2="${H}" stroke="#D8DCD4"/>
+    ${ents.map(([k,v,a],i)=>{ const c=i*bw+bw/2, xa=c-L-1, xv=par?c+1:c-L/2;
+      return `${par?barra(xa,alt(a),"#B3BCB6"):""}${barra(xv,alt(v),"#17704B")}
+      ${v?`<text x="${xv+L/2}" y="${H-alt(v)-6}" fill="#16201B" font-size="11" font-weight="600" text-anchor="middle">${Math.round(v/soma*100)}%</text>`:""}
+      <text x="${c}" y="${H+16}" fill="#53605A" font-size="11" text-anchor="middle">${NOMES[k][0]}</text><text x="${c}" y="${H+30}" fill="#16201B" font-size="11" font-weight="600" text-anchor="middle">${v?brl(v):"sem vendas"}</text>
+      <rect x="${i*bw}" y="0" width="${bw}" height="${H}" fill="transparent" data-tip="${NOMES[k][0]}: ${brl(v)}${par?`|período anterior: ${brl(a)}`:""}"/>`; }).join("")}
   </svg>`;
 }
 // Primeiro acesso: é onde o teste grátis se perde. Os passos são os que fazem o
@@ -904,23 +964,24 @@ function viewDashboard(c){
       <div role="group" aria-label="Canal"><span class="lbl">Canal</span><span class="chips" id="fCanais"></span></div>
       <p id="fAviso" role="status" hidden></p>
     </div>
+    <div class="numeros cinco" id="kpis" style="margin-top:14px"><div><div class="vazio carregando">Somando suas vendas…</div></div></div>
+    <section class="card prev" id="previsao" hidden></section>
     <div class="conta" id="finstrip"></div>
-    <div class="numeros" id="kpis" style="margin-top:14px"><div><div class="vazio carregando">Somando suas vendas…</div></div></div>
-    <div class="grid" style="margin-top:12px">
-      <div class="card"><b class="tit">Vendas por dia</b><div id="grafico" style="margin-top:8px"><p class="vazio">carregando…</p></div><div id="situacao" style="margin-top:12px"></div></div>
-      <div class="card"><b class="tit">Quanto cada canal vendeu</b><div id="grafcanal" style="margin-top:8px"><p class="vazio">carregando…</p></div></div>
+    <div class="dashDois">
+      <div class="card"><div class="cabG"><b class="tit">Vendas por dia</b><span class="leg" data-leg></span></div><div id="grafico"><p class="vazio">carregando…</p></div><div id="situacao"></div></div>
+      <div class="card"><div class="cabG"><b class="tit">Vendas por canal</b><span class="leg" data-leg></span></div><div id="grafcanal"><p class="vazio">carregando…</p></div></div>
     </div>
-    <h2 style="display:flex;align-items:baseline;gap:10px">Lucro venda a venda
-      <span style="font-family:var(--sans);font-size:.76rem;letter-spacing:0;text-transform:none;color:var(--t2);font-weight:400">o que sobrou de cada pedido</span></h2>
-    <div class="card" id="lucroVendas" style="padding:14px 18px;overflow-x:auto"><p class="vazio">carregando…</p></div>
-    <h2>Vendas por canal</h2>
-    <div class="card" style="padding:6px 14px;overflow-x:auto" id="porcanal"><p class="vazio">carregando…</p></div>
-    <h2 style="display:flex;align-items:center;gap:12px">Top 10 mais vendidos
+    <h2>Resultado de cada canal</h2>
+    <div class="card" style="padding:6px 14px;overflow-x:auto" id="porcanal"><p class="vazio carregando">Calculando o resultado de cada canal…</p></div>
+    <h2 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">Mais vendidos
       <span class="chips" id="topModo" style="margin:0">
         <button class="chip atv" data-m="var">Por variação</button>
         <button class="chip" data-m="prod">Por produto</button>
       </span></h2>
-    <div class="card" id="topskus"><p class="vazio">carregando…</p></div>`;
+    <div class="card" id="topskus"><p class="vazio">carregando…</p></div>
+    <h2 style="display:flex;align-items:baseline;gap:10px">Lucro venda a venda
+      <span style="font-family:var(--sans);font-size:.82rem;color:var(--t2);font-weight:400">o que sobrou de cada pedido</span></h2>
+    <div class="card" id="lucroVendas" style="padding:14px 18px;overflow-x:auto"><p class="vazio">carregando…</p></div>`;
   primeirosPassos(d);
   const chipsCanal = ()=>{
     document.getElementById("fCanais").innerHTML = [["todos","Todos"],...Object.keys(NOMES).map(k=>[k,NOMES[k][0]])]
@@ -964,7 +1025,7 @@ async function carregarLucroVendas(){
   if(vez !== DASH_VEZ || !document.getElementById("lucroVendas")) return;
   if(!res.success) return el.innerHTML = `<p class="vazio">${esc(humano(res.error))}</p>`;
   const R = res.resultado, t = R.totais;
-  desenhaConta(R);
+  DASH_L = R; desenhaConta(R); desenhaCanais(); previsaoSobra();
   if(!R.linhas.length) return el.innerHTML = `<p class="vazio">Nenhuma venda no período.</p>`;
   const lucroCompleto = t.sem_custo === 0;
   const semVenda = lucroCompleto && R.config?.imposto_pct!=null ? Number(R.ads.sem_venda)||0 : 0;
@@ -1017,32 +1078,35 @@ function desenhaConta(R){
   </div>`;
   const t = R.totais, cfg = R.config||{};
   const bruto = Number(t.receita)||0;
-  const doBruto = v => bruto ? String((v/bruto*100).toFixed(1)).replace(".",",")+"% do faturamento" : "";
+  // a fatia do período anterior mostra se a taxa, o custo ou o Ads pesou mais agora
+  const a = DASH_A && DASH_A.totais, brutoA = a ? Number(a.receita)||0 : 0;
+  const fatia = (v,b) => (v/b*100).toFixed(1).replace(".",",")+"%";
+  const doBruto = (v,antes) => bruto ? fatia(v,bruto)+(brutoA&&antes!=null ? `, antes ${fatia(antes,brutoA)}` : " do faturamento") : "";
   const temCusto = t.pedidos ? t.sem_custo===0 : cfg.custo_pct!=null;
   const temImposto = cfg.imposto_pct!=null;
   const completo = temCusto && temImposto;
   // Ads do ML no período inteiro, inclusive o gasto em anúncio que não vendeu
   const ads = R.ads.total_ml;
   const sobra = completo ? Number(t.lucro) - (Number(R.ads.sem_venda)||0)
-                         : bruto - Number(t.taxa) - Number(t.frete) - (ads||0);
+                         : bruto - Number(t.taxa) - Number(t.frete) - (temImposto ? Number(t.imposto) : 0) - (ads||0);
   const pctSobra = bruto ? Math.round(sobra/bruto*100) : 0;
 
   fs.innerHTML =
     passo("Faturamento", brl(bruto), "tudo que entrou no período")
-  + passo("Comissão do canal", "&minus; "+brl(t.taxa), doBruto(t.taxa))
-  + passo("Frete que você pagou", "&minus; "+brl(t.frete), "")
+  + passo("Comissão do canal", "&minus; "+brl(t.taxa), doBruto(t.taxa,a&&a.taxa))
+  + passo("Frete que você pagou", "&minus; "+brl(t.frete), doBruto(t.frete,a&&a.frete))
   + passo("Custo dos produtos",
           temCusto ? "&minus; "+brl(t.custo) : null,
-          temCusto ? doBruto(t.custo) : "não informado")
+          temCusto ? doBruto(t.custo,a&&!a.sem_custo?a.custo:null) : "não informado")
   + passo("Imposto",
           temImposto ? "&minus; "+brl(t.imposto) : null,
           temImposto ? doBruto(t.imposto) : "não informado")
   + passo("Ads",
-          ads!=null ? "&minus; "+brl(ads) : null,
-          ads!=null ? "Mercado Livre · "+doBruto(ads) : "sem gasto no período")
+          ads ? "&minus; "+brl(ads) : null,
+          ads ? "Mercado Livre · "+doBruto(ads) : "sem gasto no período")
   + passo(completo ? "Sobra" : "Sobra parcial", brl(sobra),
-          completo ? pctSobra+"% do faturamento"
-                   : "antes do custo e do imposto &mdash; "+pctSobra+"% do faturamento",
+          completo ? pctSobra+"% do faturamento"+(brutoA&&!a.sem_custo ? ` ${seta(sobra, Number(a.lucro)-(Number(DASH_A.ads.sem_venda)||0))}` : "")
+                   : `antes do ${!temCusto&&!temImposto?"custo e do imposto":temCusto?"imposto":"custo dos produtos"}, ${pctSobra}% do faturamento`,
           "fim")
   + (completo ? `<div class="acoes"><span>Custo e imposto informados: a conta está completa.</span><button class="mini" id="cfgFin">Mudar imposto</button></div>`
     : `<div class="acoes"><span><b>Este resultado ainda vai diminuir.</b> ${!temCusto&&!temImposto?"Falta informar o custo dos produtos e o imposto.":!temCusto?`Falta o custo do produto em ${t.sem_custo} venda${t.sem_custo>1?"s":""}.`:"Falta informar o imposto."}</span>
@@ -1053,25 +1117,81 @@ function desenhaConta(R){
 
 // Trocou o filtro antes de a resposta chegar: a atrasada é descartada, senão o
 // número de um período aparecia com o nome de outro.
-let DASH_VEZ = 0;
+let DASH_VEZ = 0, DASH_D = null, DASH_L = null, DASH_A = null, DASH_P = null; // dados, lucro, lucro anterior, previsão
+const TELA_NOME = { precos:"Abrir Precificação", produtos:"Abrir Produtos", ads:"Abrir Ads", ia:"Abrir Gestão IA", pedidos:"Abrir Pedidos", pesquisa:"Abrir Pesquisa" };
+async function carregarPrevisao(vez){
+  const el = document.getElementById("previsao"); if(!el) return;
+  el.hidden = PERIODO!=="mes"; DASH_P = null; if(el.hidden) return; // a previsão é sempre do mês atual
+  el.innerHTML = `<p class="vazio carregando">Calculando como o mês deve fechar…</p>`;
+  const x = await acaoApi("previsao_mes",{ canal:FDASH.canal }); if(vez!==DASH_VEZ) return;
+  const n = x.success && x.resultado.numeros; if(!n || !n.projecao) return el.hidden = true;
+  DASH_P = n;
+  const [ano,mes] = n.mes.split("-"), nomeMes = MESES[+mes-1].toLowerCase(), antes = MESES[(+mes+10)%12].toLowerCase(), v = n.mes_anterior ? varia(n.projecao,n.mes_anterior) : null;
+  el.innerHTML = `<div class="prevN"><b class="tit">Previsão de ${nomeMes}</b><div class="grande">${brl(n.projecao)}</div>
+      <p>Deve fechar entre <b>${brl(n.minimo)}</b> e <b>${brl(n.maximo)}</b>.${n.pouco_historico?" Ainda há poucos dias de venda: a previsão melhora com o tempo.":""}</p>
+      <dl>${v!=null?`<div><dt>Contra ${antes}</dt><dd>${seta(n.projecao,n.mes_anterior)||"igual"} <small>${brl(n.mes_anterior)}</small></dd></div>`:""}
+        <div><dt>Ritmo por dia</dt><dd>${brl(n.ritmo_por_dia)}</dd></div>
+        ${n.meta?`<div><dt>Meta de ${brl(n.meta)}</dt><dd>${n.pct_meta}%</dd></div>${n.falta_por_dia?`<div><dt>Para bater a meta</dt><dd>${brl(n.falta_por_dia)} <small>por dia</small></dd></div>`:""}`:""}
+        <div id="prevSobra" hidden></div></dl></div>
+    <div class="prevG">${grafPrevisao(n)}</div>
+    <div class="prevIA" id="prevIA"></div>`;
+  previsaoSobra();
+  const chave = `sp_prev_${CACHE.painel.loja.id}_${FDASH.canal}`, caixa = document.getElementById("prevIA");
+  const mostra = (a,quando) => { caixa.innerHTML = `<p class="lei">${esc(a.leitura)}</p>${a.acoes.length?`<ol>${a.acoes.map(q=>`<li><span>${esc(q.texto)}</span><button class="mini" data-ir="${q.tela}">${TELA_NOME[q.tela]}</button></li>`).join("")}</ol>`:""}<small>Análise da IA de ${quando}. Confira antes de decidir. <button class="link" id="prevRefaz">Refazer</button></small>`;
+    caixa.querySelectorAll("[data-ir]").forEach(b=>b.onclick=()=>irPara(b.dataset.ir)); document.getElementById("prevRefaz").onclick = analisa; };
+  const convite = () => { caixa.innerHTML = `<span>A IA compara produtos e canais com o mês passado e diz o que está puxando o resultado.</span><button class="btn" id="prevAnalisa">Analisar com a IA</button>`; document.getElementById("prevAnalisa").onclick = analisa; };
+  const analisa = async()=>{ caixa.innerHTML = `<span class="carregando">A IA está lendo as suas vendas…</span>`;
+    const r = await acaoApi("previsao_mes",{ canal:FDASH.canal, ia:true }); if(vez!==DASH_VEZ) return;
+    if(!r.success || !r.resultado.analise){ convite(); return toast(humano(r.error||"A IA não respondeu agora. Tente de novo.")); }
+    const g = { dia:hoje(0), hora:new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}), a:r.resultado.analise }; lsGrava(chave,JSON.stringify(g)); mostra(g.a,"hoje às "+g.hora); };
+  let g = null; try { g = JSON.parse(lsLe(chave)||"null"); } catch(e) {}
+  g && g.dia===hoje(0) ? mostra(g.a,"hoje às "+g.hora) : convite();
+}
+// com custo e imposto completos, a previsão também diz quanto deve sobrar
+function previsaoSobra(){
+  const el = document.getElementById("prevSobra"), t = DASH_L && DASH_L.totais; if(!el || !DASH_P || !t || !t.receita) return;
+  const ok = t.sem_custo===0 && DASH_L.config?.imposto_pct!=null; el.hidden = !ok;
+  if(ok) el.innerHTML = `<dt>Deve sobrar</dt><dd style="color:var(--n)">${brl((t.lucro-(Number(DASH_L.ads.sem_venda)||0))/t.receita*DASH_P.projecao)}</dd>`;
+}
+// Mesma conta do lucro venda a venda, somada por canal
+function desenhaCanais(){
+  const el = document.getElementById("porcanal"), R = DASH_L; if(!el || !R) return;
+  const l = R.por_canal||[]; if(!l.length) return el.innerHTML = "<p class='vazio'>Sem vendas no período.</p>";
+  const antes = DASH_D?.anterior?.comparavel ? DASH_D.anterior.por_canal : null, temImposto = R.config?.imposto_pct!=null;
+  const pct = (v,b) => b ? (v/b*100).toFixed(1).replace(".",",")+"%" : "—", sub = x => `<br><small>${x}</small>`, tira = v => v ? "&minus; "+brl(v) : "—";
+  const total = { ...R.totais, canal:null }, linha = v => { const semCusto = v.sem_custo>0, fim = semCusto ? v.sobra : v.lucro, a = v.canal ? antes?.[v.canal]?.total : antes && DASH_D.anterior.total;
+    return `<tr class="${v.canal?"":"tot"}"><td style="white-space:nowrap">${v.canal?`${ico(v.canal,17)} ${NOMES[v.canal]?.[0]||v.canal}`:"Total"}</td><td>${v.pedidos}</td><td>${v.pecas}</td><td>${brl(v.pedidos?v.receita/v.pedidos:0)}</td>
+      <td><b>${brl(v.receita)}</b>${a?`<br>${seta(v.receita,a)}`:""}</td><td>${tira(v.taxa)}${sub(pct(v.taxa,v.receita))}</td><td>${tira(v.frete)}</td><td>${temImposto?tira(v.imposto):"falta"}</td><td>${tira(v.ads)}</td>
+      <td>${semCusto?`<span class="falta">falta em ${v.sem_custo}</span>`:tira(v.custo)+sub("bruta "+pct(v.receita-v.custo,v.receita))}</td><td><b style="color:${fim<0?"var(--no)":semCusto?"var(--t)":"var(--n)"}">${brl(fim)}</b>${sub(semCusto?"antes do custo":pct(fim,v.receita))}</td></tr>`; };
+  el.innerHTML = `<table class="tabela canais"><tr><th>Canal</th><th>Pedidos</th><th>Peças</th><th>Ticket</th><th>Vendido</th><th>Comissão</th><th>Frete</th><th>Imposto</th><th>Ads</th><th>Custo</th><th>Sobra</th></tr>${l.map(linha).join("")}${l.length>1?linha(total):""}</table>`;
+}
 async function carregarDash(){
   const vez = ++DASH_VEZ;
   const pedido = {...FDASH};
   const fsCarr = document.getElementById("finstrip");
   if(fsCarr) fsCarr.innerHTML = "";
-  carregarLucroVendas();
+  DASH_D = DASH_L = DASH_A = null;
+  const pcCarr = document.getElementById("porcanal"); if(pcCarr) pcCarr.innerHTML = `<p class="vazio carregando">Calculando o resultado de cada canal…</p>`;
+  const lucroPronto = carregarLucroVendas();
+  carregarPrevisao(vez);
   const res = await acaoApi("dados_pedidos", pedido);
   if(vez !== DASH_VEZ) return;
   const r = res.success ? res.resultado : { erro: res.error };
   {
     const k = document.getElementById("kpis"); if(!k) return;
     if(r.erro){ k.innerHTML = `<p class='vazio'>${esc(humano(r.erro))}</p>`; return; }
-    const pecaPorPed = r.dias30.pedidos ? (r.produtos_vendidos/r.dias30.pedidos) : 0;
-    k.innerHTML = `
-      <div><div class="lbl">Pedidos</div><div class="val">${r.dias30.pedidos}</div><div class="sub">pagos no período</div></div>
-      <div><div class="lbl">Peças</div><div class="val">${r.produtos_vendidos??"—"}</div><div class="sub">${pecaPorPed?pecaPorPed.toFixed(2).replace(".",",")+" por pedido":"no período"}</div></div>
-      <div><div class="lbl">Ticket médio</div><div class="val">${brl(r.dias30.ticket)}</div><div class="sub">por pedido pago</div></div>
-      <div id="metacard"></div>`;
+    DASH_D = r; desenhaCanais();
+    const an = r.anterior?.comparavel ? r.anterior : null, qtd = v => Number(v||0).toLocaleString("pt-BR");
+    const kpi = (rot,val,agora,antes,fmt,sem)=>`<div><div class="lbl">${rot}</div><div class="val">${val}</div><div class="sub">${an?`${seta(agora,antes)} antes ${fmt(antes)}`:sem}</div></div>`;
+    k.innerHTML = kpi("Faturamento",brl(r.dias30.total),r.dias30.total,an?.total,brl,"tudo que entrou no período")
+      + kpi("Pedidos",qtd(r.dias30.pedidos),r.dias30.pedidos,an?.pedidos,qtd,"pagos no período")
+      + kpi("Peças",qtd(r.produtos_vendidos),r.produtos_vendidos,an?.pecas,qtd,"no período")
+      + kpi("Ticket médio",brl(r.dias30.ticket),r.dias30.ticket,an?.ticket,brl,"por pedido pago") + `<div id="metacard"></div>`;
+    document.querySelectorAll("[data-leg]").forEach(e=>e.innerHTML = an ? `<i></i>${diaCurto(FDASH.de)} a ${diaCurto(FDASH.ate)}<i class="${e.closest(".card").querySelector("#grafico")?"tr":"an"}"></i>${diaCurto(an.de)} a ${diaCurto(an.ate)}` : "");
+    // a conta do período anterior vem por último: não segura a tela
+    if(an) lucroPronto.then(async()=>{ if(vez!==DASH_VEZ || !DASH_L) return;
+      const x = await acaoApi("lucro_por_venda",{ de:an.de, ate:an.ate, canal:FDASH.canal, mesma_hora:!!an.parcial }); if(vez!==DASH_VEZ || !x.success) return;
+      DASH_A = x.resultado; desenhaConta(DASH_L); });
     // a conta completa confere cada venda no marketplace e demora mais: o
     // faturamento já aparece enquanto isso
     const fsE = document.getElementById("finstrip");
@@ -1080,7 +1200,7 @@ async function carregarDash(){
     if(pt){
       const dt = x=>{ const [a,m,dd]=String(x).split("-"); return dd&&m&&a?`${dd}/${m}/${a}`:x; };
       const canalTxt = FDASH.canal&&FDASH.canal!=="todos" ? (NOMES[FDASH.canal]||[FDASH.canal])[0] : "todos os canais";
-      pt.textContent = `${dt(FDASH.de)} a ${dt(FDASH.ate)} · ${canalTxt}`;
+      pt.textContent = `${dt(FDASH.de)} a ${dt(FDASH.ate)} · ${canalTxt}` + (an ? `, comparado com ${dt(an.de)} a ${dt(an.ate)}${an.parcial?" até esta hora":""}` : r.anterior ? ". Ainda não há histórico do período anterior para comparar" : "");
     }
     const f = r.financeiro||{};
     const meta = f.meta_mes ? Number(f.meta_mes) : null;
@@ -1097,47 +1217,29 @@ async function carregarDash(){
       if(!meta) mc.innerHTML = `<div class="lbl">Meta do mês</div><button class="mini" id="defMeta" style="margin-top:12px">Definir meta</button>`;
       else if(!vale) mc.innerHTML = `<div class="lbl">Meta do mês</div><div class="val">${brl(meta)}</div><div class="sub">acompanhe no Mês atual, com todos os canais</div>`;
       else {
-        const pctV = Math.round(r.dias30.total/meta*100), delta = r.dias30.total-meta*diaMes/diasMes;
-        mc.innerHTML = `<div class="lbl">Meta do mês</div><div class="val">${pctV}%</div><div class="barra"><i style="width:${Math.min(100,pctV)}%;background:var(--n)"></i></div>
-          <div class="sub">de ${brl(meta)} · <b style="color:${delta>=0?"var(--n)":"var(--no)"}">${brl(Math.abs(delta))} ${delta>=0?"à frente":"atrás"}</b> do ritmo <button class="link" id="defMeta" style="text-decoration:underline;padding:0">mudar</button></div>`;
+        const pctV = Math.round(r.dias30.total/meta*100), prazo = Math.round(diaMes/diasMes*100), delta = r.dias30.total-meta*diaMes/diasMes;
+        const bar = (n,v,cor)=>`<div class="mt"><span>${n}</span><div class="barra"><i style="width:${Math.min(100,v)}%;background:${cor}"></i></div><b>${v}%</b></div>`;
+        mc.innerHTML = `<div class="lbl">Meta de ${MESES[agora.getMonth()].toLowerCase()} <button class="link" id="defMeta">mudar</button></div>${bar("Valor",pctV,"var(--n)")}${bar("Prazo",prazo,"#9AA59F")}
+          <div class="sub"><b style="color:${delta>=0?"var(--n)":"var(--no)"}">${brl(Math.abs(delta))} ${delta>=0?"à frente":"atrás"}</b> do ritmo de ${brl(meta)}</div>`;
       }
       const bm = document.getElementById("defMeta"); if(bm) bm.onclick = defineMeta;
     }
     const gc = document.getElementById("grafcanal");
-    if(gc) gc.innerHTML = grafCanais(r.por_canal||{});
+    if(gc) gc.innerHTML = grafCanais(r.por_canal||{}, an?.por_canal);
     const csvB = document.getElementById("csv");
     if(csvB) csvB.onclick = ()=>{
-      const num = v => v!=null ? Number(v).toFixed(2) : "";
-      const linhas = [["Loja","Pedidos","Ticket Medio","Quantidade","Custo","Valor","Frete","Valor Peca","Margem Bruta %","Impostos","Taxas","Margem Contribuicao %","Contribuicao R$"].join(";")];
-      for(const [cn,v] of Object.entries(r.por_canal||{})) linhas.push([(NOMES[cn]||[cn])[0],v.pedidos,num(v.pedidos?v.total/v.pedidos:0),v.quantidade,num(v.custo),num(v.total),num(v.frete),num(v.valor_peca),num(v.margem_bruta_pct),num(v.impostos),num(v.taxa),num(v.margem_contrib_pct),num(v.contribuicao)].join(";"));
-      linhas.push(["TOTAL",r.dias30.pedidos,num(r.dias30.ticket),r.produtos_vendidos,num(f.custo),num(r.dias30.total),num(f.frete),"",num(f.margem_bruta_pct),num(f.impostos),num(f.taxa),num(f.margem_contrib_pct),num(f.contribuicao)].join(";"));
-      const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob(["﻿"+linhas.join("\n")],{type:"text/csv"})); a.download="vendas-por-canal.csv"; a.click();
+      if(!DASH_L) return toast("Ainda estou fechando a conta de cada canal. Tente em alguns segundos.");
+      const num = v => v!=null ? Number(v).toFixed(2).replace(".",",") : "", p = (v,b) => b ? num(v/b*100) : "";
+      const linha = (nome,v)=>{ const c = !v.sem_custo; return [nome,v.pedidos,v.pecas,num(v.pedidos?v.receita/v.pedidos:0),num(v.receita),num(v.taxa),p(v.taxa,v.receita),num(v.frete),num(v.imposto),num(v.ads),c?num(v.custo):"",c?p(v.receita-v.custo,v.receita):"",num(c?v.lucro:v.sobra),p(c?v.lucro:v.sobra,v.receita)].join(";"); };
+      const linhas = ["Canal;Pedidos;Peças;Ticket médio;Vendido;Comissão;Comissão %;Frete;Imposto;Ads;Custo;Margem bruta %;Sobra;Sobra %",...DASH_L.por_canal.map(v=>linha((NOMES[v.canal]||[v.canal])[0],v)),linha("TOTAL",DASH_L.totais)];
+      const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob(["\ufeff"+linhas.join("\n")],{type:"text/csv"})); a.download=`vendas-por-canal-${FDASH.de}-a-${FDASH.ate}.csv`; a.click();
     };
     const g = document.getElementById("grafico");
-    if(g) g.innerHTML = (r.por_dia||[]).some(x=>x.total) ? grafBarras(r.por_dia) : "<p class='vazio'>Sem vendas no período — sincronize na aba Pedidos.</p>";
+    if(g) g.innerHTML = (r.por_dia||[]).some(x=>x.total) ? grafBarras(r.por_dia, an && an.por_dia.length===r.por_dia.length || an && PERIODO==="mes" ? an.por_dia : null) : "<p class='vazio'>Sem vendas no período — sincronize na aba Pedidos.</p>";
     const st = document.getElementById("situacao");
     if(st && r.situacao){
-      const tot = r.situacao.pagos + r.situacao.cancelados || 1;
-      st.innerHTML = `<b class="tit">Situação</b>
-        <div style="font-size:.78rem;color:var(--t2);margin-top:6px">Pagos (${r.situacao.pagos}/${tot})</div><div class="barra"><i style="width:${Math.round(r.situacao.pagos/tot*100)}%;background:var(--n)"></i></div>
-        <div style="font-size:.78rem;color:var(--t2);margin-top:6px">Cancelados (${r.situacao.cancelados}/${tot})</div><div class="barra"><i style="width:${Math.round(r.situacao.cancelados/tot*100)}%;background:#A33A2A"></i></div>`;
-    }
-    const pcEl = document.getElementById("porcanal");
-    const pct = v => v!=null ? String(typeof v==="number"?v.toFixed(2):v).replace(".",",")+"%" : "—";
-    const din = v => v!=null ? brl(v) : "—";
-    if(pcEl){
-      const linhas = Object.entries(r.por_canal||{});
-      const tem = campo => linhas.some(([,v])=>v[campo]!=null);
-      const th = t=>`<th style="text-align:right">${t}</th>`;
-      const td = (x,extra)=>`<td style="text-align:right;font-family:var(--mono);white-space:nowrap;${extra||""}">${x}</td>`;
-      const leve = "color:var(--t2)";
-      const COL = [["Pedidos",v=>v.pedidos],["Ticket médio",v=>brl(v.pedidos?v.total/v.pedidos:0)],["Vendido",v=>"<b>"+brl(v.total)+"</b>"],["Comissão",v=>brl(v.taxa),leve],["Frete",v=>din(v.frete),leve],
-        ...(tem("impostos")?[["Imposto",v=>din(v.impostos),leve]]:[]), ...(tem("custo")?[["Custo",v=>din(v.custo),leve]]:[]),
-        ...(tem("contribuicao")?[["Sobra",v=>"<b style='color:var(--n)'>"+din(v.contribuicao)+"</b>"],["Margem",v=>pct(v.margem_contrib_pct)]]:[])];
-      const soma = { pedidos:r.dias30.pedidos, total:r.dias30.total, taxa:f.taxa, frete:f.frete, impostos:f.impostos, custo:f.custo, contribuicao:f.contribuicao, margem_contrib_pct:f.margem_contrib_pct };
-      pcEl.innerHTML = linhas.length ? `<table class="tabela"><tr><th>Loja</th>${COL.map(x=>th(x[0])).join("")}</tr>
-        ${linhas.map(([cn,v])=>`<tr><td style="white-space:nowrap">${ico(cn,17)} ${(NOMES[cn]||[cn])[0]}</td>${COL.map(x=>td(x[1](v),x[2])).join("")}</tr>`).join("")}
-        ${linhas.length>1?`<tr><td><b>Total</b></td>${COL.map(x=>td(x[1](soma),x[2])).join("")}</tr>`:""}</table>` : "<p class='vazio'>Sem vendas no período.</p>";
+      const tot = r.situacao.pagos + r.situacao.cancelados;
+      st.innerHTML = tot ? `${r.situacao.pagos} pedidos pagos e ${r.situacao.cancelados} não pagos ou cancelados (${(r.situacao.cancelados/tot*100).toFixed(1).replace(".",",")}%)` : "";
     }
     const desenhaTop = modo=>{
       const ts = document.getElementById("topskus"); if(!ts) return;
@@ -3696,12 +3798,14 @@ function viewCanais(c){
 // Quem chega pelo rodapé de uma tela cai direto na seção dela.
 let AJUDA_ALVO = "";
 const AJUDA = {
-  dashboard: { t:"Dashboard", p:"Quanto você vendeu e quanto sobrou no período.", passos:[
+  dashboard: { t:"Dashboard", p:"Quanto você vendeu, quanto sobrou e como o mês deve fechar.", passos:[
     "A tela abre no <b>Mês atual</b>. Troque para Hoje, 7 dias, 30 dias ou <b>Mês anterior</b>, ou use <b>Personalizado</b> para escolher as datas. Todos os números seguem esse período e o canal.",
-    "A faixa da conta vai do faturamento até a sobra: tira a comissão do canal, o frete que você pagou, o custo, o imposto e o Ads.",
-    "Use <b>Preencher custos</b> e <b>Informar imposto</b>. Enquanto faltar um deles, a sobra aparece como parcial.",
+    "Cada número vem comparado com o período anterior. No mês atual, são os mesmos dias do mês passado, até a mesma hora. Sem histórico daquela época, a comparação não aparece.",
+    "<b>Previsão</b>: usa o ritmo do seu mês e o peso de cada dia da semana. A faixa clara mostra entre quanto e quanto o mês deve fechar. Datas como Natal e Black Friday não entram na conta.",
+    "<b>Analisar com a IA</b>: ela compara produtos e canais com o mês passado e sugere o que fazer. A conta é do sistema; a IA só escreve a leitura.",
+    "A faixa da conta vai do faturamento até a sobra: tira a comissão do canal, o frete que você pagou, o custo, o imposto e o Ads. Enquanto faltar custo ou imposto, a sobra aparece como parcial.",
     "<b>Lucro venda a venda</b> mostra cada venda. <b>Conciliado</b> é o valor que o marketplace já fechou; <b>estimado</b> usa a tabela do canal até ele fechar.",
-    "Em <b>Definir meta</b> você coloca quanto quer vender no mês e acompanha o ritmo. <b>Baixar planilha</b> traz as vendas por canal.",
+    "Em <b>Definir meta</b> você coloca quanto quer vender no mês. <b>Baixar planilha</b> traz o resultado de cada canal.",
   ]},
   pedidos: { t:"Pedidos", p:"Os pedidos de todos os canais num lugar só, com nota e etiqueta.", passos:[
     "Os pedidos chegam sozinhos várias vezes por dia. Pra puxar agora, clique em <b>Sincronizar</b>.",

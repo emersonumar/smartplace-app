@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
 <style>
 /* Mesmo livro-caixa do painel: papel quente, tinta preta, régua no lugar do
    cartão flutuante, verde só onde o dinheiro sobra. Tokens iguais aos de /app/. */
 :root{--g:#FBFAF7;--p:#FFFFFF;--p2:#F5F3EE;--l:#DCD7CC;--l2:#C9C3B6;--fina:#EFECE5;
 --n:#1F6B4A;--nd:#EDF3EE;--no:#A33A2A;--gold:#C08A2A;--acc:#1A1815;
 --t:#1A1815;--t2:#5C574E;--t3:#8A8378;
---sans:'Public Sans',system-ui,-apple-system,sans-serif;--disp:'Instrument Serif',Georgia,serif}
+--sans:'Geist',system-ui,-apple-system,sans-serif;--disp:var(--sans)}
 *{margin:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:var(--g);color:var(--t);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -249,6 +249,9 @@ footer .dir{margin-left:auto}
   .topo nav .btn{font-size:.76rem;padding:8px 10px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* Letra única (Geist), a mesma do sistema */
+body{text-rendering:geometricPrecision}h1,h2,h3{font-weight:600;letter-spacing:-.035em}h1 em,h2 em,h3 em{font-style:normal}
+.logo{font-weight:600;font-size:1.2rem;letter-spacing:-.03em}.conta .sobra strong,.plano .val,.fundador .val,.passos .n{font-weight:600;letter-spacing:-.035em}
 </style>
 </head>
 <body>
@@ -301,7 +304,7 @@ footer .dir{margin-left:auto}
 
 <div class="vitrine"><div class="w">
   <figure>
-    <div class="tela"><picture><source media="(max-width:760px)" srcset="/img/painel/m-dash.webp" width="780" height="1300"><img src="/img/painel/dash.webp" width="1400" height="875" alt="Dashboard do SmartPlace: faturamento, pedidos, meta do mês e a conta do faturamento até a sobra"></picture></div>
+    <div class="tela"><picture><source media="(max-width:760px)" srcset="/img/painel/m-dash.webp?v=2" width="780" height="1300"><img src="/img/painel/dash.webp?v=2" width="1400" height="875" alt="Dashboard do SmartPlace: faturamento, pedidos, meta do mês e a conta do faturamento até a sobra"></picture></div>
     <figcaption>Telas da loja de demonstração, com dados fictícios.</figcaption>
   </figure>
 </div></div>
@@ -376,7 +379,7 @@ footer .dir{margin-left:auto}
         <li>Meta do mês com o ritmo do dia, filtro por canal e exportação pra planilha</li>
       </ul>
     </div>
-    <figure class="tela"><picture><source media="(max-width:760px)" srcset="/img/painel/m-lucro.webp" width="780" height="1300"><img src="/img/painel/lucro.webp" width="1400" height="875" loading="lazy" alt="Tabela de lucro venda a venda com valor, taxas, frete, imposto, custo, lucro e margem de cada pedido"></picture></figure>
+    <figure class="tela"><picture><source media="(max-width:760px)" srcset="/img/painel/m-lucro.webp?v=2" width="780" height="1300"><img src="/img/painel/lucro.webp?v=2" width="1400" height="875" loading="lazy" alt="Tabela de lucro venda a venda com valor, taxas, frete, imposto, custo, lucro e margem de cada pedido"></picture></figure>
   </article>
 
   <article class="rec inv">
@@ -391,7 +394,7 @@ footer .dir{margin-left:auto}
       </ul>
     </div>
     <div class="par">
-      <figure class="tela"><picture><source media="(max-width:760px)" srcset="/img/painel/m-pedidos.webp" width="780" height="1300"><img src="/img/painel/pedidos.webp" width="1400" height="875" loading="lazy" alt="Fila de pedidos com Mercado Livre, Shopee e TikTok Shop juntos"></picture></figure>
+      <figure class="tela"><picture><source media="(max-width:760px)" srcset="/img/painel/m-pedidos.webp?v=2" width="780" height="1300"><img src="/img/painel/pedidos.webp?v=2" width="1400" height="875" loading="lazy" alt="Fila de pedidos com Mercado Livre, Shopee e TikTok Shop juntos"></picture></figure>
       <figure class="tela etq"><img src="/img/painel/etiqueta.webp" width="600" height="900" loading="lazy" alt="Etiqueta de envio com a lista de itens do pedido impressa na parte de baixo"></figure>
     </div>
   </article>
