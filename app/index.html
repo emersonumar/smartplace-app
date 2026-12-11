@@ -2379,7 +2379,7 @@ async function regrasDeImposto(f, recarrega){
     ${Object.entries(regras).sort().map(([k,r])=>`<tr><td><b>${esc(k)}</b><small>${doNcm(k)} produto${doNcm(k)===1?"":"s"}</small></td><td>${esc(r.grupo)}</td><td>CFOP ${esc(r.dentro.cfop)}, CST ${esc(r.dentro.cst)}${r.cest?`<small>CEST ${esc(r.cest)}</small>`:""}</td><td>CST ${esc(r.fora.cst)}<small>CPF 6108, CNPJ 6102</small></td><td>CST ${esc(r.pis)}</td>
       <td>${ok(r)?`<span class="pill ok">Confirmado</span>`:`<span class="pill est">A confirmar</span>`}</td><td><button class="mini" data-rg="${esc(k)}">Editar</button></td></tr>`).join("")}</table></div>
     ${semRegra.length?`<p style="font-size:.84rem;color:var(--no);margin:12px 0 0">Sem regra, não sai nota: NCM ${semRegra.map(esc).join(", ")}.</p>`:""}
-    <p style="font-size:.78rem;color:var(--t3);margin:10px 0 0">ICMS de 17% dentro de MS e 12% para fora (4% em produto importado). Para consumidor de outro estado, a nota calcula o DIFAL com a alíquota de lá.</p>`;
+    <p style="font-size:.78rem;color:var(--t3);margin:10px 0 0">ICMS de 17% dentro de MS e 12% para fora (4% em produto importado). ${f.recolhe_difal===false?"DIFAL: a loja não recolhe, e a nota leva o campo zerado.":"Para consumidor de outro estado, a nota calcula o DIFAL com a alíquota de lá."}</p>`;
   const edita = k => { const r = regras[k] || { grupo:"", dentro:{ cfop:"5102", cst:"00" }, fora:{ cst:"00" }, pis:"01", confirmado:{} };
     formulario(k ? `Regra do NCM ${k}` : "Nova regra de imposto",[
       { id:"ncm", rot:"NCM", req:true, exemplo:"23099090", dica:"8 dígitos, ou só os 4 primeiros para valer para o grupo todo" },
