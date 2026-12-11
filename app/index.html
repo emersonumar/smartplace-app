@@ -454,6 +454,7 @@ h1{font-weight:600;font-size:1.7rem;letter-spacing:-.03em;line-height:1.2}
 .fatF{max-height:220px;overflow:auto;margin:0 0 18px;padding-left:18px;font-size:.86rem;line-height:1.5}.fatT{margin:14px 0 18px!important;text-align:right}.avisoR{background:var(--nof);color:var(--no);padding:11px 14px;border-radius:8px}
 @media(max-width:720px){.pedDatas{display:grid;grid-template-columns:1fr auto;width:100%;margin:0}.pedDatas label{display:flex;gap:8px;align-items:center;min-width:0}.pedDatas label .busca{flex:1;width:100%}.pedDatas #mesSel{grid-column:1/-1}.pedLinha #buscaPed{flex:1 1 100%}.pedLinha #listaPed{flex:1}
   .tabela.ficha.peds td.linhaBts{border-top:1px solid var(--fina);margin-top:6px;padding-top:6px}.pedCards{gap:8px}.pedCards button{padding:11px 12px}.pedCards b{font-size:1.2rem}.pedDatas{flex-wrap:wrap}.pedLinha.acoes{justify-content:flex-start}.pedLinha.acoes .mini{flex:1 1 auto}.abas button{min-height:44px}.pedLinha .chips{max-width:100%}#impMenu{left:auto}.peds td:not(.nomeF) small{display:inline;margin-left:6px}.peds td.nomeF small{font-weight:400}.peds .icone{width:42px;height:42px}}
+.regras td{vertical-align:top}.regras small{display:block;font-size:.76rem;color:var(--t2);margin-top:2px}
 </style></head><body>
 <div class="topo" id="topo" style="display:none"><div class="topo-in">
   <div class="logo">Smart<em>Place</em> AI</div><button id="recolhe" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 7l-5 5 5 5"/></svg></button>
@@ -1518,12 +1519,20 @@ async function faturarLote(sel, aoFim){
   }
   if(parar) return;
   const prod = prontos[0]?.[1].ambiente==="produção", linhas = falta.map(([p,m])=>`<li><b>#${p.numero}</b> ${esc(m)}</li>`).join("");
-  d.innerHTML = geral ? `<h3>Ainda não dá para emitir</h3><p>Falta ${esc(geral.falta[0])}.\n\n${esc(geral.como_resolver)}</p><div><button class="btn sec" data-x>Fechar</button><button class="btn" data-fiscal>Abrir Fiscal</button></div>`
+  const botaoTeste = `<button class="btn sec" data-teste title="Mostra como a nota do pedido #${sel[0].numero} sairia. Não vale e não marca o pedido.">Nota de teste</button>`;
+  d.innerHTML = geral ? `<h3>Ainda não dá para emitir</h3><p>Falta ${esc(geral.falta[0])}.\n\n${esc(geral.como_resolver)}</p><div><button class="btn sec" data-x>Fechar</button>${botaoTeste}<button class="btn" data-fiscal>Abrir Fiscal</button></div>`
     : `<h3>Faturar pedidos</h3><dl class="fatR"><div><dt>Prontos para emitir</dt><dd>${prontos.length} de ${sel.length}</dd></div><div><dt>Total das notas</dt><dd>${brl(prontos.reduce((s,[,x])=>s+Number(x.total||0),0))}</dd></div><div><dt>Validade</dt><dd>${prontos.length?(prod?"Vale de verdade":"Teste, sem valor fiscal"):"—"}</dd></div></dl>
       ${linhas?`<p style="margin-bottom:6px"><b>Ficam de fora:</b></p><ul class="fatF">${linhas}</ul>`:""}${prontos.length&&prod?`<p>A nota só pode ser cancelada dentro do prazo da SEFAZ.</p>`:""}
-      <div><button class="btn sec" data-x>Cancelar</button>${prontos.length?`<button class="btn" data-ok>Emitir ${prontos.length===1?"1 nota":prontos.length+" notas"}</button>`:""}</div>`;
+      <div><button class="btn sec" data-x>Cancelar</button>${botaoTeste}${prontos.length?`<button class="btn" data-ok>Emitir ${prontos.length===1?"1 nota":prontos.length+" notas"}</button>`:""}</div>`;
   d.querySelector("[data-x]").onclick = ()=>d.close();
   const fis = d.querySelector("[data-fiscal]"); if(fis) fis.onclick = ()=>{ d.close(); irPara("fiscal"); };
+  d.querySelector("[data-teste]").onclick = async e=>{ const b = e.currentTarget; b.disabled = true; b.textContent = "Emitindo o teste…";
+    const r = await acaoApi("faturar_pedido",{ pedido_id:sel[0].id, confirmar:true, teste:true }), x = r.resultado||{}; b.disabled = false; b.textContent = "Nota de teste";
+    if(!r.success) return toast(humano(r.error));
+    if(x.pronto===false) return toast(x.como_resolver||"Não deu para montar a nota de teste.");
+    if(x.rejeitada) return toast("A SEFAZ recusou a nota de teste: "+x.motivo);
+    if(x.danfe) baixaPdf(x.danfe,`nota-de-teste-${x.numero}.pdf`);
+    toast(`Nota de teste nº ${x.numero} autorizada, sem valor fiscal.${x.difal?` DIFAL calculado: ${brl(x.difal)}.`:""}`,"ok"); };
   const ok = d.querySelector("[data-ok]"); if(!ok) return;
   ok.onclick = async()=>{ emitindo = true; let feitas = 0; const ruins = [];
     for(const [p] of prontos){ d.innerHTML = `<h3>Emitindo as notas</h3><p class="carregando">${feitas+ruins.length+1} de ${prontos.length}. Não feche esta janela.</p>`;
@@ -2353,6 +2362,42 @@ function preencheEmpresaSozinho(form){
   });
 }
 
+// Regime normal: o imposto muda por grupo de produto. Só a regra confirmada pelo
+// contador libera nota que vale; o resto emite só em teste.
+const CST_ICMS = [["00","00: tributado"],["60","60: já pago por substituição"],["40","40: isento"],["41","41: não tributado"]];
+const CST_PIS = [["01","01: tributado (0,65% e 3%)"],["04","04: monofásico"],["06","06: alíquota zero"],["07","07: isento"],["08","08: sem incidência"],["09","09: suspenso"]];
+async function regrasDeImposto(f, recarrega){
+  const el = document.getElementById("regrasNcm"), regras = f.regras || {};
+  const { data } = await sb.schema("smartplace").from("produtos").select("ncm").eq("loja_id", lojaAberta()).limit(5000);
+  const chaveDe = n => [n, n.slice(0,6), n.slice(0,4)].find(x=>regras[x]); // a regra mais específica vence
+  const doNcm = k => (data||[]).filter(p=>p.ncm && chaveDe(String(p.ncm))===k).length;
+  const semRegra = [...new Set((data||[]).map(p=>p.ncm).filter(n=>n && !chaveDe(String(n))))];
+  const ok = r => r.confirmado?.dentro && r.confirmado?.fora && r.confirmado?.pis, pend = Object.values(regras).filter(r=>!ok(r)).length;
+  el.innerHTML = `<div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap"><b class="tit">5. Imposto de cada grupo de produto</b><button class="mini" id="novaRegra" style="margin-left:auto">Nova regra</button></div>
+    <p style="font-size:.86rem;color:var(--t2);margin:6px 0 12px">No regime normal, o imposto depende do NCM. ${pend?`<b style="color:var(--gold)">${pend} ${pend>1?"grupos ainda precisam":"grupo ainda precisa"} da confirmação do contador</b>: até lá, esses produtos só saem em nota de teste.`:"Todas as regras foram confirmadas pelo contador."}</p>
+    <div style="overflow-x:auto"><table class="tabela regras"><tr><th>NCM</th><th>Grupo</th><th>Dentro de MS</th><th>Fora de MS</th><th>PIS e COFINS</th><th>Situação</th><th></th></tr>
+    ${Object.entries(regras).sort().map(([k,r])=>`<tr><td><b>${esc(k)}</b><small>${doNcm(k)} produto${doNcm(k)===1?"":"s"}</small></td><td>${esc(r.grupo)}</td><td>CFOP ${esc(r.dentro.cfop)}, CST ${esc(r.dentro.cst)}${r.cest?`<small>CEST ${esc(r.cest)}</small>`:""}</td><td>CST ${esc(r.fora.cst)}<small>CPF 6108, CNPJ 6102</small></td><td>CST ${esc(r.pis)}</td>
+      <td>${ok(r)?`<span class="pill ok">Confirmado</span>`:`<span class="pill est">A confirmar</span>`}</td><td><button class="mini" data-rg="${esc(k)}">Editar</button></td></tr>`).join("")}</table></div>
+    ${semRegra.length?`<p style="font-size:.84rem;color:var(--no);margin:12px 0 0">Sem regra, não sai nota: NCM ${semRegra.map(esc).join(", ")}.</p>`:""}
+    <p style="font-size:.78rem;color:var(--t3);margin:10px 0 0">ICMS de 17% dentro de MS e 12% para fora (4% em produto importado). Para consumidor de outro estado, a nota calcula o DIFAL com a alíquota de lá.</p>`;
+  const edita = k => { const r = regras[k] || { grupo:"", dentro:{ cfop:"5102", cst:"00" }, fora:{ cst:"00" }, pis:"01", confirmado:{} };
+    formulario(k ? `Regra do NCM ${k}` : "Nova regra de imposto",[
+      { id:"ncm", rot:"NCM", req:true, exemplo:"23099090", dica:"8 dígitos, ou só os 4 primeiros para valer para o grupo todo" },
+      { id:"grupo", rot:"Nome do grupo", req:true, exemplo:"Rações" },
+      { id:"cfop_dentro", rot:"CFOP dentro de MS", req:true, exemplo:"5102", dica:"5405 quando o ICMS já foi pago por substituição" },
+      { id:"cst_dentro", rot:"CST do ICMS dentro de MS", tipo:"select", opcoes:CST_ICMS },
+      { id:"cest", rot:"CEST", exemplo:"2200100", dica:"Só para produto com substituição tributária" },
+      { id:"cst_fora", rot:"CST do ICMS para fora de MS", tipo:"select", opcoes:CST_ICMS.filter(x=>x[0]!=="60") },
+      { id:"pis", rot:"CST de PIS e COFINS", tipo:"select", opcoes:CST_PIS, largo:true },
+      { id:"confirmado", rot:"O contador confirmou?", tipo:"select", opcoes:[["sim","Sim: pode emitir nota que vale"],["nao","Ainda não: só nota de teste"]], largo:true },
+    ],{ ncm:k||"", grupo:r.grupo, cfop_dentro:r.dentro.cfop, cst_dentro:r.dentro.cst, cest:r.cest||"", cst_fora:r.fora.cst, pis:r.pis, confirmado:(r.confirmado?.dentro&&r.confirmado?.fora&&r.confirmado?.pis)?"sim":"nao" }, async d=>{
+      if(k && d.ncm.replace(/\D/g,"")!==k) return { erro:"Para trocar o NCM, crie uma regra nova e apague esta." };
+      const x = await acaoApi("fiscal_regra_ncm",{ ...d, confirmado:d.confirmado==="sim" }); if(!x.success) return { erro:humano(x.error) };
+      toast("Regra salva.","ok"); recarrega(); }); };
+  document.getElementById("novaRegra").onclick = ()=>edita("");
+  el.querySelectorAll("[data-rg]").forEach(b=>b.onclick=()=>edita(b.dataset.rg));
+}
+
 async function viewFiscal(c){
   c.innerHTML = `<h1>Fiscal</h1><div class="sub-h1">Configure uma vez para emitir nota pelos pedidos</div><p class="vazio">Carregando…</p>`;
   const r = await acaoApi("fiscal_config", {});
@@ -2401,7 +2446,6 @@ async function viewFiscal(c){
            <button class="chip" id="btnEmpresa" style="background:var(--acc);color:#FBFAF7;border-color:var(--acc);font-weight:700">Preencher dados da empresa</button>`}
     </div>
 
-    ${f.aviso_regime ? `<div class="card" role="status" style="margin-bottom:12px;border-color:#A33A2A"><b class="tit" style="color:#A33A2A">Ainda não emita por aqui</b><p style="font-size:.88rem;color:var(--t2);margin:8px 0 0">${esc(f.aviso_regime)}</p></div>` : ""}
 
     <div class="card" style="margin-bottom:12px;${feitoEmpresa?"":"opacity:.45"}">
       <b class="tit">2. Certificado digital</b>
@@ -2435,12 +2479,15 @@ async function viewFiscal(c){
       <button class="chip" id="btnNum">Alterar numeração</button>
     </div>` : ""}
 
+    ${f.regime_normal && feitoEmpresa ? `<div class="card" style="margin-top:12px" id="regrasNcm"></div>` : ""}
+
     <div class="card" style="margin-top:12px">
       <b class="tit">Notas emitidas</b>
       <div style="font-size:1.6rem;font-weight:600;margin-top:6px;font-variant-numeric:tabular-nums">${f.notas_emitidas??0}</div>
       <p style="font-size:.8rem;color:var(--t3);margin:6px 0 0">${(f.notas_emitidas??0)?"no total, por esta loja":"nenhuma ainda — a primeira sai em modo de teste, sem valor fiscal, para você conferir antes"}</p>
     </div>`;
 
+  if(document.getElementById("regrasNcm")) regrasDeImposto(f, ()=>viewFiscal(c));
   const be = document.getElementById("btnEmpresa");
   if(be) be.onclick = ()=> formulario("Dados da empresa que emite a nota", [
     { id:"cnpj", rot:"CNPJ", req:true, exemplo:"25465284000112", dica:"Digite e o resto se preenche sozinho" },
