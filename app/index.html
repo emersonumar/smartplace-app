@@ -1324,7 +1324,7 @@ const lojaAberta = () => LOJA_ATUAL || CACHE.painel?.loja?.id || "";
 // escolhido inteiro, o que ficou em aberto antes e o faturado no dia filtrado.
 const PAGINA_BANCO = 1000;
 async function buscaPedidos(mes, dia){
-  const campos = "id,numero,canal,pedido_id,status,etapa,total,taxa,comprador,comprador_nome,criado_canal_em,despachar_ate,itens,envio_id,nota_id,nota_numero,nota_chave,nota_status,nota_mensagem,nota_externa,nota_impressa_em,faturado_em,concluido_em";
+  const campos = "id,numero,canal,pedido_id,status,etapa,total,taxa,comprador,comprador_nome,criado_canal_em,despachar_ate,itens,envio_id,nota_id,nota_numero,nota_chave,nota_status,nota_mensagem,nota_externa,nota_impressa_em,faturado_em,concluido_em,nota_canal_em,nota_canal_erro";
   const tudo = async filtra => {
     const out = [];
     for(let i=0;;i+=PAGINA_BANCO){
@@ -1364,7 +1364,7 @@ function pedidosFiltrados(r){
     return FILTRO.sit==="todas" || situacaoDe(p)===FILTRO.sit;
   });
 }
-const seloNota = p => p.nota_chave ? `<span class="pill ok" title="Chave ${esc(p.nota_chave)}">${esc(p.nota_numero||"emitida")}</span> ${p.nota_externa?`<small>outro sistema</small>`:`<span class="pill ${p.nota_impressa_em?"azul":"est"}">${p.nota_impressa_em?"Impressa":"Não impressa"}</span>`}`
+const seloNota = p => p.nota_chave ? `<span class="pill ok" title="Chave ${esc(p.nota_chave)}">${esc(p.nota_numero||"emitida")}</span> ${p.nota_externa?`<small>outro sistema</small>`:`<span class="pill ${p.nota_impressa_em?"azul":"est"}">${p.nota_impressa_em?"Impressa":"Não impressa"}</span>${p.nota_canal_em?"":`<small class="atraso" title="${esc(p.nota_canal_erro||"Ainda não enviada")}">não foi para o canal</small>`}`}`
   : p.nota_status==="rejeitada" ? `<span class="pill ruim" title="${esc(p.nota_mensagem||"")}">Rejeitada</span>` : `<span style="color:var(--t3)">—</span>`;
 
 function viewPedidos(c){
@@ -1502,6 +1502,8 @@ function viewPedidos(c){
     toast(`${plural1(achados.length,"pedido marcado","pedidos marcados")}.${faltam.length?` Não encontrei: ${faltam.slice(0,8).join(", ")}${faltam.length>8?"…":""}`:""}`, faltam.length?"":"ok");
   });
   SEL.clear(); recarrega();
+  // nota emitida aqui que o canal ainda não aceitou: tenta de novo ao abrir a tela
+  acaoApi("notas_pendentes_canal",{}).then(r=>{ if(r.success && r.resultado.enviados) recarrega(); });
 }
 function baixaPdf(b64,nome){ const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([Uint8Array.from(atob(b64),x=>x.charCodeAt(0))],{ type:"application/pdf" })); a.download = nome; a.click(); }
 
@@ -1537,6 +1539,7 @@ async function faturarLote(sel, aoFim){
   ok.onclick = async()=>{ emitindo = true; let feitas = 0; const ruins = [];
     for(const [p] of prontos){ d.innerHTML = `<h3>Emitindo as notas</h3><p class="carregando">${feitas+ruins.length+1} de ${prontos.length}. Não feche esta janela.</p>`;
       const r = await acaoApi("faturar_pedido",{ pedido_id:p.id, confirmar:true }), x = r.resultado||{};
+      if(r.success && x.canal && !x.canal.enviada) ruins.push([p,`nota ${x.numero} emitida, mas ainda não foi para o canal: ${x.canal.motivo}`]);
       if(r.success && (x.faturado||x.ja_faturado)) feitas++; else ruins.push([p, !r.success?humano(r.error):x.motivo||x.como_resolver||"não foi emitida"]); }
     emitindo = false;
     d.innerHTML = `<h3>${feitas} de ${prontos.length} notas emitidas</h3>${feitas?`<p>Elas estão em Falta impressão.</p>`:""}${ruins.length?`<ul class="fatF">${ruins.map(([p,m])=>`<li><b>#${p.numero}</b> ${esc(m)}</li>`).join("")}</ul>`:""}<div><button class="btn" data-x>Fechar</button></div>`;
@@ -1551,9 +1554,12 @@ function abrirPedido(p, aoFim){
       ${par("Nota",p.nota_chave?`${esc(p.nota_numero||"")}${p.nota_externa?" (outro sistema)":""}, ${quando(p.faturado_em)}`:"")}${par("Chave",p.nota_chave?`<small>${esc(p.nota_chave)}</small>`:"")}${par("Concluído à mão em",quando(p.concluido_em))}</dl>
     <table class="tabela"><tr><th>Produto</th><th style="text-align:right">Qtd</th><th style="text-align:right">Preço</th></tr>${it.map(i=>`<tr><td>${esc(i.titulo||"—")}<small>${esc(i.sku||"sem SKU")}</small></td><td style="text-align:right">${Number(i.qtd||1)}</td><td style="text-align:right;white-space:nowrap">${brl(i.preco)}</td></tr>`).join("")}</table>
     <p class="fatT">Total <b>${brl(p.total)}</b>${p.taxa?` · taxa do canal ${brl(p.taxa)}`:""}</p>
-    <div>${p.nota_id?`<button class="btn sec" data-xml>Baixar XML</button>`:""}<button class="btn sec" data-x>Fechar</button>${q.faturar?`<button class="btn" data-fat>${p.nota_status==="rejeitada"?"Faturar de novo":"Faturar"}</button>`:""}</div>`;
+    ${p.nota_id && !p.nota_canal_em ? `<p class="avisoR"><b>A nota ainda não foi para o ${esc((NOMES[p.canal]||[p.canal])[0])}.</b> ${esc(p.nota_canal_erro||"Sem ela, o canal não libera a etiqueta.")}</p>` : ""}
+    <div>${p.nota_id && !p.nota_canal_em ? `<button class="btn sec" data-canal>Enviar ao canal</button>` : ""}${p.nota_id?`<button class="btn sec" data-xml>Baixar XML</button>`:""}<button class="btn sec" data-x>Fechar</button>${q.faturar?`<button class="btn" data-fat>${p.nota_status==="rejeitada"?"Faturar de novo":"Faturar"}</button>`:""}</div>`;
   d.showModal(); d.querySelector("[data-x]").onclick = ()=>d.close();
   const f = d.querySelector("[data-fat]"); if(f) f.onclick = ()=>{ d.close(); faturarLote([p],aoFim); };
+  const ec = d.querySelector("[data-canal]"); if(ec) ec.onclick = async()=>{ ec.disabled = true; ec.textContent = "Enviando…"; const r = await acaoApi("nota_para_canal",{ id:p.id }); ec.disabled = false; ec.textContent = "Enviar ao canal";
+    if(!r.success) return toast(humano(r.error)); if(!r.resultado.enviada) return toast(r.resultado.motivo); toast("Nota enviada ao canal.","ok"); d.close(); aoFim(); };
   const x = d.querySelector("[data-xml]"); if(x) x.onclick = async()=>{ x.disabled = true; const r = await acaoApi("imprimir_notas",{ ids:[p.id], tipo:"xml" }); x.disabled = false; if(!r.success) return toast(humano(r.error));
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([r.resultado.xml],{ type:"application/xml" })); a.download = r.resultado.nome; a.click(); };
 }
